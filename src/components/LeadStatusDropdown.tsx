@@ -42,7 +42,7 @@ export default function LeadStatusDropdown({
   statusChangedAt?: string | null;
   isAdmin?: boolean; 
 }) {
-  const effectiveStage = getEffectivePipelineStage({ status: initialStatus, customFields: { statusHistory: initialHistory, pastStatus: initialPastStatus } });
+  const effectiveStage = getEffectivePipelineStage({ status: initialStatus, callStatus: initialCallStatus, customFields: { statusHistory: initialHistory, pastStatus: initialPastStatus } });
   const effectiveCall = getEffectiveCallStatus({ callStatus: initialCallStatus, status: initialStatus });
   const history = initialHistory;
   const [showHistoryModal, setShowHistoryModal] = useState<boolean>(false);

@@ -44,6 +44,7 @@ export const CALL_STATUS_COLORS: Record<string, string> = {
 
 export const PIPELINE_STAGE_OPTIONS = [
   "Fresh",
+  "Contacted",
   "Site visit Scheduled",
   "Site visit Rescheduled",
   "Site visit done",
@@ -82,9 +83,10 @@ export const LEAD_STATUS_OPTIONS = [
 export const PIPELINE_STAGE_GROUPS = [
   {
     category: "Initial Stage",
-    description: "New or early-stage leads awaiting site visit or estimate",
+    description: "New leads or initial conversations before site visit / estimate",
     statuses: [
-      "Fresh"
+      "Fresh",
+      "Contacted"
     ]
   },
   {
@@ -290,7 +292,6 @@ const CALL_ONLY_STATUS_SET = new Set([
   "fresh",
   "pending",
   "rnr",
-  "contacted",
   "follow up",
   "followup",
   "follow-up",
@@ -323,7 +324,7 @@ export function getEffectiveCallStatus(lead: { callStatus?: string | null; statu
  * Derives the true Pipeline Stage from lead.status and structured customFields
  * (safely recovering milestones even if a legacy call action had previously overwritten status to RNR/Contacted).
  */
-export function getEffectivePipelineStage(lead: { status?: string | null; customFields?: any }): string {
+export function getEffectivePipelineStage(lead: { status?: string | null; callStatus?: string | null; customFields?: any }): string {
   const raw = (lead.status || "").trim();
   const norm = normalizeMilestoneName(raw) || raw;
   const low = norm.toLowerCase();
@@ -371,6 +372,10 @@ export function getEffectivePipelineStage(lead: { status?: string | null; custom
 
   const pastMilestone = getLeadPastMilestone(cf, norm);
   if (pastMilestone) return pastMilestone;
+
+  if ((lead.callStatus || "").trim().toLowerCase() === "contacted") {
+    return "Contacted";
+  }
 
   return "Fresh";
 }

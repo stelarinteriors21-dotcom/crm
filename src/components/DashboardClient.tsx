@@ -746,7 +746,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
     const breakdown: Record<string, number> = {};
     leads.forEach((l) => {
       const label = statusMode === "stage"
-        ? getEffectivePipelineStage({ status: l.status, customFields: (l as any).customFields })
+        ? getEffectivePipelineStage({ status: l.status, callStatus: l.callStatus, customFields: (l as any).customFields })
         : getEffectiveCallStatus({ callStatus: l.callStatus, status: l.status, customFields: (l as any).customFields });
       if (label) {
         breakdown[label] = (breakdown[label] || 0) + 1;

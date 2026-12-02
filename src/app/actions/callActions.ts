@@ -57,18 +57,21 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
     }
 
     // Separate Deal Stage vs Call Status:
-    // Connected calls ONLY update callStatus -> "Contacted" and NEVER overwrite Pipeline Stage (status).
-    // (If legacy lead.status held a call-only label like RNR/NEW/follow up, normalize it to its effective stage.)
-    const normalizedStage = currentStage !== lead.status ? currentStage : undefined;
+    // Connected calls always set callStatus -> "Contacted".
+    // If Pipeline Stage is still initial ("Fresh"/"NEW"/"PENDING"), advance it to "Contacted".
+    // Never overwrite deeper milestones (Site Visit, Quotation, Won, etc.).
+    const nextStage = currentStage === "Fresh" ? "Contacted" : currentStage;
+    const stageChanged = nextStage !== lead.status;
 
     await prisma.lead.update({
       where: { id: leadId },
       data: {
         callStatus: "Contacted",
-        ...(normalizedStage ? { status: normalizedStage } : {}),
+        ...(stageChanged ? { status: nextStage } : {}),
         customFields: {
           ...cf,
-          ...(oldCallStatus !== "Contacted" ? { callStatusChangedAt: new Date().toISOString() } : {})
+          ...(oldCallStatus !== "Contacted" ? { callStatusChangedAt: new Date().toISOString() } : {}),
+          ...(stageChanged ? { statusChangedAt: new Date().toISOString() } : {})
         },
         ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
       }
