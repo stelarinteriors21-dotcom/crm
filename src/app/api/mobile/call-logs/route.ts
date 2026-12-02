@@ -7,6 +7,7 @@ import { getCurrentRnrSlot } from '@/app/actions/leadActions';
 import { handleConnectedCallAutomations } from '@/app/actions/callActions';
 import { isAwsConfigured, uploadBufferToS3 } from '@/lib/s3Storage';
 import { MOBILE_CORS_HEADERS, resolveCallLeadAndStoragePath } from '@/lib/callLogHelpers';
+import { getEffectivePipelineStage } from '@/lib/constants';
 
 export async function POST(request: Request) {
   const corsHeaders = MOBILE_CORS_HEADERS;
@@ -267,20 +268,23 @@ export async function POST(request: Request) {
         // Automation 1: Attended call OR call logged before scheduled follow-up -> complete follow-up & change to Contacted
         await handleConnectedCallAutomations(leadId, Math.max(duration, 1), finalUserId);
       } else if (duration === 0) {
-        // Automation 2: Call not attended -> change to RNR
-        const closedStatuses = ['Won', 'Advance recieved', 'Pay Pending', 'Junk'];
-        if (!closedStatuses.includes(lead.status)) {
+        // Automation 2: Call not attended -> update Call Status to RNR (NEVER overwrite Pipeline Stage)
+        const closedStages = ['Won', 'Advance recieved', 'Pay Pending', 'Junk', 'Lost', 'Job enquiry', 'just curious', 'Hold'];
+        const effectiveStage = getEffectivePipelineStage(lead);
+        if (!closedStages.includes(effectiveStage)) {
           const currentSlot = await getCurrentRnrSlot();
-          const isStatusChangingToRnr = lead.status !== 'RNR';
+          const isCallStatusChangingToRnr = lead.callStatus !== 'RNR';
+          const normalizedStage = effectiveStage !== lead.status ? effectiveStage : undefined;
           await prisma.lead.update({
             where: { id: leadId },
             data: { 
-              status: 'RNR',
+              callStatus: 'RNR',
+              ...(normalizedStage ? { status: normalizedStage } : {}),
               customFields: {
                 ...cf,
                 rnrLastAttemptAt: new Date().toISOString(),
                 ...(currentSlot ? { rnrLastSlot: currentSlot.slotId } : {}),
-                ...(isStatusChangingToRnr ? { statusChangedAt: new Date().toISOString() } : {})
+                ...(isCallStatusChangingToRnr ? { callStatusChangedAt: new Date().toISOString() } : {})
               },
               ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
             }

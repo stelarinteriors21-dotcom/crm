@@ -6,10 +6,10 @@ import { revalidatePath } from "next/cache";
 import { logActivity } from "./activityActions";
 import { getWorkflowViolationLeadIds } from "./alertActions";
 import { EMAILS_ENABLED } from "@/lib/emailConfig";
-import { computeLeadMilestones } from "@/lib/constants";
+import { computeLeadMilestones, getEffectivePipelineStage } from "@/lib/constants";
 import { getHiddenLeadIdsForOrg, getHiddenFormExclusionWhere } from "@/lib/metaFormFilter";
 
-export async function getLeads(query?: string, searchField?: string, status?: string | string[], source?: string, assigned?: string, active?: boolean, startDate?: string, endDate?: string, tag?: string, city?: string | string[], stage?: string, autoFollowUp?: boolean | string, violations?: boolean | string, pastStatus?: string | string[], includeHiddenForms?: boolean) {
+export async function getLeads(query?: string, searchField?: string, status?: string | string[], source?: string, assigned?: string, active?: boolean, startDate?: string, endDate?: string, tag?: string, city?: string | string[], stage?: string, autoFollowUp?: boolean | string, violations?: boolean | string, pastStatus?: string | string[], includeHiddenForms?: boolean, callStatus?: string | string[]) {
   const user = await getCurrentUser();
   if (!user) return [];
 
@@ -53,7 +53,8 @@ export async function getLeads(query?: string, searchField?: string, status?: st
   }
 
   if (active && !stage) {
-    where.status = { notIn: ["Lost", "RNR", "Call Not Connected"] };
+    where.status = { notIn: ["Lost", "Junk", "RNR", "Call Not Connected"] };
+    where.callStatus = { notIn: ["RNR"] };
   }
 
   if (startDate || endDate) {
@@ -104,10 +105,14 @@ export async function getLeads(query?: string, searchField?: string, status?: st
 
   if (autoFollowUp === true || autoFollowUp === "true" || autoFollowUp === "1") {
     const autoCondition = {
-      status: "RNR",
-      OR: [
-        { customFields: { path: ['staleConvertingAlert'], equals: true } },
-        { customFields: { path: ['isAutoFollowUp'], equals: true } }
+      AND: [
+        { OR: [{ callStatus: "RNR" }, { status: "RNR" }] },
+        {
+          OR: [
+            { customFields: { path: ['staleConvertingAlert'], equals: true } },
+            { customFields: { path: ['isAutoFollowUp'], equals: true } }
+          ]
+        }
       ]
     };
     if (!where.AND) {
@@ -162,6 +167,18 @@ export async function getLeads(query?: string, searchField?: string, status?: st
         where.AND = [pastCondition];
       } else {
         where.AND.push(pastCondition);
+      }
+    }
+  }
+
+  if (callStatus) {
+    const csArr = (Array.isArray(callStatus) ? callStatus : callStatus.includes(",") ? callStatus.split(",") : [callStatus]).map(c => c.trim()).filter(Boolean);
+    if (csArr.length > 0) {
+      const csCondition = { callStatus: { in: csArr } };
+      if (!where.AND) {
+        where.AND = [csCondition];
+      } else {
+        where.AND.push(csCondition);
       }
     }
   }
@@ -613,9 +630,13 @@ export async function getPendingLeadForUser(): Promise<any> {
     const rnrLeads = await prisma.lead.findMany({
       where: {
         organizationId: user.organizationId,
-        status: 'RNR',
         assignedToId: user.id,
         assignedStatus: { not: 'HIDDEN_FORM' },
+        status: { notIn: ['Won', 'Advance recieved', 'Pay Pending', 'Junk', 'Lost', 'Job enquiry', 'just curious', 'Hold'] },
+        OR: [
+          { callStatus: 'RNR' },
+          { status: 'RNR' }
+        ],
         ...hiddenExclusion,
       },
       orderBy: { createdAt: 'desc' },
@@ -1070,11 +1091,16 @@ export async function getAutoFollowUpCount(): Promise<number> {
   const hiddenExclusion = await getHiddenFormExclusionWhere(user.organizationId);
   const where: any = {
     organizationId: user.organizationId,
-    status: "RNR",
+    status: { notIn: ["Won", "Advance recieved", "Pay Pending", "Junk", "Lost", "Job enquiry", "just curious", "Hold"] },
     ...hiddenExclusion,
-    OR: [
-      { customFields: { path: ['staleConvertingAlert'], equals: true } },
-      { customFields: { path: ['isAutoFollowUp'], equals: true } }
+    AND: [
+      { OR: [{ callStatus: "RNR" }, { status: "RNR" }] },
+      {
+        OR: [
+          { customFields: { path: ['staleConvertingAlert'], equals: true } },
+          { customFields: { path: ['isAutoFollowUp'], equals: true } }
+        ]
+      }
     ]
   };
   if (user.role !== "ADMIN" && user.role !== "ROOT" && user.role !== "SITE_VISITOR") {
@@ -1176,7 +1202,7 @@ export async function updateSiteVisitDetails(leadId: string, siteVisitData: any)
         lead.status === "Site visit Rescheduled" || 
         lead.status === "Site visit Recheduled"
       ) {
-        newStatus = "follow up";
+        newStatus = "Fresh";
       }
       scoreSiteVisit = "None";
     }
@@ -1283,7 +1309,7 @@ export async function createQuickFollowUp(leadId: string, minutes: number) {
     isManualFollowUp: !isTaskLead,
     manualFollowUpAt: new Date().toISOString(),
     lastFollowUpNote: `Quick follow-up (${label})`,
-    statusChangedAt: new Date().toISOString()
+    callStatusChangedAt: new Date().toISOString()
   };
 
   // Clear stale alerts so ActionRequiredWatcher and inactivity alerts stop
@@ -1292,17 +1318,20 @@ export async function createQuickFollowUp(leadId: string, minutes: number) {
   delete (updatedCustomFields as any).inactivity48hTriggeredAt;
   delete (updatedCustomFields as any).last48hInactivityEmailedAt;
 
+  const effectiveStage = getEffectivePipelineStage(lead);
+
   await prisma.lead.update({
     where: { id: leadId },
     data: {
-      status: "follow up",
+      callStatus: "Follow Up",
+      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
       customFields: updatedCustomFields
     }
   });
 
   await prisma.note.create({
     data: {
-      content: `[SYSTEM: Follow-up Scheduled]\nStatus automatically changed to "follow up". Scheduled for ${dueDate.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
+      content: `[SYSTEM: Follow-up Scheduled]\nCall Status automatically changed to "Follow Up". Scheduled for ${dueDate.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
       leadId: lead.id,
       userId: taskUserId
     }
@@ -1388,7 +1417,7 @@ export async function scheduleCustomFollowUp(leadId: string, dateIsoString: stri
     isManualFollowUp: !isTaskLead,
     manualFollowUpAt: new Date().toISOString(),
     lastFollowUpNote: note?.trim() || null,
-    statusChangedAt: new Date().toISOString()
+    callStatusChangedAt: new Date().toISOString()
   };
 
   delete (updatedCustomFields as any).staleConvertingAlert;
@@ -1396,17 +1425,20 @@ export async function scheduleCustomFollowUp(leadId: string, dateIsoString: stri
   delete (updatedCustomFields as any).inactivity48hTriggeredAt;
   delete (updatedCustomFields as any).last48hInactivityEmailedAt;
 
+  const effectiveStage = getEffectivePipelineStage(lead);
+
   await prisma.lead.update({
     where: { id: leadId },
     data: {
-      status: "follow up",
+      callStatus: "Follow Up",
+      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
       customFields: updatedCustomFields
     }
   });
 
   await prisma.note.create({
     data: {
-      content: `[SYSTEM: Custom Follow-up Scheduled]\nStatus automatically changed to "follow up". Scheduled for ${dueDate.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}${note?.trim() ? `\nNote: ${note.trim()}` : ''}`,
+      content: `[SYSTEM: Custom Follow-up Scheduled]\nCall Status automatically changed to "Follow Up". Scheduled for ${dueDate.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}${note?.trim() ? `\nNote: ${note.trim()}` : ''}`,
       leadId: lead.id,
       userId: user?.id || taskUserId
     }
@@ -1473,7 +1505,7 @@ export async function updateQuotationDetails(leadId: string, quotationData: any)
     } else if (stage === "Not Started" || stage === "None") {
       scoreQuotation = "None";
       if (["Estimated Quotation", "Quotation shared", "Estimate without site visit", "Quotation without site visit", "Revised Quotation", "final Quotation"].includes(lead.status)) {
-        newStatus = "follow up";
+        newStatus = currentCustomFields?.siteVisit?.type === "Done" ? "Site visit done" : "Fresh";
       }
     }
 
@@ -1692,7 +1724,7 @@ export async function updateConvertedDetails(leadId: string, convertedData: any)
       newStatus = "Pay Pending";
     } else if (status === "Not Converted" || status === "None" || !status) {
       if (["Won", "Advance recieved", "Pay Pending"].includes(lead.status)) {
-        newStatus = "follow up";
+        newStatus = getEffectivePipelineStage({ status: "Fresh", customFields: { ...currentCustomFields, converted: null } });
       }
     }
 
@@ -1841,7 +1873,7 @@ export async function updateJunkDetails(leadId: string, junkData: any) {
       });
     } else if (status === "Active" || status === "None" || !status) {
       if (["Junk", "Lost", "Job enquiry", "just curious", "Hold"].includes(lead.status)) {
-        newStatus = "follow up";
+        newStatus = getEffectivePipelineStage({ status: "Fresh", customFields: { ...currentCustomFields, junk: null } });
       }
     }
 

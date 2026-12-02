@@ -1,6 +1,6 @@
 "use client"
 import React, { useState, useRef, useEffect } from "react";
-import { ChevronDown, ChevronRight, Edit3, GripVertical, History } from "lucide-react";
+import { ChevronDown, ChevronRight, Edit3, GripVertical, History, PhoneCall } from "lucide-react";
 import { getCallHistoryByPhone } from "@/app/actions/leadActions";
 import Link from "next/link";
 import * as XLSX from "xlsx";
@@ -8,15 +8,15 @@ import LeadActionsMenu from "@/components/LeadActionsMenu";
 import { triggerSmartCall } from "@/components/SmartCallManager";
 import { updateLeadTag } from "@/app/actions/leadActions";
 import { addCustomTag } from "@/app/actions/settingsActions";
-import { LEAD_STATUS_OPTIONS, LEAD_STATUS_COLORS, getLeadPastMilestone } from "@/lib/constants";
+import { PIPELINE_STAGE_OPTIONS, LEAD_STATUS_COLORS, CALL_STATUS_COLORS, getEffectivePipelineStage, getEffectiveCallStatus } from "@/lib/constants";
 import { stripInternalOrgConfigKeys } from "@/lib/metaFormConfig";
 
 type Lead = any;
 
 const BASE_COLUMNS = [
   { id: "name", label: "Name", type: "T", defaultVisible: true },
-  { id: "status", label: "Current Status", type: "🔴", defaultVisible: true },
-  { id: "pastStatus", label: "Past Status", type: "🕒", defaultVisible: true },
+  { id: "status", label: "Pipeline Stage", type: "🎯", defaultVisible: true },
+  { id: "callStatus", label: "Call Status", type: "📞", defaultVisible: true },
   { id: "followUpReason", label: "Follow-up Reason", type: "💬", defaultVisible: true },
   { id: "approximateBudget", label: "Approximate Budget", type: "💰", defaultVisible: true },
   { id: "city", label: "City", type: "T", defaultVisible: true },
@@ -189,29 +189,33 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
       try { savedOrder = JSON.parse(saved); } catch (e) {}
     }
     
+    // Swap legacy 'pastStatus' column id -> 'callStatus' and keep it right next to 'status'
+    savedOrder = savedOrder.map(id => (id === "pastStatus" ? "callStatus" : id));
+    savedOrder = Array.from(new Set(savedOrder));
+
     // Purge any column IDs that no longer exist (e.g. removed 'createdOn', internal custom fields)
     savedOrder = savedOrder.filter(id => allColumns.some(c => c.id === id));
 
-    // Ensure pastStatus is inserted right next to status if not already in saved order
+    // Ensure callStatus is inserted right next to status if not already in saved order
     if (savedOrder.length > 0) {
       const statusIdx = savedOrder.indexOf("status");
       if (statusIdx !== -1) {
-        const currentPastIdx = savedOrder.indexOf("pastStatus");
-        if (currentPastIdx === -1) {
-          savedOrder.splice(statusIdx + 1, 0, "pastStatus");
-        } else if (currentPastIdx !== statusIdx + 1) {
-          savedOrder.splice(currentPastIdx, 1);
+        const currentCallIdx = savedOrder.indexOf("callStatus");
+        if (currentCallIdx === -1) {
+          savedOrder.splice(statusIdx + 1, 0, "callStatus");
+        } else if (currentCallIdx !== statusIdx + 1) {
+          savedOrder.splice(currentCallIdx, 1);
           const newStatusIdx = savedOrder.indexOf("status");
-          savedOrder.splice(newStatusIdx + 1, 0, "pastStatus");
+          savedOrder.splice(newStatusIdx + 1, 0, "callStatus");
         }
       }
     }
 
-    // Ensure followUpReason is inserted right next to pastStatus if not already in saved order
+    // Ensure followUpReason is inserted right next to callStatus if not already in saved order
     if (savedOrder.length > 0 && !savedOrder.includes("followUpReason")) {
-      const pastIdx = savedOrder.indexOf("pastStatus");
+      const callIdx = savedOrder.indexOf("callStatus");
       const statusIdx = savedOrder.indexOf("status");
-      const targetIdx = pastIdx !== -1 ? pastIdx : statusIdx;
+      const targetIdx = callIdx !== -1 ? callIdx : statusIdx;
       if (targetIdx !== -1) {
         savedOrder.splice(targetIdx + 1, 0, "followUpReason");
       }
@@ -252,12 +256,14 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
   const downloadExcel = () => {
     const rows = filteredLeads.map((l: any) => {
       const cf = (l.customFields as any) || {};
-      const isStatusFollowUp = (l.status || "").toLowerCase().includes("follow");
-      const isAutoFollowUp = (l.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
+      const effStage = getEffectivePipelineStage(l);
+      const effCall = getEffectiveCallStatus(l);
+      const isStatusFollowUp = effCall.toLowerCase().includes("follow") || (l.status || "").toLowerCase().includes("follow");
+      const isAutoFollowUp = (effCall === "RNR" || l.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
       const isInactive48h = Boolean(cf.inactivity48hAlert);
       const isRevisionActive = Boolean(cf.revisionAlertActive);
       const isQuoteFollowUp = Boolean(cf.quotationFollowUpActive);
-      const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(l.status || "");
+      const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(effStage);
       const hasViolation = isInactive48h || isRevisionActive || isQuoteFollowUp || isSiteVisitDue;
 
       let reason = "";
@@ -275,8 +281,8 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
         "Phone": l.phone || "",
         "Alternate Phone": cf?.alternatePhone || (l as any).alternatePhone || "",
         "Email": l.email || "",
-        "Status": l.status || "",
-        "Past Status": getLeadPastMilestone(cf, l.status) || "—",
+        "Pipeline Stage": effStage,
+        "Call Status": effCall,
         "Follow-up Reason": reason,
         "Source": l.source || "",
         "City": l.city || "",
@@ -299,15 +305,17 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
     doc.text("Leads Report", 14, 16);
     autoTable(doc, {
       startY: 22,
-      head: [["Name", "Phone", "Alt Phone", "Status", "Follow-up Reason", "Source", "City", "Budget", "Assignee", "Captured On"]],
+      head: [["Name", "Phone", "Alt Phone", "Pipeline Stage", "Call Status", "Follow-up Reason", "Source", "City", "Budget", "Assignee", "Captured On"]],
       body: filteredLeads.map((l: any) => {
         const cf = (l.customFields as any) || {};
-        const isStatusFollowUp = (l.status || "").toLowerCase().includes("follow");
-        const isAutoFollowUp = (l.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
+        const effStage = getEffectivePipelineStage(l);
+        const effCall = getEffectiveCallStatus(l);
+        const isStatusFollowUp = effCall.toLowerCase().includes("follow") || (l.status || "").toLowerCase().includes("follow");
+        const isAutoFollowUp = (effCall === "RNR" || l.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
         const isInactive48h = Boolean(cf.inactivity48hAlert);
         const isRevisionActive = Boolean(cf.revisionAlertActive);
         const isQuoteFollowUp = Boolean(cf.quotationFollowUpActive);
-        const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(l.status || "");
+        const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(effStage);
         const hasViolation = isInactive48h || isRevisionActive || isQuoteFollowUp || isSiteVisitDue;
 
         let reason = "";
@@ -324,7 +332,8 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
           l.name || "",
           l.phone || "",
           cf?.alternatePhone || (l as any).alternatePhone || "",
-          l.status || "",
+          effStage,
+          effCall,
           reason,
           l.source || "",
           l.city || "",
@@ -496,10 +505,10 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                </div>
                <form onSubmit={handleBulkEditSubmit} className="p-4 space-y-4">
                  <div>
-                   <label className="block text-xs font-medium text-gray-500 mb-1">Update Status</label>
+                   <label className="block text-xs font-medium text-gray-500 mb-1">Update Pipeline Stage</label>
                    <select name="status" className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#4f46e5]">
-                     <option value="">Select new status...</option>
-                      {LEAD_STATUS_OPTIONS.filter(opt => !['Fresh', 'RNR', 'Contacted'].includes(opt)).map(opt => (
+                     <option value="">Select new stage...</option>
+                      {PIPELINE_STAGE_OPTIONS.filter(opt => opt !== 'Fresh').map(opt => (
                         <option key={opt} value={opt} className="bg-white text-gray-900 font-medium">{opt}</option>
                       ))}
                    </select>
@@ -578,15 +587,29 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                   </div>
                   
                   <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${LEAD_STATUS_COLORS[lead.status ?? ""] ?? "bg-gray-100 text-gray-700"}`}>
-                      {lead.status ?? "Fresh"}
-                    </span>
+                    {(() => {
+                      const effStage = getEffectivePipelineStage(lead);
+                      const effCall = getEffectiveCallStatus(lead);
+                      return (
+                        <>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${LEAD_STATUS_COLORS[effStage] ?? "bg-gray-100 text-gray-700"}`}>
+                            {effStage}
+                          </span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${CALL_STATUS_COLORS[effCall] ?? "bg-slate-100 text-slate-600"}`}>
+                            <PhoneCall className="w-2.5 h-2.5" />
+                            {effCall}
+                          </span>
+                        </>
+                      );
+                    })()}
                     {(() => {
                       const cf = (lead.customFields as any) || {};
+                      const effStage = getEffectivePipelineStage(lead);
+                      const effCall = getEffectiveCallStatus(lead);
                       const isInactive48h = Boolean(cf.inactivity48hAlert);
                       const isRevisionActive = Boolean(cf.revisionAlertActive);
                       const isQuoteFollowUp = Boolean(cf.quotationFollowUpActive);
-                      const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(lead.status || "");
+                      const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(effStage);
                       const hasViolation = isInactive48h || isSiteVisitDue || isRevisionActive || isQuoteFollowUp;
                       
                       let violationTooltip = "";
@@ -612,8 +635,8 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                         );
                       }
 
-                      const isStatusFollowUp = (lead.status || "").toLowerCase().includes("follow");
-                      const isAutoFollowUp = (lead.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
+                      const isStatusFollowUp = effCall.toLowerCase().includes("follow") || (lead.status || "").toLowerCase().includes("follow");
+                      const isAutoFollowUp = (effCall === "RNR" || lead.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
                       if (!isStatusFollowUp && !isAutoFollowUp) return null;
 
                       if (isAutoFollowUp) {
@@ -696,8 +719,8 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                 {columnOrder.filter(id => isCol(id)).map(colId => {
                   switch(colId) {
                     case 'name': return <React.Fragment key="name"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Name</th></React.Fragment>;
-                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Current Status</th></React.Fragment>;
-                    case 'pastStatus': return <React.Fragment key="pastStatus"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Past Status</th></React.Fragment>;
+                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Pipeline Stage</th></React.Fragment>;
+                    case 'callStatus': return <React.Fragment key="callStatus"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Call Status</th></React.Fragment>;
                     case 'followUpReason': return <React.Fragment key="followUpReason"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Follow-up Reason</th></React.Fragment>;
                     case 'tag': return <React.Fragment key="tag"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Tag</th></React.Fragment>;
                     case 'leadSource': return <React.Fragment key="leadSource"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Lead Source</th></React.Fragment>;
@@ -744,40 +767,40 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                         {lead.name}
                       </Link>
                   </td></React.Fragment>;
-                      case 'status': return <React.Fragment key="status"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
-                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${LEAD_STATUS_COLORS[lead.status ?? ""] ?? "bg-gray-100 text-gray-700"}`}>
-                      {lead.status ?? "Fresh"}
+                      case 'status': {
+                        const effStage = getEffectivePipelineStage(lead);
+                        return <React.Fragment key="status"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
+                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${LEAD_STATUS_COLORS[effStage] ?? "bg-gray-100 text-gray-700"}`}>
+                      {effStage}
                     </span>
                   </td></React.Fragment>;
-                      case 'pastStatus': {
-                    const cf = (lead.customFields as any) || {};
-                    const pastStatus = getLeadPastMilestone(cf, lead.status);
-                    return (
-                      <React.Fragment key="pastStatus">
-                        <td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
-                          {pastStatus ? (
-                            <span 
-                              title={`Past Milestone: ${pastStatus}`}
-                              className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${LEAD_STATUS_COLORS[pastStatus] ?? "bg-gray-100 text-gray-700"} opacity-90 shadow-2xs`}
-                            >
-                              <History className="w-2.5 h-2.5 mr-1 text-white/90" />
-                              {pastStatus}
-                            </span>
-                          ) : (
-                            <span className="text-gray-400 text-xs italic">—</span>
-                          )}
-                        </td>
-                      </React.Fragment>
-                    );
-                  };
+                      }
+                      case 'callStatus': {
+                        const effCall = getEffectiveCallStatus(lead);
+                        return (
+                          <React.Fragment key="callStatus">
+                            <td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
+                              <span
+                                title={`Call Status: ${effCall}`}
+                                className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${CALL_STATUS_COLORS[effCall] ?? "bg-slate-100 text-slate-600 border border-slate-200"}`}
+                              >
+                                <PhoneCall className="w-2.5 h-2.5 mr-1 opacity-75" />
+                                {effCall}
+                              </span>
+                            </td>
+                          </React.Fragment>
+                        );
+                      }
                       case 'followUpReason': return <React.Fragment key="followUpReason">{(() => {
                     const cf = (lead.customFields as any) || {};
-                    const isStatusFollowUp = (lead.status || "").toLowerCase().includes("follow");
-                    const isAutoFollowUp = (lead.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
+                    const effStage = getEffectivePipelineStage(lead);
+                    const effCall = getEffectiveCallStatus(lead);
+                    const isStatusFollowUp = effCall.toLowerCase().includes("follow") || (lead.status || "").toLowerCase().includes("follow");
+                    const isAutoFollowUp = (effCall === "RNR" || lead.status === "RNR") && Boolean(cf.isAutoFollowUp || cf.staleConvertingAlert || cf.staleFollowUpReason);
                     const isInactive48h = Boolean(cf.inactivity48hAlert);
                     const isRevisionActive = Boolean(cf.revisionAlertActive);
                     const isQuoteFollowUp = Boolean(cf.quotationFollowUpActive);
-                    const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(lead.status || "");
+                    const isSiteVisitDue = cf?.siteVisit?.type === "Done" && cf.siteVisit.verifiedAt && (Date.now() - new Date(cf.siteVisit.verifiedAt).getTime() > 24 * 60 * 60 * 1000) && !["Quotation shared", "Estimated Quotation", "final Quotation", "Revised Quotation", "Quotation without site visit", "Won", "Advance recieved", "Pay Pending"].includes(effStage);
 
                     const hasViolation = isInactive48h || isSiteVisitDue || isRevisionActive || isQuoteFollowUp;
 

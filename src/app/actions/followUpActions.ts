@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { logActivity } from "./activityActions";
 import { getCurrentUser } from "./authActions";
 import { checkAndProcessStaleConvertingLeads } from "./alertActions";
+import { getEffectivePipelineStage } from "@/lib/constants";
 
 export async function scheduleFollowUpDate(leadId: string, dateIsoString: string, note?: string) {
   const lead = await prisma.lead.findUnique({ where: { id: leadId } });
@@ -17,7 +18,7 @@ export async function scheduleFollowUpDate(leadId: string, dateIsoString: string
   customFields.isManualFollowUp = !isTaskLead;
   customFields.manualFollowUpAt = new Date().toISOString();
   if (note) customFields.lastFollowUpNote = note.trim();
-  customFields.statusChangedAt = new Date().toISOString();
+  customFields.callStatusChangedAt = new Date().toISOString();
   delete customFields.staleConvertingAlert;
   delete customFields.inactivity48hAlert;
   delete customFields.inactivity48hTriggeredAt;
@@ -29,10 +30,13 @@ export async function scheduleFollowUpDate(leadId: string, dateIsoString: string
     data: { isCompleted: true }
   });
 
+  const effectiveStage = getEffectivePipelineStage(lead);
+
   await prisma.lead.update({
     where: { id: leadId },
     data: { 
-      status: "follow up",
+      callStatus: "Follow Up",
+      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
       customFields 
     }
   });
@@ -55,18 +59,24 @@ export async function getDueFollowUps() {
     return { manualLeads: [], taskLeads: [], totalCount: 0 };
   }
 
-  // Get active leads for this caller that are in follow up
+  // Get active leads for this caller that have Call Status "Follow Up"
   const activeLeads = await prisma.lead.findMany({
     where: {
       organizationId: user.organizationId,
       assignedToId: user.id,
-      status: "follow up"
+      status: { notIn: ["Junk", "Lost", "Won", "Advance recieved", "Pay Pending"] },
+      OR: [
+        { callStatus: "Follow Up" },
+        { callStatus: "follow up" },
+        { status: "follow up" }
+      ]
     },
     select: {
       id: true,
       name: true,
       phone: true,
       status: true,
+      callStatus: true,
       customFields: true,
       tasks: {
         where: { isCompleted: false },

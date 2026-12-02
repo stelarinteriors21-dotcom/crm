@@ -10,7 +10,7 @@ import { acceptLead, rejectLead, acceptAllLeads, rejectAllLeads } from "@/app/ac
 import { getUserActivityLogs } from "@/app/actions/activityActions";
 import { triggerSmartCall } from "@/components/SmartCallManager";
 import { downloadDetailedExcelReport, downloadDetailedCsvReport } from "@/lib/exportDetailedReport";
-import { getLeadPastMilestone } from "@/lib/constants";
+import { getEffectivePipelineStage, getEffectiveCallStatus } from "@/lib/constants";
 
 type Lead = {
   id: string;
@@ -18,6 +18,7 @@ type Lead = {
   phone: string | null;
   source: string | null;
   status: string | null;
+  callStatus?: string | null;
   assignedTo?: { name: string | null } | null;
   createdAt: Date;
 };
@@ -736,18 +737,19 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
   const [dateFilter, setDateFilter] = useState<DateOption>("All Time");
   const [dateOpen, setDateOpen] = useState(false);
   const [sort, setSort] = useState<SortOption>("default");
-  const [statusMode, setStatusMode] = useState<"current" | "past">("current");
+  const [statusMode, setStatusMode] = useState<"stage" | "call">("stage");
 
-  // Compute past status breakdown when in "past" mode
+  // Compute Pipeline Stage vs Call Status breakdown dynamically when leads are passed
   const activeBreakdown = React.useMemo(() => {
-    if (statusMode === "current" || leads.length === 0) return statusBreakdown;
+    if (leads.length === 0) return statusBreakdown;
 
     const breakdown: Record<string, number> = {};
     leads.forEach((l) => {
-      const cf = ((l as any).customFields as any) || {};
-      const ps = getLeadPastMilestone(cf, l.status || undefined);
-      if (ps) {
-        breakdown[ps] = (breakdown[ps] || 0) + 1;
+      const label = statusMode === "stage"
+        ? getEffectivePipelineStage({ status: l.status, customFields: (l as any).customFields })
+        : getEffectiveCallStatus({ callStatus: l.callStatus, status: l.status, customFields: (l as any).customFields });
+      if (label) {
+        breakdown[label] = (breakdown[label] || 0) + 1;
       }
     });
 
@@ -806,30 +808,30 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
         </div>
       </div>
 
-      {/* Current Status vs Past Status Mode Toggle */}
+      {/* Pipeline Stage vs Call Status Mode Toggle */}
       <div className="px-4 py-2 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between">
         <div className="flex items-center bg-gray-200/70 p-0.5 rounded-lg text-xs font-semibold">
           <button
             type="button"
-            onClick={() => setStatusMode("current")}
+            onClick={() => setStatusMode("stage")}
             className={`px-3 py-1 rounded-md transition-all ${
-              statusMode === "current" ? "bg-white text-indigo-700 font-bold shadow-2xs" : "text-gray-600 hover:text-gray-900"
+              statusMode === "stage" ? "bg-white text-indigo-700 font-bold shadow-2xs" : "text-gray-600 hover:text-gray-900"
             }`}
           >
-            Current Status
+            Pipeline Stage
           </button>
           <button
             type="button"
-            onClick={() => setStatusMode("past")}
+            onClick={() => setStatusMode("call")}
             className={`px-3 py-1 rounded-md transition-all ${
-              statusMode === "past" ? "bg-white text-blue-700 font-bold shadow-2xs" : "text-gray-600 hover:text-gray-900"
+              statusMode === "call" ? "bg-white text-blue-700 font-bold shadow-2xs" : "text-gray-600 hover:text-gray-900"
             }`}
           >
-            Past Status
+            Call Status
           </button>
         </div>
         <span className="text-[11px] text-gray-500 font-medium">
-          {statusMode === "current" ? "Active current status" : "Previous historical status"}
+          {statusMode === "stage" ? "Deal milestone stage" : "Call reachability status"}
         </span>
       </div>
 
@@ -857,7 +859,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
 
       {/* Column Headers */}
       <div className="px-3 py-2 border-b border-gray-100 flex text-[11px] font-bold text-gray-500">
-        <span className="flex-1">{statusMode === "current" ? "CURRENT STATUS" : "PAST STATUS"}</span>
+        <span className="flex-1">{statusMode === "stage" ? "PIPELINE STAGE" : "CALL STATUS"}</span>
         <span className="w-16 text-center">COUNT</span>
         <span className="w-16 text-center">SHARE</span>
       </div>
@@ -872,7 +874,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
               key={s.label} 
               className="flex items-center px-3 py-2.5 hover:bg-gray-50 cursor-pointer" 
               onClick={() => {
-                const param = statusMode === "current" ? "status" : "pastStatus";
+                const param = statusMode === "stage" ? "status" : "callStatus";
                 window.location.href = `/leads?${param}=${encodeURIComponent(s.label)}`;
               }}
             >

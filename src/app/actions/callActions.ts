@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { getCurrentUser } from "./authActions";
 import { revalidatePath } from "next/cache";
 import { isAwsConfigured, getS3PresignedUploadUrl } from "@/lib/s3Storage";
+import { getEffectivePipelineStage } from "@/lib/constants";
 
 export async function updateCallNote(callId: string, notes: string) {
   const user = await getCurrentUser();
@@ -27,25 +28,17 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
   try {
     const lead = await prisma.lead.findUnique({
       where: { id: leadId },
-      select: { id: true, status: true, customFields: true, escalationLevel: true }
+      select: { id: true, status: true, callStatus: true, customFields: true, escalationLevel: true }
     });
     if (!lead) return;
 
     const cf = (lead.customFields as any) || {};
-    const currentStatus = lead.status || '';
-    const currentStatusNorm = currentStatus.toLowerCase().trim();
-    const isFollowUpStatus = currentStatusNorm === 'follow up';
-    const hasFollowUpScheduled = !!cf.followUpDate || !!cf.isManualFollowUp || !!cf.isTaskFollowUp || !!cf.staleFollowUpReason || !!cf.isAutoFollowUp;
-
-    // Statuses eligible to be automatically transitioned to "Contacted" upon an attended/connected call
-    const isConvertibleStatus = 
-      currentStatusNorm === 'fresh' || 
-      currentStatusNorm === 'new' || 
-      currentStatusNorm === 'rnr' || 
-      isFollowUpStatus;
+    const currentStage = getEffectivePipelineStage(lead);
+    const oldCallStatus = lead.callStatus || "Not Called";
+    const hasFollowUpScheduled = !!cf.followUpDate || !!cf.isManualFollowUp || !!cf.isTaskFollowUp || !!cf.staleFollowUpReason || !!cf.isAutoFollowUp || oldCallStatus.toLowerCase() === "follow up";
 
     // Clear follow-up & stale tracking data since a successful connected call occurred
-    if (isFollowUpStatus || hasFollowUpScheduled) {
+    if (hasFollowUpScheduled) {
       delete cf.followUpDate;
       delete cf.isManualFollowUp;
       delete cf.isTaskFollowUp;
@@ -63,30 +56,23 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
       delete cf.last48hInactivityEmailedAt;
     }
 
-    // Update status to Contacted if it was Fresh, NEW, RNR, or follow up
-    if (isConvertibleStatus) {
-      await prisma.lead.update({
-        where: { id: leadId },
-        data: {
-          status: 'Contacted',
-          customFields: {
-            ...cf,
-            statusChangedAt: new Date().toISOString()
-          },
-          ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
-        }
-      });
-    } else {
-      // If the lead was already in a deeper stage (like Interested, Site visit scheduled, etc.),
-      // keep its status but clean customFields and reset escalation
-      await prisma.lead.update({
-        where: { id: leadId },
-        data: {
-          customFields: cf,
-          ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
-        }
-      });
-    }
+    // Separate Deal Stage vs Call Status:
+    // Connected calls ONLY update callStatus -> "Contacted" and NEVER overwrite Pipeline Stage (status).
+    // (If legacy lead.status held a call-only label like RNR/NEW/follow up, normalize it to its effective stage.)
+    const normalizedStage = currentStage !== lead.status ? currentStage : undefined;
+
+    await prisma.lead.update({
+      where: { id: leadId },
+      data: {
+        callStatus: "Contacted",
+        ...(normalizedStage ? { status: normalizedStage } : {}),
+        customFields: {
+          ...cf,
+          ...(oldCallStatus !== "Contacted" ? { callStatusChangedAt: new Date().toISOString() } : {})
+        },
+        ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
+      }
+    });
 
     // Complete any pending follow-up / callback tasks for this lead
     await prisma.task.updateMany({

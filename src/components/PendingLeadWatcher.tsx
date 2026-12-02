@@ -206,11 +206,18 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
              </div>
              <div className="text-right">
                <div className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">
-                 {isRnrAlert ? "Current Status" : "Source"}
+                 {isRnrAlert ? "Stage & Call Status" : "Source"}
                </div>
                {isRnrAlert ? (
-                 <div className="inline-block bg-amber-100 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-full border border-amber-300">
-                   RNR (Unanswered)
+                 <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                   {pendingLead.status && (
+                     <span className="inline-block bg-teal-100 text-teal-900 text-xs font-bold px-2.5 py-1 rounded-full border border-teal-200">
+                       {pendingLead.status}
+                     </span>
+                   )}
+                   <span className="inline-block bg-amber-100 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-full border border-amber-300">
+                     RNR (Unanswered)
+                   </span>
                  </div>
                ) : (
                  <div className="inline-block bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-full">

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { LEAD_STATUS_COLORS, isPastMilestoneStatus, getLeadPastMilestone } from "@/lib/constants";
-import { History, ArrowRight, X, Clock, User } from "lucide-react";
+import { LEAD_STATUS_COLORS, CALL_STATUS_COLORS, getEffectivePipelineStage, getEffectiveCallStatus } from "@/lib/constants";
+import { History, ArrowRight, X, Clock, User, PhoneCall } from "lucide-react";
 import { formatDeterministicDateTime } from "@/lib/dateUtils";
 
 const DISPLAY_NAMES: Record<string, string> = {
@@ -28,6 +28,7 @@ interface StatusHistoryItem {
 export default function LeadStatusDropdown({ 
   leadId, 
   initialStatus,
+  callStatus: initialCallStatus,
   pastStatus: initialPastStatus,
   statusHistory: initialHistory = [],
   statusChangedAt,
@@ -35,54 +36,44 @@ export default function LeadStatusDropdown({
 }: { 
   leadId: string; 
   initialStatus: string;
+  callStatus?: string | null;
   pastStatus?: string | null;
   statusHistory?: StatusHistoryItem[];
   statusChangedAt?: string | null;
   isAdmin?: boolean; 
 }) {
-  const initialValidPast = (initialPastStatus && isPastMilestoneStatus(initialPastStatus)) 
-    ? initialPastStatus 
-    : getLeadPastMilestone({ statusHistory: initialHistory, pastStatus: initialPastStatus }, initialStatus);
-
-  const currentStatus = initialStatus || "Fresh";
-  const pastStatus = initialValidPast;
+  const effectiveStage = getEffectivePipelineStage({ status: initialStatus, customFields: { statusHistory: initialHistory, pastStatus: initialPastStatus } });
+  const effectiveCall = getEffectiveCallStatus({ callStatus: initialCallStatus, status: initialStatus });
   const history = initialHistory;
   const [showHistoryModal, setShowHistoryModal] = useState<boolean>(false);
 
-  // Clean status name
-  const rawStatus = currentStatus || "Fresh";
-  const status = rawStatus.replace(/\s*\([^)]*\)\s*/g, '').trim() || "Fresh";
-  const statusClass = LEAD_STATUS_COLORS[status] ?? LEAD_STATUS_COLORS[rawStatus] ?? "bg-gray-500 text-white";
-  const displayName = DISPLAY_NAMES[status] || status;
+  // Clean Pipeline Stage name & colors
+  const stageClean = effectiveStage.replace(/\s*\([^)]*\)\s*/g, '').trim() || "Fresh";
+  const stageClass = LEAD_STATUS_COLORS[stageClean] ?? LEAD_STATUS_COLORS[effectiveStage] ?? "bg-gray-500 text-white";
+  const stageDisplayName = DISPLAY_NAMES[stageClean] || stageClean;
 
-  const validPastStatus = (pastStatus && isPastMilestoneStatus(pastStatus)) ? pastStatus : null;
-  const pastDisplayName = validPastStatus ? (DISPLAY_NAMES[validPastStatus] || validPastStatus) : null;
-  const pastStatusClass = validPastStatus ? (LEAD_STATUS_COLORS[validPastStatus] ?? "bg-gray-400 text-white") : "";
+  // Call Status colors
+  const callClass = CALL_STATUS_COLORS[effectiveCall] ?? "bg-slate-100 text-slate-700 border border-slate-200";
 
   return (
     <div className="mt-1.5 mb-2 flex items-center flex-wrap gap-2 relative">
-      {/* 1. CURRENT STATUS BADGE (Automated) */}
+      {/* 1. PIPELINE STAGE BADGE (Automated Milestone) */}
       <span
-        title={`Current Status: ${displayName}`}
-        className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wide shadow-xs ${statusClass}`}
+        title={`Pipeline Stage: ${stageDisplayName}`}
+        className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wide shadow-xs ${stageClass}`}
       >
         <span className="w-1.5 h-1.5 rounded-full bg-white mr-1.5 opacity-90 animate-pulse" />
-        <span>Current: {displayName}</span>
+        <span>Stage: {stageDisplayName}</span>
       </span>
 
-      {/* 2. PAST STATUS PILL */}
-      {validPastStatus && (
-        <div 
-          className="inline-flex items-center bg-gray-50 border border-gray-200/90 text-gray-700 text-xs px-2.5 py-1 rounded-md shadow-2xs font-medium"
-          title={`Previous Status milestone before ${displayName}: ${pastDisplayName}`}
-        >
-          <History className="w-3 h-3 text-gray-400 mr-1.5" />
-          <span className="text-[10px] uppercase font-bold text-gray-400 mr-1.5">Past:</span>
-          <span className={`inline-flex px-1.5 py-0.2 rounded text-[11px] font-bold ${pastStatusClass} shadow-2xs`}>
-            {pastDisplayName}
-          </span>
-        </div>
-      )}
+      {/* 2. CALL STATUS BADGE (Reachability) */}
+      <span
+        title={`Call Status: ${effectiveCall}`}
+        className={`inline-flex items-center text-xs px-2.5 py-1 rounded-md shadow-2xs font-bold ${callClass}`}
+      >
+        <PhoneCall className="w-3 h-3 mr-1.5 opacity-80" />
+        <span>Call: {effectiveCall}</span>
+      </span>
 
       {/* 3. STATUS HISTORY TRIGGER */}
       {(history.length > 0 || statusChangedAt) && (
@@ -121,13 +112,18 @@ export default function LeadStatusDropdown({
             </div>
 
             <div className="p-5 max-h-80 overflow-y-auto space-y-4">
-              {/* Current Active Status */}
+              {/* Current Active Pipeline Stage & Call Status */}
               <div className="relative pl-6 pb-2 border-l-2 border-emerald-500">
                 <span className="absolute -left-1.5 top-0 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-50" />
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                    🟢 Current: {displayName}
-                  </span>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                      Stage: {stageDisplayName}
+                    </span>
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded-md ${callClass}`}>
+                      Call: {effectiveCall}
+                    </span>
+                  </div>
                   <span className="text-[10px] text-gray-400">Active Now</span>
                 </div>
               </div>
@@ -157,7 +153,7 @@ export default function LeadStatusDropdown({
                 ))
               ) : (
                 <div className="text-xs text-gray-500 italic pl-6">
-                  {pastStatus ? `Previously transitioned from "${pastDisplayName}".` : "No previous status transitions recorded yet."}
+                  {initialPastStatus ? `Previously transitioned from "${DISPLAY_NAMES[initialPastStatus] || initialPastStatus}".` : "No previous stage transitions recorded yet."}
                 </div>
               )}
             </div>

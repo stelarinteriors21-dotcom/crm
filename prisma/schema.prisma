@@ -62,7 +62,8 @@ model Lead {
   phone          String
   email          String?
   source         String       // e.g., FACEBOOK, WEBSITE, MANUAL
-  status         String       @default("NEW")
+  status         String       @default("Fresh") // Pipeline Stage (Milestone)
+  callStatus     String       @default("Not Called") // Call Status (Not Called, Contacted, RNR, Follow Up)
   tag            String?
   budget         String?
   city           String?

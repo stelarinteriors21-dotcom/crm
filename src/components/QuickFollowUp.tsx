@@ -21,7 +21,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
     setSuccess("");
     try {
       await createQuickFollowUp(leadId, minutes);
-      setSuccess(`Follow-up set for ${label}! Status updated to "follow up".`);
+      setSuccess(`Follow-up set for ${label}! Call Status updated to "Follow Up".`);
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("followup_scheduled", { detail: { leadId } }));
       }
@@ -52,7 +52,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
     try {
       const dateIso = new Date(customDateTime).toISOString();
       await scheduleCustomFollowUp(leadId, dateIso, customNote);
-      setSuccess(`Custom follow-up scheduled! Status updated to "follow up".`);
+      setSuccess(`Custom follow-up scheduled! Call Status updated to "Follow Up".`);
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("followup_scheduled", { detail: { leadId } }));
       }
@@ -84,7 +84,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
         <PhoneCall className="w-4 h-4 mr-2 text-[#4f46e5]" /> Quick Follow-up Call
       </h3>
       <p className="text-[11px] text-gray-500 mb-3 leading-relaxed">
-        Need to call them back shortly? Tap a preset to schedule an automatic alert and set status to <strong>follow up</strong>.
+        Need to call them back shortly? Tap a preset to schedule an automatic alert and set Call Status to <strong>Follow Up</strong>.
       </p>
 
       {success && (

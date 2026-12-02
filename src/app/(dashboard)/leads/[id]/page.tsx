@@ -196,7 +196,8 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   <LeadStatusDropdown 
                     leadId={lead.id} 
-                    initialStatus={lead.status ?? "NEW"} 
+                    initialStatus={lead.status ?? "Fresh"} 
+                    callStatus={(lead as any).callStatus ?? "Not Called"}
                     pastStatus={cf.pastStatus}
                     statusHistory={cf.statusHistory}
                     statusChangedAt={cf.statusChangedAt}

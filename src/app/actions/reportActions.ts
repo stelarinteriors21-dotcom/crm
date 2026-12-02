@@ -64,6 +64,7 @@ export async function getTeamTasksData() {
           name: true,
           phone: true,
           status: true,
+          callStatus: true,
         }
       }
     },
@@ -107,7 +108,8 @@ export async function getTeamTasksData() {
           budget: c.lead?.budget || cf["what_is_your_approximate_budget_range?"] || cf.approximateBudget || "—",
           typeOfSpace: cf["what_type_of_space_are_you_looking_to_design?"] || cf.typeOfSpace || "—",
           followUpReason: (() => {
-            const raw = cf.lastFollowUpNote || (c.lead?.status === "RNR" ? cf.staleFollowUpReason : "") || (c.lead?.status === "follow up" ? "Follow-up" : "—");
+            const callSt = (c.lead as any)?.callStatus || c.lead?.status;
+            const raw = cf.lastFollowUpNote || (callSt === "RNR" ? cf.staleFollowUpReason : "") || ((callSt === "Follow Up" || callSt === "follow up") ? "Follow-up" : "—");
             if (/lead remained in/i.test(raw) || /site visit scheduled.*passed/i.test(raw) || raw.toLowerCase() === "follow-up" || raw.toLowerCase() === "follow up") {
               return "Follow-up";
             }

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { ChevronDown, Search, History } from "lucide-react";
+import { ChevronDown, Search, PhoneCall, Layers } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getCallers } from "@/app/actions/leadActions";
-import { LEAD_STATUS_OPTIONS, LEAD_STATUS_COLORS, PAST_MILESTONE_GROUPS } from "@/lib/constants";
+import { CALL_STATUS_OPTIONS, CALL_STATUS_COLORS, LEAD_STATUS_COLORS, PIPELINE_STAGE_GROUPS } from "@/lib/constants";
 
 export default function LeadsFilterDropdowns({ 
   customTags = [], 
@@ -21,13 +21,13 @@ export default function LeadsFilterDropdowns({
   const [assigneeOpen, setAssigneeOpen] = useState(false);
   const [tagMenuOpen, setTagMenuOpen] = useState(false);
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
-  const [statusTab, setStatusTab] = useState<"current" | "past">("current");
+  const [statusTab, setStatusTab] = useState<"stage" | "call">("stage");
   const [dateMenuOpen, setDateMenuOpen] = useState(false);
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const initialStatus = searchParams.get("status");
-  const initialPastStatus = searchParams.get("pastStatus");
+  const initialCallStatus = searchParams.get("callStatus");
   const initialCity = searchParams.get("city");
   
   const [selectedCity, setSelectedCity] = useState<string[]>(
@@ -38,8 +38,8 @@ export default function LeadsFilterDropdowns({
     initialStatus ? initialStatus.split(",") : []
   );
 
-  const [selectedPastStatus, setSelectedPastStatus] = useState<string[]>(
-    initialPastStatus ? initialPastStatus.split(",") : []
+  const [selectedCallStatus, setSelectedCallStatus] = useState<string[]>(
+    initialCallStatus ? initialCallStatus.split(",") : []
   );
   
   const initialStartDate = searchParams.get("startDate") || "";
@@ -77,8 +77,6 @@ export default function LeadsFilterDropdowns({
   
   const [callers, setCallers] = useState<any[]>([]);
 
-  const STATUS_OPTIONS = LEAD_STATUS_OPTIONS;
-
   const TAG_OPTIONS = ["All", ...customTags.map((t: any) => t.name)];
 
   useEffect(() => {
@@ -94,8 +92,8 @@ export default function LeadsFilterDropdowns({
     const s = searchParams.get("status");
     setSelectedStatus(s ? s.split(",") : []);
 
-    const ps = searchParams.get("pastStatus");
-    setSelectedPastStatus(ps ? ps.split(",") : []);
+    const cs = searchParams.get("callStatus");
+    setSelectedCallStatus(cs ? cs.split(",") : []);
 
     const c = searchParams.get("city");
     setSelectedCity(c ? c.split(",") : []);
@@ -172,8 +170,8 @@ export default function LeadsFilterDropdowns({
     setSelectedStatus(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
   };
 
-  const togglePastStatus = (s: string) => {
-    setSelectedPastStatus(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
+  const toggleCallStatus = (s: string) => {
+    setSelectedCallStatus(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
   };
 
   const applyMasterStatus = () => {
@@ -183,31 +181,33 @@ export default function LeadsFilterDropdowns({
     } else {
       params.delete("status");
     }
-    if (selectedPastStatus.length > 0) {
-      params.set("pastStatus", selectedPastStatus.join(","));
+    if (selectedCallStatus.length > 0) {
+      params.set("callStatus", selectedCallStatus.join(","));
     } else {
-      params.delete("pastStatus");
+      params.delete("callStatus");
     }
+    params.delete("pastStatus");
     router.push(`?` + params.toString());
     setStatusMenuOpen(false);
   };
 
   const clearAllStatuses = () => {
     setSelectedStatus([]);
-    setSelectedPastStatus([]);
+    setSelectedCallStatus([]);
     const params = new URLSearchParams(searchParams.toString());
     params.delete("status");
+    params.delete("callStatus");
     params.delete("pastStatus");
     router.push(`?` + params.toString());
     setStatusMenuOpen(false);
   };
 
-  const clearCurrentStatuses = () => {
+  const clearStageStatuses = () => {
     setSelectedStatus([]);
   };
 
-  const clearPastStatuses = () => {
-    setSelectedPastStatus([]);
+  const clearCallStatuses = () => {
+    setSelectedCallStatus([]);
   };
 
   const toggleCity = (c: string) => {
@@ -375,19 +375,19 @@ export default function LeadsFilterDropdowns({
         )}
       </div>
 
-      {/* Unified Master Status Filter (Combines Current Status & Previous Milestone Stages) */}
+      {/* Unified Status Filter (Pipeline Stage & Call Status) */}
       <div className="relative shrink-0">
         <button 
           type="button"
           onClick={() => toggleMenu("status")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-            (selectedStatus.length > 0 || selectedPastStatus.length > 0)
+            (selectedStatus.length > 0 || selectedCallStatus.length > 0)
               ? 'bg-purple-50 text-[#4f46e5] border-purple-200 font-bold shadow-2xs' 
               : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
-          title="Filter leads by current status and previous milestone stages"
+          title="Filter leads by Pipeline Stage and Call Status"
         >
-          Status {(selectedStatus.length + selectedPastStatus.length) > 0 && `(${selectedStatus.length + selectedPastStatus.length})`} <ChevronDown className="w-3 h-3 ml-1.5" />
+          Stage / Call {(selectedStatus.length + selectedCallStatus.length) > 0 && `(${selectedStatus.length + selectedCallStatus.length})`} <ChevronDown className="w-3 h-3 ml-1.5" />
         </button>
 
         {statusMenuOpen && (
@@ -397,10 +397,10 @@ export default function LeadsFilterDropdowns({
               {/* Header */}
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/70">
                 <div>
-                  <span className="text-sm font-bold text-gray-800 block">Status Filter</span>
-                  <span className="text-[10px] text-gray-500">Current status & previous milestone stages</span>
+                  <span className="text-sm font-bold text-gray-800 block">Stage & Call Filter</span>
+                  <span className="text-[10px] text-gray-500">Combine deal milestones & call reachability</span>
                 </div>
-                {(selectedStatus.length > 0 || selectedPastStatus.length > 0) && (
+                {(selectedStatus.length > 0 || selectedCallStatus.length > 0) && (
                   <button 
                     type="button"
                     className="text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer" 
@@ -411,18 +411,18 @@ export default function LeadsFilterDropdowns({
                 )}
               </div>
 
-              {/* Segmented Tab Navigation: Current Status vs Previous Milestones */}
+              {/* Segmented Tab Navigation: Pipeline Stage vs Call Status */}
               <div className="p-1.5 bg-gray-100/80 border-b border-gray-200 flex gap-1">
                 <button
                   type="button"
-                  onClick={() => setStatusTab("current")}
+                  onClick={() => setStatusTab("stage")}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                    statusTab === "current"
+                    statusTab === "stage"
                       ? "bg-white text-[#4f46e5] shadow-xs"
                       : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
                   }`}
                 >
-                  <span>Current Status</span>
+                  <span>Pipeline Stage</span>
                   {selectedStatus.length > 0 && (
                     <span className="px-1.5 py-0.2 bg-purple-100 text-[#4f46e5] rounded-full text-[10px] font-bold">
                       {selectedStatus.length}
@@ -432,17 +432,17 @@ export default function LeadsFilterDropdowns({
 
                 <button
                   type="button"
-                  onClick={() => setStatusTab("past")}
+                  onClick={() => setStatusTab("call")}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                    statusTab === "past"
+                    statusTab === "call"
                       ? "bg-white text-blue-700 shadow-xs"
                       : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
                   }`}
                 >
-                  <span>Previous Milestone</span>
-                  {selectedPastStatus.length > 0 && (
+                  <span>Call Status</span>
+                  {selectedCallStatus.length > 0 && (
                     <span className="px-1.5 py-0.2 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold">
-                      {selectedPastStatus.length}
+                      {selectedCallStatus.length}
                     </span>
                   )}
                 </button>
@@ -450,7 +450,54 @@ export default function LeadsFilterDropdowns({
 
               {/* Body Area */}
               <div className="flex-1 overflow-y-auto max-h-72 p-2 divide-y divide-gray-100">
-                {statusTab === "current" ? (
+                {statusTab === "stage" ? (
+                  <div className="space-y-3">
+                    <div className="p-2 bg-purple-50/70 border border-purple-100 rounded-lg text-purple-900 text-xs">
+                      <p className="font-semibold flex items-center">
+                        <Layers className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" />
+                        Deal & Work Milestones
+                      </p>
+                      <p className="text-[11px] text-purple-700 mt-0.5">
+                        Never overwritten by phone calls. Select one or more milestones (e.g. Site Visit Done or Quotation Shared).
+                      </p>
+                    </div>
+
+                    {selectedStatus.length > 0 && (
+                      <div className="flex justify-between items-center px-1">
+                        <span className="text-[11px] font-semibold text-purple-800">{selectedStatus.length} stage(s) selected</span>
+                        <button type="button" onClick={clearStageStatuses} className="text-[11px] text-[#4f46e5] hover:underline">
+                          Clear Stages
+                        </button>
+                      </div>
+                    )}
+
+                    {PIPELINE_STAGE_GROUPS.map(group => (
+                      <div key={group.category} className="space-y-1">
+                        <div className="px-2 pt-1 pb-0.5">
+                          <span className="text-[11px] font-bold text-gray-800 tracking-wide block">{group.category}</span>
+                          <span className="text-[10px] text-gray-400 block">{group.description}</span>
+                        </div>
+                        <div className="space-y-0.5">
+                          {group.statuses.map(s => {
+                            const colorClass = LEAD_STATUS_COLORS[s] ?? "bg-gray-400 text-white";
+                            return (
+                              <label key={s} className="flex items-center text-[12.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
+                                <input 
+                                  type="checkbox" 
+                                  checked={selectedStatus.includes(s)}
+                                  onChange={() => toggleStatus(s)}
+                                  className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                                /> 
+                                <span className={`w-2 h-2 rounded-full mr-2 shrink-0 ${colorClass}`} />
+                                <span className="truncate">{s}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
                   <div>
                     {/* Quick Filter: Violations */}
                     <div className="p-1.5 mb-1.5 border border-red-100 rounded-lg bg-red-50/70">
@@ -484,100 +531,59 @@ export default function LeadsFilterDropdowns({
                       </label>
                     </div>
 
-                    {/* Current Status Options */}
+                    <div className="p-2 mb-2 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900 text-xs">
+                      <p className="font-semibold flex items-center">
+                        <PhoneCall className="w-3.5 h-3.5 mr-1 text-blue-600" />
+                        Call Reachability Status
+                      </p>
+                      <p className="text-[11px] text-blue-700 mt-0.5">
+                        Updates automatically on every call attempt without overwriting your Pipeline Stage.
+                      </p>
+                    </div>
+
+                    {/* Call Status Options */}
                     <div className="space-y-0.5">
                       <div className="flex justify-between items-center px-2 py-1">
-                        <span className="text-[10px] uppercase font-bold text-gray-400">All Current Statuses</span>
-                        {selectedStatus.length > 0 && (
-                          <button type="button" onClick={clearCurrentStatuses} className="text-[11px] text-gray-500 hover:text-gray-800">
-                            Clear Current ({selectedStatus.length})
+                        <span className="text-[10px] uppercase font-bold text-gray-400">All Call Statuses</span>
+                        {selectedCallStatus.length > 0 && (
+                          <button type="button" onClick={clearCallStatuses} className="text-[11px] text-gray-500 hover:text-gray-800">
+                            Clear ({selectedCallStatus.length})
                           </button>
                         )}
                       </div>
-                      {STATUS_OPTIONS.map(s => {
-                        const colorClass = LEAD_STATUS_COLORS[s] ?? "bg-gray-400 text-white";
+                      {CALL_STATUS_OPTIONS.map(cs => {
+                        const badgeClass = CALL_STATUS_COLORS[cs] ?? "bg-slate-100 text-slate-700";
                         return (
-                          <label key={s} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
+                          <label key={cs} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
                             <input 
                               type="checkbox" 
-                              checked={selectedStatus.includes(s)}
-                              onChange={() => toggleStatus(s)}
-                              className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                              checked={selectedCallStatus.includes(cs)}
+                              onChange={() => toggleCallStatus(cs)}
+                              className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-blue-600 focus:ring-blue-500" 
                             /> 
-                            <span className={`w-2 h-2 rounded-full mr-2 shrink-0 ${colorClass}`} />
-                            <span className="truncate">{s}</span>
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${badgeClass}`}>{cs}</span>
                           </label>
                         );
                       })}
                     </div>
-                  </div>
-                ) : (
-                  /* PREVIOUS MILESTONE TAB: Whitelisted milestones only */
-                  <div className="space-y-3">
-                    <div className="p-2 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900 text-xs">
-                      <p className="font-semibold flex items-center">
-                        <History className="w-3.5 h-3.5 mr-1 text-blue-600" />
-                        Previous Milestone Stages Only
-                      </p>
-                      <p className="text-[11px] text-blue-700 mt-0.5">
-                        Shows leads that previously passed through these operational milestones. Non-milestones (Fresh, RNR, Contacted, Follow Up & Junk) are excluded.
-                      </p>
-                    </div>
-
-                    {/* Clear past milestone selection */}
-                    {selectedPastStatus.length > 0 && (
-                      <div className="flex justify-between items-center px-1">
-                        <span className="text-[11px] font-semibold text-blue-800">{selectedPastStatus.length} milestone(s) selected</span>
-                        <button type="button" onClick={clearPastStatuses} className="text-[11px] text-blue-600 hover:underline">
-                          Clear Milestones
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Grouped Milestone Sections */}
-                    {PAST_MILESTONE_GROUPS.map(group => (
-                      <div key={group.category} className="space-y-1">
-                        <div className="px-2 pt-1 pb-0.5">
-                          <span className="text-[11px] font-bold text-gray-800 tracking-wide block">{group.category}</span>
-                          <span className="text-[10px] text-gray-400 block">{group.description}</span>
-                        </div>
-                        <div className="space-y-0.5">
-                          {group.statuses.map(s => {
-                            const colorClass = LEAD_STATUS_COLORS[s] ?? "bg-gray-400 text-white";
-                            return (
-                              <label key={s} className="flex items-center text-[12.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
-                                <input 
-                                  type="checkbox" 
-                                  checked={selectedPastStatus.includes(s)}
-                                  onChange={() => togglePastStatus(s)}
-                                  className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-blue-600 focus:ring-blue-500" 
-                                /> 
-                                <span className={`w-2 h-2 rounded-full mr-2 shrink-0 ${colorClass}`} />
-                                <span className="truncate">{s}</span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
                   </div>
                 )}
               </div>
 
               {/* Footer with active chips and Apply button */}
               <div className="p-3 border-t border-gray-100 bg-gray-50/50 flex flex-col gap-2">
-                {(selectedStatus.length > 0 || selectedPastStatus.length > 0) && (
+                {(selectedStatus.length > 0 || selectedCallStatus.length > 0) && (
                   <div className="flex flex-wrap gap-1 max-h-16 overflow-y-auto">
                     {selectedStatus.map(s => (
-                      <span key={`cur-${s}`} className="inline-flex items-center text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">
-                        Current: {s}
+                      <span key={`stage-${s}`} className="inline-flex items-center text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">
+                        Stage: {s}
                         <button type="button" onClick={() => toggleStatus(s)} className="ml-1 text-purple-600 hover:text-purple-900 font-bold cursor-pointer">×</button>
                       </span>
                     ))}
-                    {selectedPastStatus.map(s => (
-                      <span key={`past-${s}`} className="inline-flex items-center text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">
-                        Past: {s}
-                        <button type="button" onClick={() => togglePastStatus(s)} className="ml-1 text-blue-600 hover:text-blue-900 font-bold cursor-pointer">×</button>
+                    {selectedCallStatus.map(cs => (
+                      <span key={`call-${cs}`} className="inline-flex items-center text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">
+                        Call: {cs}
+                        <button type="button" onClick={() => toggleCallStatus(cs)} className="ml-1 text-blue-600 hover:text-blue-900 font-bold cursor-pointer">×</button>
                       </span>
                     ))}
                   </div>
@@ -589,7 +595,7 @@ export default function LeadsFilterDropdowns({
                     onClick={applyMasterStatus} 
                     className="flex-1 bg-[#4f46e5] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-xs cursor-pointer"
                   >
-                    Apply Status Filter {(selectedStatus.length + selectedPastStatus.length) > 0 && `(${selectedStatus.length + selectedPastStatus.length})`}
+                    Apply Filter {(selectedStatus.length + selectedCallStatus.length) > 0 && `(${selectedStatus.length + selectedCallStatus.length})`}
                   </button>
                   <button 
                     type="button"

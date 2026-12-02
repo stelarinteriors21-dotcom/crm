@@ -46,7 +46,13 @@ export async function checkAndProcessStaleConvertingLeads(organizationId?: strin
       where: {
         ...(organizationId ? { organizationId } : {}),
         ...hiddenExclusion,
-        status: "RNR"
+        status: {
+          notIn: [...CONVERTED_STATUSES, ...JUNK_STATUSES]
+        },
+        OR: [
+          { callStatus: "RNR" },
+          { status: "RNR" }
+        ]
       },
       include: {
         assignedTo: true,
@@ -77,7 +83,7 @@ export async function checkAndProcessStaleConvertingLeads(organizationId?: strin
     const processedLeads = [];
 
     for (const lead of activeLeads) {
-      if (lead.status !== "RNR") continue;
+      if (lead.callStatus !== "RNR" && lead.status !== "RNR") continue;
       const cf = (lead.customFields as any) || {};
 
       // If already flagged for auto follow-up and pending action, skip to prevent duplicate tasks
@@ -611,16 +617,20 @@ export async function getWorkflowViolationLeadIds(organizationId: string, assign
       }
     }
 
-    // 3. Stale Converting Stage Leads (24h timeout) - strictly RNR
+    // 3. Stale Converting Stage Leads (24h timeout) - strictly RNR Call Status
     const staleLeads = await prisma.lead.findMany({
       where: {
         organizationId,
         ...assignedFilter,
         ...hiddenExclusion,
-        status: "RNR",
-        OR: [
-          { customFields: { path: ['staleConvertingAlert'], equals: true } },
-          { customFields: { path: ['isAutoFollowUp'], equals: true } }
+        AND: [
+          { OR: [{ callStatus: "RNR" }, { status: "RNR" }] },
+          {
+            OR: [
+              { customFields: { path: ['staleConvertingAlert'], equals: true } },
+              { customFields: { path: ['isAutoFollowUp'], equals: true } }
+            ]
+          }
         ]
       },
       select: { id: true }
@@ -733,7 +743,8 @@ export async function getActionRequiredLeads() {
     const cf = (lead.customFields as any) || {};
     const isReassigned = !!lead.previousAssigneeId || !!cf.isReassigned || !!cf.reassignedAt;
     const sLower = (lead.status || "").trim().toLowerCase();
-    const isFollowUp = sLower === "follow up" || sLower === "followup";
+    const csLower = (lead.callStatus || "").trim().toLowerCase();
+    const isFollowUp = sLower === "follow up" || sLower === "followup" || csLower === "follow up" || csLower === "followup";
 
     // Requirement: For a lead who is reassigned, no need for the alert every 2 hours if their status is not followup
     if (isReassigned && !isFollowUp) {
@@ -773,16 +784,20 @@ export async function getActionRequiredLeads() {
     }
   }
 
-  // 3. Stale Converting Stage Leads (>24h without converting, strictly RNR)
+  // 3. Stale Converting Stage Leads (>24h without converting, strictly RNR Call Status)
   const staleLeads = await prisma.lead.findMany({
     where: {
       organizationId: user.organizationId,
       assignedToId: user.id,
       ...hiddenExclusion,
-      status: "RNR",
-      OR: [
-        { customFields: { path: ['staleConvertingAlert'], equals: true } },
-        { customFields: { path: ['isAutoFollowUp'], equals: true } }
+      AND: [
+        { OR: [{ callStatus: "RNR" }, { status: "RNR" }] },
+        {
+          OR: [
+            { customFields: { path: ['staleConvertingAlert'], equals: true } },
+            { customFields: { path: ['isAutoFollowUp'], equals: true } }
+          ]
+        }
       ]
     }
   });
