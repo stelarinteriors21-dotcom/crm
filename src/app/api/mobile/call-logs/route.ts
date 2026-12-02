@@ -268,23 +268,28 @@ export async function POST(request: Request) {
         // Automation 1: Attended call OR call logged before scheduled follow-up -> complete follow-up & change to Contacted
         await handleConnectedCallAutomations(leadId, Math.max(duration, 1), finalUserId);
       } else if (duration === 0) {
-        // Automation 2: Call not attended -> update Call Status to RNR (NEVER overwrite Pipeline Stage)
+        // Automation 2: Call not attended -> update Call Status to RNR.
+        // Only update Pipeline Stage from "Fresh"/"NEW"/"PENDING" -> "RNR" so Fresh leads don't stay Fresh once called.
+        // Never overwrite "Contacted" or deeper milestones (Site Visit, Quotation, Won, Junk).
         const closedStages = ['Won', 'Advance recieved', 'Pay Pending', 'Junk', 'Lost', 'Job enquiry', 'just curious', 'Hold'];
         const effectiveStage = getEffectivePipelineStage(lead);
         if (!closedStages.includes(effectiveStage)) {
           const currentSlot = await getCurrentRnrSlot();
           const isCallStatusChangingToRnr = lead.callStatus !== 'RNR';
-          const normalizedStage = effectiveStage !== lead.status ? effectiveStage : undefined;
+          const initialFreshStages = new Set(['fresh', 'new', 'pending']);
+          const nextStage = initialFreshStages.has((effectiveStage || '').trim().toLowerCase()) ? 'RNR' : effectiveStage;
+          const stageChanged = nextStage !== lead.status;
           await prisma.lead.update({
             where: { id: leadId },
             data: { 
               callStatus: 'RNR',
-              ...(normalizedStage ? { status: normalizedStage } : {}),
+              ...(stageChanged ? { status: nextStage } : {}),
               customFields: {
                 ...cf,
                 rnrLastAttemptAt: new Date().toISOString(),
                 ...(currentSlot ? { rnrLastSlot: currentSlot.slotId } : {}),
-                ...(isCallStatusChangingToRnr ? { callStatusChangedAt: new Date().toISOString() } : {})
+                ...(isCallStatusChangingToRnr ? { callStatusChangedAt: new Date().toISOString() } : {}),
+                ...(stageChanged ? { statusChangedAt: new Date().toISOString() } : {})
               },
               ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
             }

@@ -44,7 +44,9 @@ export const CALL_STATUS_COLORS: Record<string, string> = {
 
 export const PIPELINE_STAGE_OPTIONS = [
   "Fresh",
+  "RNR",
   "Contacted",
+  "follow up",
   "Site visit Scheduled",
   "Site visit Rescheduled",
   "Site visit done",
@@ -82,11 +84,13 @@ export const LEAD_STATUS_OPTIONS = [
 
 export const PIPELINE_STAGE_GROUPS = [
   {
-    category: "Initial Stage",
-    description: "New leads or initial conversations before site visit / estimate",
+    category: "Initial & Calling Stages",
+    description: "Uncalled fresh leads or pre-visit calling stages",
     statuses: [
       "Fresh",
-      "Contacted"
+      "RNR",
+      "Contacted",
+      "follow up"
     ]
   },
   {
@@ -291,10 +295,6 @@ const CALL_ONLY_STATUS_SET = new Set([
   "new",
   "fresh",
   "pending",
-  "rnr",
-  "follow up",
-  "followup",
-  "follow-up",
   "call not connected",
 ]);
 
@@ -373,9 +373,10 @@ export function getEffectivePipelineStage(lead: { status?: string | null; callSt
   const pastMilestone = getLeadPastMilestone(cf, norm);
   if (pastMilestone) return pastMilestone;
 
-  if ((lead.callStatus || "").trim().toLowerCase() === "contacted") {
-    return "Contacted";
-  }
+  const csLow = (lead.callStatus || "").trim().toLowerCase();
+  if (csLow === "contacted") return "Contacted";
+  if (csLow === "rnr") return "RNR";
+  if (csLow === "follow up" || csLow === "followup" || csLow === "follow-up") return "follow up";
 
   return "Fresh";
 }

@@ -31,12 +31,15 @@ export async function scheduleFollowUpDate(leadId: string, dateIsoString: string
   });
 
   const effectiveStage = getEffectivePipelineStage(lead);
+  const initialFreshStages = new Set(["fresh", "new", "pending"]);
+  const nextStage = initialFreshStages.has((effectiveStage || "").trim().toLowerCase()) ? "follow up" : effectiveStage;
+  const stageChanged = nextStage !== lead.status;
 
   await prisma.lead.update({
     where: { id: leadId },
     data: { 
       callStatus: "Follow Up",
-      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
+      ...(stageChanged ? { status: nextStage } : {}),
       customFields 
     }
   });

@@ -1319,12 +1319,15 @@ export async function createQuickFollowUp(leadId: string, minutes: number) {
   delete (updatedCustomFields as any).last48hInactivityEmailedAt;
 
   const effectiveStage = getEffectivePipelineStage(lead);
+  const initialFreshStages = new Set(["fresh", "new", "pending"]);
+  const nextStage = initialFreshStages.has((effectiveStage || "").trim().toLowerCase()) ? "follow up" : effectiveStage;
+  const stageChanged = nextStage !== lead.status;
 
   await prisma.lead.update({
     where: { id: leadId },
     data: {
       callStatus: "Follow Up",
-      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
+      ...(stageChanged ? { status: nextStage } : {}),
       customFields: updatedCustomFields
     }
   });
@@ -1426,12 +1429,15 @@ export async function scheduleCustomFollowUp(leadId: string, dateIsoString: stri
   delete (updatedCustomFields as any).last48hInactivityEmailedAt;
 
   const effectiveStage = getEffectivePipelineStage(lead);
+  const initialFreshStages = new Set(["fresh", "new", "pending"]);
+  const nextStage = initialFreshStages.has((effectiveStage || "").trim().toLowerCase()) ? "follow up" : effectiveStage;
+  const stageChanged = nextStage !== lead.status;
 
   await prisma.lead.update({
     where: { id: leadId },
     data: {
       callStatus: "Follow Up",
-      ...(effectiveStage !== lead.status ? { status: effectiveStage } : {}),
+      ...(stageChanged ? { status: nextStage } : {}),
       customFields: updatedCustomFields
     }
   });

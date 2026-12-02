@@ -58,9 +58,10 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
 
     // Separate Deal Stage vs Call Status:
     // Connected calls always set callStatus -> "Contacted".
-    // If Pipeline Stage is still initial ("Fresh"/"NEW"/"PENDING"), advance it to "Contacted".
-    // Never overwrite deeper milestones (Site Visit, Quotation, Won, etc.).
-    const nextStage = currentStage === "Fresh" ? "Contacted" : currentStage;
+    // If Pipeline Stage is still pre-contact ("Fresh", "NEW", "PENDING", "RNR", "follow up"),
+    // advance it to "Contacted". Never overwrite deeper milestones (Site Visit, Quotation, Won, etc.).
+    const preContactStages = new Set(["fresh", "new", "pending", "rnr", "follow up", "followup"]);
+    const nextStage = preContactStages.has((currentStage || "").trim().toLowerCase()) ? "Contacted" : currentStage;
     const stageChanged = nextStage !== lead.status;
 
     await prisma.lead.update({

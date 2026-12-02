@@ -508,7 +508,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                    <label className="block text-xs font-medium text-gray-500 mb-1">Update Pipeline Stage</label>
                    <select name="status" className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#4f46e5]">
                      <option value="">Select new stage...</option>
-                      {PIPELINE_STAGE_OPTIONS.filter(opt => opt !== 'Fresh').map(opt => (
+                      {PIPELINE_STAGE_OPTIONS.filter(opt => !['Fresh', 'RNR', 'follow up'].includes(opt)).map(opt => (
                         <option key={opt} value={opt} className="bg-white text-gray-900 font-medium">{opt}</option>
                       ))}
                    </select>
