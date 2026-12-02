@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { LEAD_STATUS_COLORS, LEAD_STATUS_OPTIONS, isPastMilestoneStatus, getLeadPastMilestone } from "@/lib/constants";
-import { updateLeadStatus } from "@/app/actions/leadActions";
-import { History, ChevronDown, Check, ArrowRight, X, Clock, User } from "lucide-react";
+import { LEAD_STATUS_COLORS, isPastMilestoneStatus, getLeadPastMilestone } from "@/lib/constants";
+import { History, ArrowRight, X, Clock, User } from "lucide-react";
 import { formatDeterministicDateTime } from "@/lib/dateUtils";
 
 const DISPLAY_NAMES: Record<string, string> = {
@@ -45,12 +44,10 @@ export default function LeadStatusDropdown({
     ? initialPastStatus 
     : getLeadPastMilestone({ statusHistory: initialHistory, pastStatus: initialPastStatus }, initialStatus);
 
-  const [currentStatus, setCurrentStatus] = useState<string>(initialStatus || "Fresh");
-  const [pastStatus, setPastStatus] = useState<string | null>(initialValidPast);
-  const [history, setHistory] = useState<StatusHistoryItem[]>(initialHistory);
-  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const currentStatus = initialStatus || "Fresh";
+  const pastStatus = initialValidPast;
+  const history = initialHistory;
   const [showHistoryModal, setShowHistoryModal] = useState<boolean>(false);
-  const [updating, setUpdating] = useState<boolean>(false);
 
   // Clean status name
   const rawStatus = currentStatus || "Fresh";
@@ -62,89 +59,16 @@ export default function LeadStatusDropdown({
   const pastDisplayName = validPastStatus ? (DISPLAY_NAMES[validPastStatus] || validPastStatus) : null;
   const pastStatusClass = validPastStatus ? (LEAD_STATUS_COLORS[validPastStatus] ?? "bg-gray-400 text-white") : "";
 
-  const handleSelectStatus = async (newStatus: string) => {
-    if (newStatus === currentStatus) {
-      setMenuOpen(false);
-      return;
-    }
-    setUpdating(true);
-    setMenuOpen(false);
-
-    try {
-      const oldStatus = currentStatus;
-      await updateLeadStatus(leadId, newStatus);
-      
-      setCurrentStatus(newStatus);
-      if (isPastMilestoneStatus(oldStatus)) {
-        setPastStatus(oldStatus);
-      }
-      setHistory(prev => [
-        {
-          from: oldStatus,
-          to: newStatus,
-          changedAt: new Date().toISOString()
-        },
-        ...prev
-      ]);
-    } catch (err: any) {
-      alert("Failed to update status: " + (err?.message || "Unknown error"));
-    } finally {
-      setUpdating(false);
-    }
-  };
-
   return (
     <div className="mt-1.5 mb-2 flex items-center flex-wrap gap-2 relative">
-      {/* 1. CURRENT STATUS BADGE & DROPDOWN */}
-      <div className="relative inline-flex items-center">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          disabled={updating}
-          title={`Click to change Current Status (Currently: ${displayName})`}
-          className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wide shadow-xs cursor-pointer hover:opacity-95 transition-all ${statusClass}`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-white mr-1.5 opacity-90 animate-pulse" />
-          <span className="mr-1">Current: {displayName}</span>
-          <ChevronDown className="w-3 h-3 opacity-80" />
-        </button>
-
-        {/* Status Dropdown Menu */}
-        {menuOpen && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
-            <div className="absolute left-0 top-full mt-1.5 w-60 max-h-72 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-y-auto divide-y divide-gray-100 p-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase text-gray-400">
-                Select New Status
-              </div>
-              <div className="py-1">
-                {LEAD_STATUS_OPTIONS.map((opt) => {
-                  const optDisplay = DISPLAY_NAMES[opt] || opt;
-                  const isCurrent = opt === currentStatus;
-                  const optColor = LEAD_STATUS_COLORS[opt] ?? "bg-gray-400 text-white";
-
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => handleSelectStatus(opt)}
-                      className={`w-full text-left px-2.5 py-1.5 text-xs flex items-center justify-between rounded-lg hover:bg-gray-50 transition-colors ${
-                        isCurrent ? "font-bold text-[#4f46e5]" : "text-gray-700"
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <span className={`w-2 h-2 rounded-full ${optColor}`} />
-                        <span className="truncate">{optDisplay}</span>
-                      </div>
-                      {isCurrent && <Check className="w-3.5 h-3.5 text-[#4f46e5]" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+      {/* 1. CURRENT STATUS BADGE (Automated) */}
+      <span
+        title={`Current Status: ${displayName}`}
+        className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wide shadow-xs ${statusClass}`}
+      >
+        <span className="w-1.5 h-1.5 rounded-full bg-white mr-1.5 opacity-90 animate-pulse" />
+        <span>Current: {displayName}</span>
+      </span>
 
       {/* 2. PAST STATUS PILL */}
       {validPastStatus && (
