@@ -582,52 +582,58 @@ export async function snoozeRnrLead(leadId: string, minutes: number = 15) {
   }
 }
 
-export async function getPendingLeadForUser(): Promise<any> {
+export async function getPendingAlertsForUser(): Promise<{ pendingLeads: any[]; rnrLeads: any[] }> {
   const user = await getCurrentUser();
-  if (!user || user.role !== "TELECALLER") return null;
+  if (!user || user.role !== "TELECALLER") return { pendingLeads: [], rnrLeads: [] };
 
   const hiddenExclusion = await getHiddenFormExclusionWhere(user.organizationId);
+  const now = new Date();
 
-  // 1. Check if any snoozed lead is ready to wake up
-  const snoozedLead = await prisma.lead.findFirst({
+  // 1. Wake up any snoozed leads ready now
+  const snoozedLeads = await prisma.lead.findMany({
     where: {
       organizationId: user.organizationId,
       assignedStatus: 'SNOOZED',
       assignedToId: user.id,
-      snoozedUntil: { lte: new Date() },
+      snoozedUntil: { lte: now },
       ...hiddenExclusion,
     },
     orderBy: { snoozedUntil: 'asc' }
   });
 
-  if (snoozedLead) {
-    const updated = await prisma.lead.update({
-      where: { id: snoozedLead.id },
-      data: { assignedStatus: 'PENDING', assignedAt: new Date(), snoozedUntil: null }
+  if (snoozedLeads.length > 0) {
+    await prisma.lead.updateMany({
+      where: { id: { in: snoozedLeads.map(l => l.id) } },
+      data: { assignedStatus: 'PENDING', assignedAt: now, snoozedUntil: null }
     });
     if (user.fcmToken) {
-      await sendPushNotification(user.fcmToken, 'Snooze Over! ⏰', `Time to call ${updated.name}`);
+      await sendPushNotification(
+        user.fcmToken,
+        'Snooze Over! ⏰',
+        snoozedLeads.length === 1
+          ? `Time to call ${snoozedLeads[0].name}`
+          : `Time to call ${snoozedLeads.length} snoozed leads`
+      ).catch(() => {});
     }
-    return updated;
   }
 
-  // 2. Otherwise get normal pending fresh lead
-  const lead = await prisma.lead.findFirst({
-    where: { 
+  // 2. Fetch ALL pending assigned leads
+  const pendingLeads = await prisma.lead.findMany({
+    where: {
       organizationId: user.organizationId,
       assignedStatus: 'PENDING',
       assignedToId: user.id,
       ...hiddenExclusion,
     },
-    orderBy: { assignedAt: 'desc' }
+    orderBy: { assignedAt: 'desc' },
+    take: 50,
   });
-  
-  if (lead) return lead;
 
-  // 3. Scheduled RNR Redial Alerts (Every 2 hours)
+  // 3. Fetch ALL eligible RNR redial leads for current 2-hour slot
+  const eligibleRnrLeads: any[] = [];
   const currentSlot = await getCurrentRnrSlot();
   if (currentSlot) {
-    const rnrLeads = await prisma.lead.findMany({
+    const rnrCandidates = await prisma.lead.findMany({
       where: {
         organizationId: user.organizationId,
         assignedToId: user.id,
@@ -640,46 +646,107 @@ export async function getPendingLeadForUser(): Promise<any> {
         ...hiddenExclusion,
       },
       orderBy: { createdAt: 'desc' },
-      take: 50,
+      take: 100,
     });
 
-    const now = new Date();
-    for (const rLead of rnrLeads) {
+    for (const rLead of rnrCandidates) {
       const cf = (rLead.customFields as any) || {};
 
-      // Check if snoozed
       if (cf.rnrSnoozedUntil) {
         const snoozeDate = new Date(cf.rnrSnoozedUntil);
-        if (snoozeDate > now) {
-          continue; // still snoozed
-        }
+        if (snoozeDate > now) continue;
       }
 
-      // Check if already handled in this 2-hour time slot
       if (cf.rnrLastSlot === currentSlot.slotId) {
         continue;
       }
 
-      // Check if at least 2 hours have elapsed since the last attempt
       if (cf.rnrLastAttemptAt) {
         const lastAttemptTime = new Date(cf.rnrLastAttemptAt).getTime();
         const twoHoursMs = 2 * 60 * 60 * 1000;
         if (now.getTime() - lastAttemptTime < twoHoursMs) {
-          continue; // less than 2 hours since last attempt
+          continue;
         }
       }
 
-      // Eligible RNR lead found for this slot!
-      return {
+      eligibleRnrLeads.push({
         ...rLead,
         isRnrAlert: true,
         rnrSlotId: currentSlot.slotId,
         rnrSlotLabel: currentSlot.label,
-      };
+      });
     }
   }
 
-  return null;
+  return {
+    pendingLeads,
+    rnrLeads: eligibleRnrLeads,
+  };
+}
+
+export async function dismissAllRnrAlerts(leadIds: string[], slotId: string) {
+  try {
+    if (!leadIds || leadIds.length === 0) return { success: true };
+    const leads = await prisma.lead.findMany({
+      where: { id: { in: leadIds } },
+      select: { id: true, customFields: true }
+    });
+    const nowIso = new Date().toISOString();
+    await Promise.all(
+      leads.map((l) => {
+        const cf = (l.customFields as any) || {};
+        return prisma.lead.update({
+          where: { id: l.id },
+          data: {
+            customFields: {
+              ...cf,
+              rnrLastSlot: slotId,
+              rnrLastAttemptAt: nowIso,
+              rnrSnoozedUntil: null,
+            }
+          }
+        });
+      })
+    );
+    return { success: true };
+  } catch (err: any) {
+    console.error("Failed to dismiss all RNR alerts:", err);
+    return { error: err.message };
+  }
+}
+
+export async function snoozeAllRnrLeads(leadIds: string[], minutes: number = 15) {
+  try {
+    if (!leadIds || leadIds.length === 0) return { success: true };
+    const leads = await prisma.lead.findMany({
+      where: { id: { in: leadIds } },
+      select: { id: true, customFields: true }
+    });
+    const snoozedUntil = new Date(Date.now() + minutes * 60 * 1000).toISOString();
+    await Promise.all(
+      leads.map((l) => {
+        const cf = (l.customFields as any) || {};
+        return prisma.lead.update({
+          where: { id: l.id },
+          data: {
+            customFields: {
+              ...cf,
+              rnrSnoozedUntil: snoozedUntil,
+            }
+          }
+        });
+      })
+    );
+    return { success: true };
+  } catch (err: any) {
+    console.error("Failed to snooze all RNR leads:", err);
+    return { error: err.message };
+  }
+}
+
+export async function getPendingLeadForUser(): Promise<any> {
+  const { pendingLeads, rnrLeads } = await getPendingAlertsForUser();
+  return pendingLeads[0] || rnrLeads[0] || null;
 }
 
 export async function escalateLead(leadId: string, isManualPass: boolean = true) {

@@ -706,17 +706,6 @@ export default function WhatsAppHubClient({
           <div>
             <h1 className="text-sm font-bold text-gray-900 leading-tight flex items-center gap-2">
               <span>WhatsApp Business Hub</span>
-              {config.isConnected ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Meta Cloud API Active
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  Web / Local Companion Active
-                </span>
-              )}
             </h1>
             <p className="text-[11px] text-gray-500 hidden sm:block">
               Send quotations, site visit photos, and chat directly with clients
@@ -727,30 +716,6 @@ export default function WhatsAppHubClient({
         {/* Action Toolbar (Admin Only) */}
         {isAdmin && (
           <div className="flex items-center space-x-2">
-            {/* Test Sound & Inbound Alert */}
-            <button
-              type="button"
-              onClick={handleTestNotification}
-              className="flex items-center px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
-              title="Test WhatsApp audio chime, desktop push, and floating notification"
-            >
-              <Bell className="w-3.5 h-3.5 mr-1 text-emerald-600" />
-              <span>Test Alert</span>
-            </button>
-
-            {/* Simulate Client Response (Testing tool) */}
-            {activeConversation && (
-              <button
-                type="button"
-                onClick={() => setShowSimulateModal(true)}
-                className="hidden lg:flex items-center px-2.5 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
-                title="Simulate incoming client reply or document"
-              >
-                <Sparkles className="w-3.5 h-3.5 mr-1 text-purple-600" />
-                Simulate Inbound
-              </button>
-            )}
-
             {/* Launch Web Companion */}
             <button
               type="button"
