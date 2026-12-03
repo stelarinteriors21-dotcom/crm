@@ -716,17 +716,6 @@ export default function WhatsAppHubClient({
         {/* Action Toolbar (Admin Only) */}
         {isAdmin && (
           <div className="flex items-center space-x-2">
-            {/* Launch Web Companion */}
-            <button
-              type="button"
-              onClick={handleLaunchWebCompanion}
-              className="flex items-center px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
-              title="Open WhatsApp Web desktop popup"
-            >
-              <Smartphone className="w-3.5 h-3.5 mr-1 text-emerald-600" />
-              <span className="hidden sm:inline">WhatsApp Web</span>
-            </button>
-
             {/* Connect API Settings Button */}
             <button
               type="button"
