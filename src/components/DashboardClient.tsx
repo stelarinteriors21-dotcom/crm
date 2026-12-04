@@ -854,8 +854,8 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
             onClick={() => setSort(s.key)}
             className={`px-2.5 py-1 rounded font-bold transition-colors ${
               sort === s.key
-                ? "bg-[#4f46e5] text-white"
-                : "text-gray-500 border border-gray-200 hover:bg-gray-50 hover:border-[#4f46e5]"
+                ? "bg-[#3D2616] text-white"
+                : "text-gray-500 border border-gray-200 hover:bg-gray-50 hover:border-[#3D2616]"
             }`}
           >
             {s.label}
@@ -902,7 +902,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
       {dateFilter !== "All Time" && (
         <div className="px-4 py-2 border-t border-gray-100 text-[10px] text-gray-400 flex items-center">
           <span className="mr-1">📅</span> Showing: <span className="font-bold text-gray-600 ml-1">{dateFilter}</span>
-          <button onClick={() => setDateFilter("All Time")} className="ml-auto text-[#4f46e5] hover:underline">Clear</button>
+          <button onClick={() => setDateFilter("All Time")} className="ml-auto text-[#3D2616] hover:underline">Clear</button>
         </div>
       )}
     </div>
@@ -1002,7 +1002,7 @@ function UserReportModal({ userName, onClose, allLeads, teamActivity }: { userNa
                 logs.map(log => (
                   <div key={log.id} className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm">
                     <div className="flex justify-between items-start mb-1">
-                      <span className="font-bold text-[#4f46e5] text-sm">{log.action}</span>
+                      <span className="font-bold text-[#3D2616] text-sm">{log.action}</span>
                       <span className="text-xs text-gray-400 flex items-center"><Clock className="w-3 h-3 mr-1" /> {new Date(log.createdAt).toLocaleString()}</span>
                     </div>
                     {log.details && <p className="text-sm text-gray-600">{log.details}</p>}

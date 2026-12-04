@@ -238,7 +238,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
                 onClick={() => setActiveTab("today")}
                 className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === "today" 
-                    ? "bg-white text-[#4f46e5] shadow-xs" 
+                    ? "bg-white text-[#3D2616] shadow-xs" 
                     : "bg-white/20 hover:bg-white/30 text-white"
                 }`}
               >
@@ -350,7 +350,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
                         <Link
                           href={`/leads/${item.leadId}`}
                           onClick={handleClose}
-                          className="text-xs font-semibold text-[#4f46e5] hover:underline flex items-center"
+                          className="text-xs font-semibold text-[#3D2616] hover:underline flex items-center"
                         >
                           View Lead <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                         </Link>

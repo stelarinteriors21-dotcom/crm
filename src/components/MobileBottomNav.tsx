@@ -199,7 +199,7 @@ export default function MobileBottomNav({
                     href="/dashboard"
                     onClick={() => setDrawerOpen(false)}
                     className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                      pathname === "/dashboard" ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                      pathname === "/dashboard" ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
@@ -214,7 +214,7 @@ export default function MobileBottomNav({
                       href="/leads"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/leads") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/leads") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -246,7 +246,7 @@ export default function MobileBottomNav({
                       href="/site-visits"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/site-visits") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/site-visits") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -262,7 +262,7 @@ export default function MobileBottomNav({
                       href="/calls"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/calls") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/calls") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -308,7 +308,7 @@ export default function MobileBottomNav({
                       href="/team"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/team") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/team") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -322,7 +322,7 @@ export default function MobileBottomNav({
                       href="/analytics"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/analytics") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/analytics") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -336,7 +336,7 @@ export default function MobileBottomNav({
                       href="/audit"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/audit") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/audit") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -350,7 +350,7 @@ export default function MobileBottomNav({
                       href="/reports/download"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/reports/download") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/reports/download") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -374,7 +374,7 @@ export default function MobileBottomNav({
                       href="/settings"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/settings") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/settings") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">

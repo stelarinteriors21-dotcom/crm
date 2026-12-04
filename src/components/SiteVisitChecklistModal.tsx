@@ -236,7 +236,7 @@ export default function SiteVisitChecklistModal({
                   }}
                   className={`px-2.5 py-1 text-xs rounded-lg font-semibold border transition-all ${
                     roomsToRenovate === option && !customRooms
-                      ? "bg-[#4f46e5] text-white border-[#4f46e5] shadow-xs"
+                      ? "bg-[#3D2616] text-white border-[#3D2616] shadow-xs"
                       : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300"
                   }`}
                 >
@@ -280,7 +280,7 @@ export default function SiteVisitChecklistModal({
                   </span>
                 )}
               </label>
-              <label className="cursor-pointer text-[11px] font-bold text-[#4f46e5] hover:underline flex items-center">
+              <label className="cursor-pointer text-[11px] font-bold text-[#3D2616] hover:underline flex items-center">
                 <Upload className="w-3 h-3 mr-1" /> Add Photos
                 <input
                   type="file"

@@ -357,7 +357,7 @@ export default function SiteVisitsCalendarView({
           </div>
 
           <h2 className="text-lg sm:text-xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-[#4f46e5]" />
+            <CalendarDays className="w-5 h-5 text-[#3D2616]" />
             <span>{MONTH_NAMES[currentMonth]} {currentYear}</span>
           </h2>
         </div>
@@ -476,7 +476,7 @@ export default function SiteVisitsCalendarView({
                 <span
                   className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full transition-all ${
                     dayItem.isToday
-                      ? "bg-[#4f46e5] text-white shadow-xs"
+                      ? "bg-[#3D2616] text-white shadow-xs"
                       : dayItem.isCurrentMonth
                       ? "text-gray-900"
                       : "text-gray-400"
@@ -759,7 +759,7 @@ export default function SiteVisitsCalendarView({
                   className="w-full flex items-center justify-between px-3.5 py-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-xs font-bold text-gray-800 transition-all cursor-pointer shadow-2xs"
                 >
                   <span className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#4f46e5]" />
+                    <FileText className="w-4 h-4 text-[#3D2616]" />
                     Previous Notes ({selectedVisit.notes?.length || 0})
                   </span>
                   <ChevronDown

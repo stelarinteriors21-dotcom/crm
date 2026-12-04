@@ -250,7 +250,7 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
               placeholder={isAdmin ? "Search leads, phone numbers, team, or jump to page..." : "Search leads, phone numbers, or jump to page..."}
               className="flex-1 bg-transparent text-sm md:text-base text-gray-900 placeholder-gray-400 outline-none font-medium"
             />
-            {loading && <Loader2 className="w-4 h-4 text-[#4f46e5] animate-spin shrink-0" />}
+            {loading && <Loader2 className="w-4 h-4 text-[#3D2616] animate-spin shrink-0" />}
             {query && !loading && (
               <button
                 type="button"
@@ -289,7 +289,7 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
                         onClick={() => handleSelect({ type: "lead", data: lead })}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         className={`px-3 py-2.5 rounded-xl flex items-center justify-between cursor-pointer transition-colors ${
-                          isSelected ? "bg-indigo-50 text-[#4f46e5]" : "hover:bg-gray-50 text-gray-700"
+                          isSelected ? "bg-indigo-50 text-[#3D2616]" : "hover:bg-gray-50 text-gray-700"
                         }`}
                       >
                         <div className="flex items-center space-x-3 min-w-0">
@@ -325,7 +325,7 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
                               {lead.status}
                             </span>
                           )}
-                          <ArrowRight className={`w-4 h-4 transition-transform ${isSelected ? "text-[#4f46e5] translate-x-0.5" : "text-gray-300"}`} />
+                          <ArrowRight className={`w-4 h-4 transition-transform ${isSelected ? "text-[#3D2616] translate-x-0.5" : "text-gray-300"}`} />
                         </div>
                       </div>
                     );
@@ -350,7 +350,7 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
                         onClick={() => handleSelect({ type: "team", data: member })}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         className={`px-3 py-2.5 rounded-xl flex items-center justify-between cursor-pointer transition-colors ${
-                          isSelected ? "bg-indigo-50 text-[#4f46e5]" : "hover:bg-gray-50 text-gray-700"
+                          isSelected ? "bg-indigo-50 text-[#3D2616]" : "hover:bg-gray-50 text-gray-700"
                         }`}
                       >
                         <div className="flex items-center space-x-3 min-w-0">
@@ -373,7 +373,7 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
                           <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
                             {member.role}
                           </span>
-                          <ArrowRight className={`w-4 h-4 transition-transform ${isSelected ? "text-[#4f46e5] translate-x-0.5" : "text-gray-300"}`} />
+                          <ArrowRight className={`w-4 h-4 transition-transform ${isSelected ? "text-[#3D2616] translate-x-0.5" : "text-gray-300"}`} />
                         </div>
                       </div>
                     );
@@ -399,11 +399,11 @@ export default function GlobalCommandPalette({ isAdmin = false, userRole = "" }:
                         onClick={() => handleSelect({ type: "nav", data: nav })}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         className={`p-2.5 rounded-xl flex items-center space-x-3 cursor-pointer transition-colors ${
-                          isSelected ? "bg-indigo-50 text-[#4f46e5]" : "hover:bg-gray-50 text-gray-700"
+                          isSelected ? "bg-indigo-50 text-[#3D2616]" : "hover:bg-gray-50 text-gray-700"
                         }`}
                       >
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                          isSelected ? "bg-[#4f46e5] text-white" : "bg-gray-100 text-gray-600"
+                          isSelected ? "bg-[#3D2616] text-white" : "bg-gray-100 text-gray-600"
                         }`}>
                           <Icon className="w-4 h-4" />
                         </div>

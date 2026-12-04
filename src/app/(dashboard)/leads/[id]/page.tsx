@@ -279,7 +279,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                           phone={f.rawPhone} 
                           showIcon={false}
                           label={f.value}
-                          className="text-[#4f46e5] hover:underline font-medium truncate text-left p-0 bg-transparent shadow-none" 
+                          className="text-[#3D2616] hover:underline font-medium truncate text-left p-0 bg-transparent shadow-none" 
                         />
                         <Link 
                           href={`/whatsapp?leadId=${lead.id}`} 
@@ -292,7 +292,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                         </Link>
                       </div>
                     ) : f.link ? (
-                      <a href={f.link} className="text-[#4f46e5] hover:underline font-medium truncate">{f.value}</a>
+                      <a href={f.link} className="text-[#3D2616] hover:underline font-medium truncate">{f.value}</a>
                     ) : (
                       <span suppressHydrationWarning className="text-gray-800 font-medium truncate">{f.value}</span>
                     )}
@@ -322,7 +322,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
             return (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
                 <h3 className="text-[13px] font-bold text-gray-700 mb-3 flex items-center">
-                  <FileText className="w-4 h-4 mr-2 text-[#4f46e5]" /> Additional Information
+                  <FileText className="w-4 h-4 mr-2 text-[#3D2616]" /> Additional Information
                 </h3>
                 <div className="space-y-3">
                   {metaFormName && (
@@ -358,7 +358,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 mb-4 space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
                   <h3 className="text-[13px] font-bold text-gray-800 flex items-center">
-                    <Calendar className="w-4 h-4 mr-2 text-[#4f46e5]" /> Site Visit History & Confirmation
+                    <Calendar className="w-4 h-4 mr-2 text-[#3D2616]" /> Site Visit History & Confirmation
                   </h3>
                   {currentSv.type === "Done" && (
                     <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black px-2 py-0.5 rounded-full flex items-center">
@@ -369,7 +369,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                 <div className="space-y-4">
                   {(hasHistory ? history : [currentSv]).map((log: any, idx: number) => (
-                    <div key={idx} className="flex flex-col text-[13px] border-l-2 border-[#4f46e5] pl-3 py-1 space-y-1.5 bg-slate-50/50 p-2.5 rounded-r-lg">
+                    <div key={idx} className="flex flex-col text-[13px] border-l-2 border-[#3D2616] pl-3 py-1 space-y-1.5 bg-slate-50/50 p-2.5 rounded-r-lg">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-gray-800 flex items-center gap-1.5">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
@@ -463,7 +463,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                     <div key={task.id} className="flex items-center justify-between bg-purple-50/50 hover:bg-purple-50 p-2.5 rounded-lg border border-purple-100 transition-colors">
                       <div className="flex flex-col min-w-0 pr-2">
                         <span className="text-[12px] font-bold text-gray-800 truncate">{task.title}</span>
-                        <span suppressHydrationWarning className="text-[10px] text-[#4f46e5] font-semibold mt-0.5">
+                        <span suppressHydrationWarning className="text-[10px] text-[#3D2616] font-semibold mt-0.5">
                           {formatDeterministicDateTime(task.dueDate)}
                         </span>
                       </div>
@@ -490,23 +490,23 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
         {/* Right Column */}
         <div className="flex-1 min-w-0 w-full space-y-5">
 
-          {/* 1. Top KPI Summary Row */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-4">
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-2.5 sm:p-4 text-center min-w-0">
-              <div className="text-lg sm:text-2xl font-black text-[#4f46e5] truncate">{lead.calls.length}</div>
-              <div className="text-[10px] sm:text-[11px] text-gray-500 mt-0.5 sm:mt-1 truncate">Total Calls</div>
+          {/* 1. Top KPI Summary Row · Figure Cards */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-4">
+            <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
+              <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-walnut)] truncate tabular-nums">{lead.calls.length}</div>
+              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Total calls</div>
             </div>
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-2.5 sm:p-4 text-center min-w-0">
-              <div className="text-lg sm:text-2xl font-black text-gray-700 truncate">
+            <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
+              <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-ink)] truncate tabular-nums">
                 {formatDuration(lead.calls.reduce((s: number, c: any) => s + (c.duration ?? 0), 0))}
               </div>
-              <div className="text-[10px] sm:text-[11px] text-gray-500 mt-0.5 sm:mt-1 truncate">Total Duration</div>
+              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Total duration</div>
             </div>
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-2.5 sm:p-4 text-center min-w-0">
-              <div className="text-lg sm:text-2xl font-black text-gray-700 truncate">
+            <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
+              <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-ink)] truncate tabular-nums">
                 <span suppressHydrationWarning>{lead.calls[0] ? timeAgo(lead.calls[0].createdAt) : "NA"}</span>
               </div>
-              <div className="text-[10px] sm:text-[11px] text-gray-500 mt-0.5 sm:mt-1 truncate">Last Call</div>
+              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Last call</div>
             </div>
           </div>
 
@@ -518,22 +518,22 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
           />
 
           {/* 4. Call History (Call Logs) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-              <h2 className="text-[14px] font-bold text-gray-800 flex items-center">
-                <PhoneCall className="w-4 h-4 mr-2 text-[#4f46e5]" /> Call History
+          <div className="st-card overflow-hidden">
+            <div className="px-5 py-4 border-b border-[var(--st-line)] flex items-center justify-between">
+              <h2 className="text-[15px] font-bold text-[var(--st-ink)] flex items-center">
+                <PhoneCall className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} /> Call history
               </h2>
-              <span className="text-[11px] text-gray-400">{lead.calls.length} call{lead.calls.length !== 1 ? "s" : ""}</span>
+              <span className="text-[12px] text-[var(--st-ink-2)] tabular-nums">{lead.calls.length} call{lead.calls.length !== 1 ? "s" : ""}</span>
             </div>
 
-            <div className="divide-y divide-gray-100 max-h-[400px] overflow-y-auto">
+            <div className="divide-y divide-[var(--st-line)] max-h-[400px] overflow-y-auto">
               {lead.calls.length === 0 ? (
                 <div className="text-center py-8">
-                  <div className="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-2 text-[#4f46e5]">
-                    <PhoneCall className="w-5 h-5" />
+                  <div className="w-10 h-10 bg-[var(--st-stone)] rounded-full flex items-center justify-center mx-auto mb-2 text-[var(--st-walnut)]">
+                    <PhoneCall className="w-5 h-5" strokeWidth={1.6} />
                   </div>
-                  <div className="text-[12px] font-semibold text-gray-600">No calls logged yet</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">Use the mobile app to make a call!</div>
+                  <div className="text-[13px] font-semibold text-[var(--st-ink)]">No calls logged yet</div>
+                  <div className="text-[12px] text-[var(--st-ink-2)] mt-0.5">Use the mobile app to make a call.</div>
                 </div>
               ) : (
                 lead.calls.map((log: any) => (

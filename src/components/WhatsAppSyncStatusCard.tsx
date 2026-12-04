@@ -191,7 +191,7 @@ export default function WhatsAppSyncStatusCard() {
                   className={`w-full py-1.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center transition-all ${
                     permissions.accessibilityEnabled 
                       ? "bg-gray-100 text-gray-600 hover:bg-gray-200" 
-                      : "bg-[#4f46e5] hover:bg-indigo-700 text-white shadow-xs"
+                      : "bg-[#3D2616] hover:bg-indigo-700 text-white shadow-xs"
                   }`}
                 >
                   {permissions.accessibilityEnabled ? "Modify in Accessibility ⚙️" : "Enable Accessibility Service 🟢"}
@@ -294,7 +294,7 @@ export default function WhatsAppSyncStatusCard() {
               <a
                 href="/Stelar-CRM.apk"
                 download
-                className="px-3.5 py-1.5 bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold rounded-lg transition-colors text-[11px] shadow-2xs"
+                className="px-3.5 py-1.5 bg-[#3D2616] hover:bg-indigo-700 text-white font-bold rounded-lg transition-colors text-[11px] shadow-2xs"
               >
                 Download Stelar APK
               </a>

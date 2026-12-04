@@ -233,7 +233,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("TODAY")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "TODAY"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -244,7 +244,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("UPCOMING")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "UPCOMING"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -255,7 +255,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("COMPLETED")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "COMPLETED"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -266,7 +266,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("ALL")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "ALL"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -291,7 +291,7 @@ export default function SiteVisitorWorkdesk({
       <div className="space-y-4">
         {displayedVisits.length === 0 ? (
           <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-8 sm:p-12 text-center">
-            <div className="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 text-[#4f46e5]">
+            <div className="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 text-[#3D2616]">
               <MapPin className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-gray-800">No Site Visits Found</h3>
@@ -320,14 +320,14 @@ export default function SiteVisitorWorkdesk({
                 {/* Card Header */}
                 <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100">
                   <div className="flex items-center space-x-3 min-w-0">
-                    <div className="w-11 h-11 rounded-full bg-indigo-50 text-[#4f46e5] font-black flex items-center justify-center text-sm shrink-0 border border-indigo-100">
+                    <div className="w-11 h-11 rounded-full bg-indigo-50 text-[#3D2616] font-black flex items-center justify-center text-sm shrink-0 border border-indigo-100">
                       {initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/leads/${lead.id}`}
-                          className="font-bold text-gray-900 text-sm sm:text-base hover:text-[#4f46e5] truncate transition-colors"
+                          className="font-bold text-gray-900 text-sm sm:text-base hover:text-[#3D2616] truncate transition-colors"
                         >
                           {lead.name}
                         </Link>
@@ -538,7 +538,7 @@ export default function SiteVisitorWorkdesk({
                     {expandedHistoryId === lead.id && lead.customFields?.siteVisitHistory && (
                       <div className="pt-3 border-t border-gray-200 space-y-2 animate-in fade-in duration-150">
                         <div className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center">
-                          <History className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" /> Previous Site Visit Records & Confirmation Log
+                          <History className="w-3.5 h-3.5 mr-1 text-[#3D2616]" /> Previous Site Visit Records & Confirmation Log
                         </div>
                         <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                           {lead.customFields.siteVisitHistory.map((h: any, hIdx: number) => (
@@ -650,7 +650,7 @@ export default function SiteVisitorWorkdesk({
                       <button
                         type="button"
                         onClick={() => setSelectedLeadForChecklist(lead)}
-                        className="px-4 py-2 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all shadow-md shadow-indigo-500/20 flex items-center cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#3D2616] hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all shadow-md shadow-indigo-500/20 flex items-center cursor-pointer"
                       >
                         <ClipboardCheck className="w-3.5 h-3.5 mr-1.5" />
                         Complete Checklist & Finish Visit

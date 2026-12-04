@@ -77,7 +77,7 @@ export default function SiteVisitExecutiveCard({
     <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
       <div className="p-4 border-b border-gray-100 flex justify-between items-start">
         <div>
-          <Link href={`/leads/${lead.id}`} className="font-bold text-gray-900 text-base hover:text-[#4f46e5] transition-colors">
+          <Link href={`/leads/${lead.id}`} className="font-bold text-gray-900 text-base hover:text-[#3D2616] transition-colors">
             {lead.name}
           </Link>
           <div className="flex flex-wrap items-center gap-3 mt-1 text-gray-500 text-xs">
@@ -126,7 +126,7 @@ export default function SiteVisitExecutiveCard({
             <span className="text-[10px] uppercase font-bold text-gray-400 mb-1 flex items-center">
               <MapPin className="w-3 h-3 mr-1 text-orange-500" /> Location
             </span>
-            <a href={sv.gmapLink} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#4f46e5] hover:underline truncate block">
+            <a href={sv.gmapLink} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#3D2616] hover:underline truncate block">
               {sv.gmapLink}
             </a>
           </div>
@@ -303,7 +303,7 @@ export default function SiteVisitExecutiveCard({
             <span className="text-gray-400">Scheduled by Sales</span>
             <Link
               href={`/leads/${lead.id}`}
-              className="inline-flex items-center text-[#4f46e5] hover:underline font-semibold"
+              className="inline-flex items-center text-[#3D2616] hover:underline font-semibold"
             >
               <span>View Full Lead Details</span>
               <ExternalLink className="w-3 h-3 ml-1" />

@@ -52,7 +52,7 @@ const CallHistoryModal = ({ phone, onClose }: { phone: string, onClose: () => vo
       <div className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col">
         <div className="p-4 border-b flex justify-between items-center bg-gray-50">
           <h3 className="font-bold text-gray-800 flex items-center">
-            <History className="w-4 h-4 mr-2 text-[#4f46e5]" />
+            <History className="w-4 h-4 mr-2 text-[#3D2616]" />
             Call History: {phone}
           </h3>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
@@ -64,7 +64,7 @@ const CallHistoryModal = ({ phone, onClose }: { phone: string, onClose: () => vo
              {logs.map(log => (
                <div key={log.id} className="border border-gray-100 p-3 rounded-lg bg-white shadow-sm text-sm">
                  <div className="flex justify-between text-[11px] text-gray-500 mb-2 pb-2 border-b border-gray-50">
-                   <span className="font-bold text-[#4f46e5]">{log.user?.name || "User"}</span>
+                   <span className="font-bold text-[#3D2616]">{log.user?.name || "User"}</span>
                    <span>{new Date(log.createdAt).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})}</span>
                  </div>
                  <div className="font-medium text-gray-800 flex justify-between items-center">
@@ -432,7 +432,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
               type="checkbox" 
               checked={filteredLeads.length > 0 && selectedLeads.length === filteredLeads.length}
               onChange={toggleSelectAll}
-              className="rounded border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5] w-3.5 h-3.5 sm:w-4 sm:h-4" 
+              className="rounded border-gray-300 text-[#3D2616] focus:ring-[#3D2616] w-3.5 h-3.5 sm:w-4 sm:h-4" 
             />
             <span className="bg-gray-100 px-2 py-0.5 rounded text-[11px] sm:text-xs font-semibold flex items-center shrink-0">
               {selectedLeads.length > 0 ? `${selectedLeads.length} selected` : `1-${filteredLeads.length} of ${totalLeads}`}
@@ -473,7 +473,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
               type="checkbox" 
               checked={isCol(col.id)} 
               onChange={() => toggleCol(col.id)} 
-              className="rounded border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5] mr-2"
+              className="rounded border-gray-300 text-[#3D2616] focus:ring-[#3D2616] mr-2"
             />
             <span className="text-xs text-gray-700 select-none">{col.label}</span>
           </label>
@@ -492,7 +492,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
               if (selectedLeads.length === 0) alert("Please select at least one lead first.");
               else setShowBulkEdit(true);
             }}
-            className={`flex items-center px-3 py-1 border rounded text-sm transition-colors ${selectedLeads.length > 0 ? 'border-[#4f46e5] text-[#4f46e5] bg-purple-50' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}
+            className={`flex items-center px-3 py-1 border rounded text-sm transition-colors ${selectedLeads.length > 0 ? 'border-[#3D2616] text-[#3D2616] bg-purple-50' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}
           >
             <Edit3 className="w-3.5 h-3.5 mr-1" /> Bulk Edit
           </button>
@@ -506,14 +506,14 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                <form onSubmit={handleBulkEditSubmit} className="p-4 space-y-4">
                  <div>
                    <label className="block text-xs font-medium text-gray-500 mb-1">Update Pipeline Stage</label>
-                   <select name="status" className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#4f46e5]">
+                   <select name="status" className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#3D2616]">
                      <option value="">Select new stage...</option>
                       {PIPELINE_STAGE_OPTIONS.filter(opt => !['Fresh', 'RNR', 'follow up'].includes(opt)).map(opt => (
                         <option key={opt} value={opt} className="bg-white text-gray-900 font-medium">{opt}</option>
                       ))}
                    </select>
                  </div>
-                 <button type="submit" className="w-full bg-[#4f46e5] text-white rounded py-2 text-sm font-medium hover:bg-purple-700 transition-colors">
+                 <button type="submit" className="w-full bg-[#3D2616] text-white rounded py-2 text-sm font-medium hover:bg-purple-700 transition-colors">
                    Apply Changes
                  </button>
                </form>
@@ -530,10 +530,10 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
               {showMoreMenu && (
                 <div className="absolute top-full right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-xl z-50 overflow-hidden">
                   <div className="px-3 py-2 text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-50 border-b border-gray-100">Actions</div>
-                  <button onClick={downloadExcel} className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-[#4f46e5] transition-colors">
+                  <button onClick={downloadExcel} className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-[#3D2616] transition-colors">
                     📊 Download Excel
                   </button>
-                  <button onClick={downloadPDF} className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-[#4f46e5] transition-colors">
+                  <button onClick={downloadPDF} className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-[#3D2616] transition-colors">
                     📄 Download PDF
                   </button>
                 </div>
@@ -556,7 +556,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
             <div 
               key={lead.id} 
               className={`p-3 bg-white rounded-xl border transition-all shadow-xs flex items-center justify-between gap-2.5 w-full max-w-full ${
-                isSelected ? 'border-[#4f46e5] ring-1 ring-[#4f46e5]/30 bg-purple-50/20' : 'border-gray-200/80 hover:border-gray-300'
+                isSelected ? 'border-[#3D2616] ring-1 ring-[#3D2616]/30 bg-purple-50/20' : 'border-gray-200/80 hover:border-gray-300'
               }`}
             >
               <div className="flex items-start gap-2.5 flex-1 min-w-0">
@@ -567,7 +567,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                     e.stopPropagation();
                     toggleSelectLead(lead.id);
                   }}
-                  className="rounded border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5] w-4 h-4 mt-0.5 shrink-0" 
+                  className="rounded border-gray-300 text-[#3D2616] focus:ring-[#3D2616] w-4 h-4 mt-0.5 shrink-0" 
                 />
                 <Link 
                   href={`/leads/${lead.id}`}
@@ -913,7 +913,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       {customTags.map((t: any) => (
                         <option key={t.name} value={t.name}>{t.name}</option>
                       ))}
-                      {isAdmin && <option value="__ADD_NEW__" className="text-[#4f46e5] font-bold">+ Add New Tag</option>}
+                      {isAdmin && <option value="__ADD_NEW__" className="text-[#3D2616] font-bold">+ Add New Tag</option>}
                     </select>
                   </td></React.Fragment>;
                       case 'leadSource': return <React.Fragment key="leadSource"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
@@ -930,7 +930,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       {lead.budget || '₹1l - ₹5l'}
                     </span>
                   </td></React.Fragment>;
-                      case 'assignee': return <React.Fragment key="assignee"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100 text-[#4f46e5] font-medium text-xs">
+                      case 'assignee': return <React.Fragment key="assignee"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100 text-[#3D2616] font-medium text-xs">
                     <div className="flex items-center">
                     {lead.assignedTo ? (
                       <>
@@ -969,7 +969,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
   <div className="flex items-center justify-between">
   <span>{lead.phone}</span>
   <div className="flex space-x-2 ml-4">
-    <button onClick={() => setHistoryPhone(lead.phone)} title="Call History" className="p-1 bg-purple-50 text-[#4f46e5] rounded hover:bg-purple-100 flex items-center justify-center">
+    <button onClick={() => setHistoryPhone(lead.phone)} title="Call History" className="p-1 bg-purple-50 text-[#3D2616] rounded hover:bg-purple-100 flex items-center justify-center">
       <History className="w-3.5 h-3.5" />
     </button>
                       <button type="button" onClick={() => triggerSmartCall(lead.id, lead.name, lead.phone)} title="Smart Call" className="p-1 bg-green-50 text-green-600 rounded hover:bg-green-100 flex items-center justify-center">📞</button>
@@ -990,7 +990,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                                 <div className="flex items-center justify-between">
                                   <span>{altPhone}</span>
                                   <div className="flex space-x-2 ml-4">
-                                    <button onClick={() => setHistoryPhone(altPhone)} title="Call History" className="p-1 bg-purple-50 text-[#4f46e5] rounded hover:bg-purple-100 flex items-center justify-center">
+                                    <button onClick={() => setHistoryPhone(altPhone)} title="Call History" className="p-1 bg-purple-50 text-[#3D2616] rounded hover:bg-purple-100 flex items-center justify-center">
                                       <History className="w-3.5 h-3.5" />
                                     </button>
                                     <button type="button" onClick={() => triggerSmartCall(lead.id, `${lead.name} (Alt)`, altPhone)} title="Smart Call" className="p-1 bg-green-50 text-green-600 rounded hover:bg-green-100 flex items-center justify-center">📞</button>

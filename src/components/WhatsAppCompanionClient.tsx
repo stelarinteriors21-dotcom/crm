@@ -157,13 +157,13 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
         {recentLeads.length > 0 && (
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-gray-700 flex items-center">
-              <Users className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" />
+              <Users className="w-3.5 h-3.5 mr-1 text-[#3D2616]" />
               Select Recent Lead (Optional Shortcut)
             </label>
             <select
               value={selectedLeadId}
               onChange={(e) => handleLeadSelect(e.target.value)}
-              className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50/50 outline-none focus:border-[#4f46e5] focus:bg-white"
+              className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50/50 outline-none focus:border-[#3D2616] focus:bg-white"
             >
               <option value="">-- Choose a lead to auto-fill phone --</option>
               {recentLeads.map((l) => (
@@ -183,7 +183,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. 8590609880 or 918590609880"
-            className="w-full text-xs font-mono font-medium border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#4f46e5]"
+            className="w-full text-xs font-mono font-medium border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#3D2616]"
           />
         </div>
 
@@ -233,7 +233,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Type message or OTP to forward to customer..."
-            className="w-full text-xs font-medium border border-gray-200 rounded-xl p-3 outline-none focus:border-[#4f46e5] resize-y min-h-[110px] leading-relaxed"
+            className="w-full text-xs font-medium border border-gray-200 rounded-xl p-3 outline-none focus:border-[#3D2616] resize-y min-h-[110px] leading-relaxed"
           />
         </div>
 

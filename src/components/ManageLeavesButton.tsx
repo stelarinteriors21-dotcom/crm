@@ -12,9 +12,9 @@ export default function ManageLeavesButton() {
       <button 
         type="button"
         onClick={() => setShowModal(true)}
-        className="flex items-center px-4 py-1.5 border border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg text-sm font-semibold transition-colors shadow-xs"
+        className="flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-stone)] text-[var(--st-walnut)] hover:border-[var(--st-walnut)] rounded-smctl text-[13px] font-semibold transition-colors cursor-pointer"
       >
-        <Calendar className="w-4 h-4 mr-2 text-purple-600" /> Manage Leaves
+        <Calendar className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} /> Manage leaves
       </button>
 
       {showModal && <ManageLeavesModal onClose={() => setShowModal(false)} />}

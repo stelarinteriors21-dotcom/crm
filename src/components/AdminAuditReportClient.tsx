@@ -66,7 +66,7 @@ export default function AdminAuditReportClient() {
   }) || [];
 
   return (
-    <div className="h-full flex flex-col bg-[#f8fafc] -m-3 md:-m-6 overflow-y-auto">
+    <div className="h-full flex flex-col bg-[#F8F7F4] -m-3 md:-m-6 overflow-y-auto">
       
       {/* Top Header */}
       <div className="p-4 md:p-6 bg-white border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0 shadow-2xs">
@@ -353,7 +353,7 @@ export default function AdminAuditReportClient() {
           onClick={() => setActiveTab("METRICS")}
           className={`py-3.5 px-4 font-black text-xs md:text-sm border-b-2 transition-all flex items-center gap-2 ${
             activeTab === "METRICS" 
-              ? "border-[#4f46e5] text-[#4f46e5]" 
+              ? "border-[#3D2616] text-[#3D2616]" 
               : "border-transparent text-gray-500 hover:text-gray-900"
           }`}
         >
@@ -365,7 +365,7 @@ export default function AdminAuditReportClient() {
           onClick={() => setActiveTab("LOGS")}
           className={`py-3.5 px-4 font-black text-xs md:text-sm border-b-2 transition-all flex items-center gap-2 ${
             activeTab === "LOGS" 
-              ? "border-[#4f46e5] text-[#4f46e5]" 
+              ? "border-[#3D2616] text-[#3D2616]" 
               : "border-transparent text-gray-500 hover:text-gray-900"
           }`}
         >
@@ -482,7 +482,7 @@ export default function AdminAuditReportClient() {
                                   setSelectedUserFilter(user.name);
                                   setActiveTab("LOGS");
                                 }}
-                                className="text-[#4f46e5] hover:underline font-bold text-xs inline-flex items-center gap-1"
+                                className="text-[#3D2616] hover:underline font-bold text-xs inline-flex items-center gap-1"
                               >
                                 View Logs <ArrowUpRight className="w-3.5 h-3.5" />
                               </button>

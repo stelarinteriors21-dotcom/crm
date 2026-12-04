@@ -420,7 +420,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
   };
 
   return (
-    <div className="h-full bg-[#F8FAFC] flex flex-col -m-3 md:-m-6 relative">
+    <div className="h-full bg-[#F8F7F4] flex flex-col -m-3 md:-m-6 relative">
       
       {/* Top Header & Tab Switcher */}
       <div className="px-4 md:px-8 py-5 border-b border-gray-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0 shadow-xs">

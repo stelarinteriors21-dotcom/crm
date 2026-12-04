@@ -42,10 +42,10 @@ export default function GlobalTutorialModal() {
       {/* Persistent Floating / Header Tutorial Button */}
       <button
         onClick={handleOpen}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#4f46e5] bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-all hover:scale-105 shadow-2xs"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#3D2616] bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-all hover:scale-105 shadow-2xs"
         title="Open interactive step-by-step tutorial for this page"
       >
-        <HelpCircle className="w-4 h-4 text-[#4f46e5]" />
+        <HelpCircle className="w-4 h-4 text-[#3D2616]" />
         <span className="hidden sm:inline">Help & Tutorial</span>
       </button>
 
@@ -58,7 +58,7 @@ export default function GlobalTutorialModal() {
             <div className="w-full md:w-64 max-h-40 sm:max-h-48 md:max-h-none bg-gray-50/80 border-b md:border-b-0 md:border-r border-gray-200 flex flex-col shrink-0">
               <div className="p-4 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#4f46e5] text-white flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#3D2616] text-white flex items-center justify-center">
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div>
@@ -79,7 +79,7 @@ export default function GlobalTutorialModal() {
                       onClick={() => setActiveGuideId(guide.id)}
                       className={`w-full text-left p-3 rounded-xl transition-all flex items-center justify-between text-xs font-bold ${
                         isActive 
-                          ? "bg-[#4f46e5] text-white shadow-sm" 
+                          ? "bg-[#3D2616] text-white shadow-sm" 
                           : "text-gray-700 hover:bg-gray-100/80"
                       }`}
                     >
@@ -115,7 +115,7 @@ export default function GlobalTutorialModal() {
               {/* Header */}
               <div className="p-5 md:px-7 border-b border-gray-200 flex items-center justify-between bg-gradient-to-r from-gray-50 via-white to-indigo-50/30 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#4f46e5] flex items-center justify-center shrink-0 border border-indigo-100">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#3D2616] flex items-center justify-center shrink-0 border border-indigo-100">
                     {getIcon(activeGuide.id)}
                   </div>
                   <div className="min-w-0">
@@ -176,13 +176,13 @@ export default function GlobalTutorialModal() {
 
                 {/* Overview Banner */}
                 <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent border border-indigo-100 rounded-xl p-4 text-xs text-indigo-950 font-medium leading-relaxed">
-                  <span className="font-bold text-[#4f46e5]">What this section is for:</span> {activeGuide.overview}
+                  <span className="font-bold text-[#3D2616]">What this section is for:</span> {activeGuide.overview}
                 </div>
 
                 {/* Steps Section */}
                 <div>
                   <h4 className="text-xs font-black uppercase tracking-wider text-gray-400 mb-4 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#4f46e5]" />
+                    <Sparkles className="w-4 h-4 text-[#3D2616]" />
                     Step-by-Step Procedure
                   </h4>
 

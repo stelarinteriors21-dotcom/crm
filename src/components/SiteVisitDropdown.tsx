@@ -142,7 +142,7 @@ ${reqStr || "No specific requirements logged."}
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-[#4f46e5] hover:underline flex items-center mr-1"
+              className="text-[10px] text-[#3D2616] hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
@@ -163,7 +163,7 @@ ${reqStr || "No specific requirements logged."}
       {showHistory && (
         <div className="p-2.5 border-t border-gray-100 bg-white max-h-56 overflow-y-auto space-y-2">
           <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1 flex items-center">
-            <History className="w-3 h-3 mr-1 text-[#4f46e5]" /> Site Visit History & Confirmation
+            <History className="w-3 h-3 mr-1 text-[#3D2616]" /> Site Visit History & Confirmation
           </div>
           {history.map((h: any, idx: number) => (
             <div key={idx} className="text-[11px] border border-gray-100 rounded-lg p-2 bg-gray-50/60 space-y-1">
@@ -238,7 +238,7 @@ ${reqStr || "No specific requirements logged."}
                   type="date" 
                   value={date} 
                   onChange={e => setDate(e.target.value)} 
-                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#4f46e5] text-xs" 
+                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#3D2616] text-xs" 
                 />
               </div>
 
@@ -250,7 +250,7 @@ ${reqStr || "No specific requirements logged."}
                   type="time" 
                   value={time} 
                   onChange={e => setTime(e.target.value)} 
-                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#4f46e5] text-xs" 
+                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#3D2616] text-xs" 
                 />
               </div>
 
@@ -263,7 +263,7 @@ ${reqStr || "No specific requirements logged."}
                   value={gmapLink} 
                   onChange={e => setGmapLink(e.target.value)} 
                   placeholder="https://maps.google.com/..." 
-                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#4f46e5] text-xs" 
+                  className="border border-gray-200 rounded px-2 py-1.5 outline-none focus:border-[#3D2616] text-xs" 
                 />
               </div>
 
@@ -272,7 +272,7 @@ ${reqStr || "No specific requirements logged."}
                   type="button"
                   onClick={() => handleSave(undefined, false)} 
                   disabled={loading} 
-                  className="flex-1 bg-[#4f46e5] hover:bg-[#4338ca] text-white text-xs font-bold py-1.5 rounded flex items-center justify-center transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="flex-1 bg-[#3D2616] hover:bg-[#2A1A0F] text-white text-xs font-bold py-1.5 rounded flex items-center justify-center transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   <Save className="w-3 h-3 mr-1" /> Save
                 </button>

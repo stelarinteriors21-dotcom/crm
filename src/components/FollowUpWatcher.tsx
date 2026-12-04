@@ -415,7 +415,7 @@ export default function FollowUpWatcher() {
                           handleDismissTaskLead(lead.id);
                           window.location.href = `/leads/${lead.id}`;
                         }}
-                        className="flex items-center text-[11px] sm:text-xs font-bold text-[#4f46e5] bg-purple-50 hover:bg-purple-100 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
+                        className="flex items-center text-[11px] sm:text-xs font-bold text-[#3D2616] bg-purple-50 hover:bg-purple-100 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
                         title="Open Lead Profile"
                       >
                         Open <ExternalLink className="w-3 h-3 ml-1" />

@@ -192,13 +192,15 @@ export default async function AnalyticsPage({
   const connectRate = orgTotalCalls > 0 ? Math.round((orgConnectedCalls / orgTotalCalls) * 100) : 0;
 
   return (
-    <div className="h-full flex flex-col max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-wrap justify-between items-center gap-3 pb-2 border-b border-gray-200">
+    <div className="h-full flex flex-col max-w-[1240px] mx-auto px-4 sm:px-0 space-y-6">
+      <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-[var(--st-line)]">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Team Call Report</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-[26px] sm:text-[30px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em]">
+            Team call report
+          </h1>
+          <p className="text-[14px] text-[var(--st-ink-2)] mt-1">
             Detailed analytics and performance tracking ·{" "}
-            <span className="font-medium text-gray-700">{rangeLabel}</span>
+            <span className="font-semibold text-[var(--st-ink)]">{rangeLabel}</span>
           </p>
         </div>
         <div className="flex items-center space-x-3">
@@ -211,90 +213,90 @@ export default async function AnalyticsPage({
         </div>
       </div>
 
-      {/* Top Stat Cards */}
+      {/* Top Stat Cards · Figure Cards (Sheet K-01) */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-          <div className="text-sm font-medium text-gray-500">Total Calls Made</div>
-          <div className="mt-2 text-3xl font-bold text-gray-900">{orgTotalCalls}</div>
-          <div className="mt-1 text-xs text-gray-400">
+        <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-5">
+          <div className="text-[13px] font-semibold text-[var(--st-ink-2)]">Total calls made</div>
+          <div className="mt-2 text-[32px] leading-none font-bold text-[var(--st-ink)] tabular-nums">{orgTotalCalls}</div>
+          <div className="mt-2 text-[12px] text-[var(--st-ink-2)] tabular-nums">
             Talk time: {formatDuration(orgTotalDuration)}
           </div>
         </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-          <div className="text-sm font-medium text-gray-500">Avg Duration</div>
-          <div className="mt-2 text-3xl font-bold text-[#4f46e5]">
+        <div className="bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-lgctl border-[1.5px] border-[var(--st-walnut-press)] p-5 st-dark">
+          <div className="text-[13px] font-semibold text-[var(--st-stone-2)]">Avg duration</div>
+          <div className="mt-2 text-[32px] leading-none font-bold text-[var(--st-paper)] tabular-nums">
             {formatDuration(orgAvgDurationSecs)}
           </div>
-          <div className="mt-1 text-xs text-gray-400">Average across {orgTotalCalls} calls</div>
+          <div className="mt-2 text-[12px] text-[var(--st-stone-2)] tabular-nums">Average across {orgTotalCalls} calls</div>
         </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-          <div className="text-sm font-medium text-gray-500">Total Connected</div>
-          <div className="mt-2 text-3xl font-bold text-green-600">{orgConnectedCalls}</div>
-          <div className="mt-1 text-xs text-gray-400">{connectRate}% connect rate</div>
+        <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-5">
+          <div className="text-[13px] font-semibold text-[var(--st-ink-2)]">Total connected</div>
+          <div className="mt-2 text-[32px] leading-none font-bold text-[var(--st-success)] tabular-nums">{orgConnectedCalls}</div>
+          <div className="mt-2 text-[12px] text-[var(--st-ink-2)] tabular-nums">{connectRate}% connect rate</div>
         </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-          <div className="text-sm font-medium text-gray-500">Total Leads Assigned</div>
-          <div className="mt-2 text-3xl font-bold text-blue-600">{orgLeadsAssigned}</div>
-          <div className="mt-1 text-xs text-gray-400">
+        <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-5">
+          <div className="text-[13px] font-semibold text-[var(--st-ink-2)]">Total leads assigned</div>
+          <div className="mt-2 text-[32px] leading-none font-bold text-[var(--st-walnut)] tabular-nums">{orgLeadsAssigned}</div>
+          <div className="mt-2 text-[12px] text-[var(--st-ink-2)]">
             {period === "all" ? "All assigned leads" : "Assigned in selected range"}
           </div>
         </div>
       </div>
 
       {/* Leaderboard Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="px-4 md:px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-          <h2 className="text-lg font-medium text-gray-900">Agent Performance Leaderboard</h2>
-          <span className="text-xs font-medium text-gray-500">{rangeLabel}</span>
+      <div className="st-card overflow-hidden">
+        <div className="px-4 md:px-6 py-4 border-b border-[var(--st-line)] bg-[var(--st-field)] flex items-center justify-between">
+          <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Agent performance leaderboard</h2>
+          <span className="text-[12px] font-medium text-[var(--st-ink-2)]">{rangeLabel}</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-white">
+          <table className="min-w-full divide-y divide-[var(--st-line)]">
+            <thead className="bg-[var(--st-stone)]">
               <tr>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Caller</th>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Assigned Leads</th>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Calls</th>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Connected</th>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Avg Duration</th>
-                <th className="px-4 md:px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Talk Time</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Caller</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Assigned leads</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Total calls</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Connected</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Avg duration</th>
+                <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Total talk time</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-[var(--st-field)] divide-y divide-[var(--st-line)]">
               {teamStats.map((agent, i) => (
-                <tr key={agent.id} className="hover:bg-gray-50">
+                <tr key={agent.id} className="hover:bg-[var(--st-paper)] transition-colors">
                   <td className="px-4 md:px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold mr-3 text-xs">
+                      <div className="h-8 w-8 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] flex items-center justify-center text-[var(--st-walnut)] font-bold mr-3 text-[12px] tabular-nums">
                         {i + 1}
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{agent.name}</div>
-                        <div className="text-[11px] text-gray-400">{agent.role}</div>
+                        <div className="text-[14px] font-semibold text-[var(--st-ink)]">{agent.name}</div>
+                        <div className="text-[11px] text-[var(--st-ink-2)]">{agent.role}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14px] text-[var(--st-ink-2)] tabular-nums">
                     {agent.leadsAssigned}
                   </td>
-                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">
+                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14px] text-[var(--st-ink)] font-semibold tabular-nums">
                     {agent.totalCalls}
                   </td>
-                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm font-medium text-emerald-700">
+                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14px] font-semibold text-[var(--st-success)] tabular-nums">
                     {agent.connectedCalls}
                   </td>
-                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[13px] text-[var(--st-ink)] tabular-nums">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-chip text-[12px] font-semibold bg-[var(--st-info-bg)] text-[var(--st-info)]">
                       <Clock className="w-3 h-3 mr-1" /> {agent.avgDurationFormatted}
                     </span>
                   </td>
-                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14px] text-[var(--st-ink-2)] tabular-nums">
                     {agent.totalDurationFormatted}
                   </td>
                 </tr>
               ))}
               {teamStats.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 md:px-6 py-12 text-center text-gray-500">No agent data available</td>
+                  <td colSpan={6} className="px-4 md:px-6 py-12 text-center text-[var(--st-ink-2)]">No agent data available</td>
                 </tr>
               )}
             </tbody>

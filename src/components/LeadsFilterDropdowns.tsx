@@ -275,7 +275,7 @@ export default function LeadsFilterDropdowns({
           type="button"
           onClick={() => toggleMenu("assignee")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 ${
-            selectedAssignee ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'text-gray-600 border-gray-200 hover:bg-gray-50'
+            selectedAssignee ? 'bg-purple-50 text-[#3D2616] border-purple-200' : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
         >
           Assignee {selectedAssignee && selectedAssignee !== "all" && "(1)"} <ChevronDown className="w-3 h-3 ml-1.5" />
@@ -287,7 +287,7 @@ export default function LeadsFilterDropdowns({
             <div className="fixed left-3 right-3 top-28 sm:top-full sm:absolute sm:left-0 sm:right-auto sm:mt-1 sm:w-64 max-h-[75vh] sm:max-h-96 bg-white border border-gray-200 rounded-xl shadow-2xl z-[200] overflow-hidden flex flex-col">
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                 <span className="text-sm font-semibold text-gray-700">Assignees</span>
-                <span className="text-xs text-[#4f46e5] cursor-pointer" onClick={() => handleAssigneeChange("all")}>Clear All</span>
+                <span className="text-xs text-[#3D2616] cursor-pointer" onClick={() => handleAssigneeChange("all")}>Clear All</span>
               </div>
               <div className="p-2 overflow-y-auto max-h-72">
                 <label className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
@@ -296,7 +296,7 @@ export default function LeadsFilterDropdowns({
                     name="assignee"
                     checked={!selectedAssignee || selectedAssignee === "all"}
                     onChange={() => handleAssigneeChange("all")}
-                    className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                    className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#3D2616] focus:ring-[#3D2616]" 
                   /> 
                   <span className="font-medium">Anyone</span>
                 </label>
@@ -306,7 +306,7 @@ export default function LeadsFilterDropdowns({
                     name="assignee"
                     checked={selectedAssignee === "unassigned"}
                     onChange={() => handleAssigneeChange("unassigned")}
-                    className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                    className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#3D2616] focus:ring-[#3D2616]" 
                   /> 
                   <span className="font-medium text-amber-700 flex items-center">
                     <span className="w-2 h-2 rounded-full bg-amber-400 mr-2 shrink-0" />
@@ -320,7 +320,7 @@ export default function LeadsFilterDropdowns({
                       name="assignee"
                       checked={selectedAssignee === caller.id}
                       onChange={() => handleAssigneeChange(caller.id)}
-                      className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                      className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#3D2616] focus:ring-[#3D2616]" 
                     /> 
                     <span className="font-medium">{caller.name}</span>
                   </label>
@@ -337,7 +337,7 @@ export default function LeadsFilterDropdowns({
           type="button"
           onClick={() => toggleMenu("tag")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 ${
-            selectedTag && selectedTag !== "All" ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'text-gray-600 border-gray-200 hover:bg-gray-50'
+            selectedTag && selectedTag !== "All" ? 'bg-purple-50 text-[#3D2616] border-purple-200' : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
         >
           Tag {selectedTag && selectedTag !== "All" && "(1)"} <ChevronDown className="w-3 h-3 ml-1.5" />
@@ -349,7 +349,7 @@ export default function LeadsFilterDropdowns({
             <div className="fixed left-3 right-3 top-28 sm:top-full sm:absolute sm:left-0 sm:right-auto sm:mt-1 sm:w-64 max-h-[75vh] sm:max-h-96 bg-white border border-gray-200 rounded-xl shadow-2xl z-[200] overflow-hidden flex flex-col">
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                 <span className="text-sm font-semibold text-gray-700">Tags</span>
-                <span className="text-xs text-[#4f46e5] cursor-pointer" onClick={() => handleTagChange("All")}>Clear All</span>
+                <span className="text-xs text-[#3D2616] cursor-pointer" onClick={() => handleTagChange("All")}>Clear All</span>
               </div>
               <div className="p-2 overflow-y-auto max-h-72">
                 {TAG_OPTIONS.map(tagOption => {
@@ -362,7 +362,7 @@ export default function LeadsFilterDropdowns({
                         value={tagOption}
                         checked={selectedTag === tagOption}
                         onChange={() => handleTagChange(tagOption)}
-                        className="w-3.5 h-3.5 mr-3 border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5]" 
+                        className="w-3.5 h-3.5 mr-3 border-gray-300 text-[#3D2616] focus:ring-[#3D2616]" 
                       /> 
                       {tagColor && <span className="w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: tagColor }} />}
                       <span className="font-medium">{tagOption === "All" ? "All Tags" : tagOption}</span>
@@ -382,7 +382,7 @@ export default function LeadsFilterDropdowns({
           onClick={() => toggleMenu("status")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             (selectedStatus.length > 0 || selectedCallStatus.length > 0)
-              ? 'bg-purple-50 text-[#4f46e5] border-purple-200 font-bold shadow-2xs' 
+              ? 'bg-purple-50 text-[#3D2616] border-purple-200 font-bold shadow-2xs' 
               : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
           title="Filter leads by Pipeline Stage and Call Status"
@@ -418,13 +418,13 @@ export default function LeadsFilterDropdowns({
                   onClick={() => setStatusTab("stage")}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     statusTab === "stage"
-                      ? "bg-white text-[#4f46e5] shadow-xs"
+                      ? "bg-white text-[#3D2616] shadow-xs"
                       : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
                   }`}
                 >
                   <span>Pipeline Stage</span>
                   {selectedStatus.length > 0 && (
-                    <span className="px-1.5 py-0.2 bg-purple-100 text-[#4f46e5] rounded-full text-[10px] font-bold">
+                    <span className="px-1.5 py-0.2 bg-purple-100 text-[#3D2616] rounded-full text-[10px] font-bold">
                       {selectedStatus.length}
                     </span>
                   )}
@@ -454,7 +454,7 @@ export default function LeadsFilterDropdowns({
                   <div className="space-y-3">
                     <div className="p-2 bg-purple-50/70 border border-purple-100 rounded-lg text-purple-900 text-xs">
                       <p className="font-semibold flex items-center">
-                        <Layers className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" />
+                        <Layers className="w-3.5 h-3.5 mr-1 text-[#3D2616]" />
                         Deal & Work Milestones
                       </p>
                       <p className="text-[11px] text-purple-700 mt-0.5">
@@ -465,7 +465,7 @@ export default function LeadsFilterDropdowns({
                     {selectedStatus.length > 0 && (
                       <div className="flex justify-between items-center px-1">
                         <span className="text-[11px] font-semibold text-purple-800">{selectedStatus.length} stage(s) selected</span>
-                        <button type="button" onClick={clearStageStatuses} className="text-[11px] text-[#4f46e5] hover:underline">
+                        <button type="button" onClick={clearStageStatuses} className="text-[11px] text-[#3D2616] hover:underline">
                           Clear Stages
                         </button>
                       </div>
@@ -486,7 +486,7 @@ export default function LeadsFilterDropdowns({
                                   type="checkbox" 
                                   checked={selectedStatus.includes(s)}
                                   onChange={() => toggleStatus(s)}
-                                  className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                                  className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-[#3D2616] focus:ring-[#3D2616]" 
                                 /> 
                                 <span className={`w-2 h-2 rounded-full mr-2 shrink-0 ${colorClass}`} />
                                 <span className="truncate">{s}</span>
@@ -593,7 +593,7 @@ export default function LeadsFilterDropdowns({
                   <button 
                     type="button"
                     onClick={applyMasterStatus} 
-                    className="flex-1 bg-[#4f46e5] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-xs cursor-pointer"
+                    className="flex-1 bg-[#3D2616] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-xs cursor-pointer"
                   >
                     Apply Filter {(selectedStatus.length + selectedCallStatus.length) > 0 && `(${selectedStatus.length + selectedCallStatus.length})`}
                   </button>
@@ -618,7 +618,7 @@ export default function LeadsFilterDropdowns({
           onClick={() => toggleMenu("city")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 ${
             selectedCity.length > 0 
-              ? 'bg-purple-50 text-[#4f46e5] border-purple-200' 
+              ? 'bg-purple-50 text-[#3D2616] border-purple-200' 
               : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
         >
@@ -630,7 +630,7 @@ export default function LeadsFilterDropdowns({
             <div className="fixed left-3 right-3 top-28 sm:top-full sm:absolute sm:left-auto sm:right-0 sm:mt-1 sm:w-64 max-h-[75vh] sm:max-h-96 bg-white border border-gray-200 rounded-xl shadow-2xl z-[200] overflow-hidden flex flex-col">
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                 <span className="text-sm font-semibold text-gray-700">Select City</span>
-                <span className="text-xs text-[#4f46e5] cursor-pointer" onClick={clearCity}>Clear</span>
+                <span className="text-xs text-[#3D2616] cursor-pointer" onClick={clearCity}>Clear</span>
               </div>
               <div className="p-2 max-h-64 overflow-y-auto space-y-1">
                 {uniqueCities.length === 0 && (
@@ -642,14 +642,14 @@ export default function LeadsFilterDropdowns({
                       type="checkbox" 
                       checked={selectedCity.includes(c)}
                       onChange={() => toggleCity(c)}
-                      className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#4f46e5] focus:ring-[#4f46e5]" 
+                      className="w-3.5 h-3.5 mr-3 border-gray-300 rounded text-[#3D2616] focus:ring-[#3D2616]" 
                     /> 
                     {c}
                   </label>
                 ))}
               </div>
               <div className="p-3 border-t border-gray-100">
-                <button onClick={applyCity} className="w-full bg-[#4f46e5] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
+                <button onClick={applyCity} className="w-full bg-[#3D2616] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
                   Apply
                 </button>
               </div>
@@ -665,7 +665,7 @@ export default function LeadsFilterDropdowns({
           onClick={() => toggleMenu("date")}
           className={`flex items-center text-xs font-medium border rounded px-2.5 sm:px-3 py-1.5 transition-colors whitespace-nowrap shrink-0 ${
             (startDate || endDate)
-              ? 'bg-purple-50 text-[#4f46e5] border-purple-200' 
+              ? 'bg-purple-50 text-[#3D2616] border-purple-200' 
               : 'text-gray-600 border-gray-200 hover:bg-gray-50'
           }`}
         >
@@ -677,7 +677,7 @@ export default function LeadsFilterDropdowns({
             <div className="fixed left-3 right-3 top-28 sm:top-full sm:absolute sm:left-auto sm:right-0 sm:mt-1 sm:w-64 max-h-[75vh] sm:max-h-96 bg-white border border-gray-200 rounded-xl shadow-2xl z-[200] overflow-hidden flex flex-col">
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                 <span className="text-sm font-semibold text-gray-700">Date Range</span>
-                <span className="text-xs text-[#4f46e5] cursor-pointer" onClick={clearDateRange}>Clear</span>
+                <span className="text-xs text-[#3D2616] cursor-pointer" onClick={clearDateRange}>Clear</span>
               </div>
               <div className="p-3 space-y-3">
                 <div>
@@ -686,7 +686,7 @@ export default function LeadsFilterDropdowns({
                     type="date" 
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full text-sm border border-gray-300 rounded px-2 py-1.5 focus:outline-none focus:border-[#4f46e5] text-gray-700"
+                    className="w-full text-sm border border-gray-300 rounded px-2 py-1.5 focus:outline-none focus:border-[#3D2616] text-gray-700"
                   />
                 </div>
                 <div>
@@ -695,12 +695,12 @@ export default function LeadsFilterDropdowns({
                     type="date" 
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full text-sm border border-gray-300 rounded px-2 py-1.5 focus:outline-none focus:border-[#4f46e5] text-gray-700"
+                    className="w-full text-sm border border-gray-300 rounded px-2 py-1.5 focus:outline-none focus:border-[#3D2616] text-gray-700"
                   />
                 </div>
               </div>
               <div className="p-3 border-t border-gray-100">
-                <button onClick={applyDateRange} className="w-full bg-[#4f46e5] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
+                <button onClick={applyDateRange} className="w-full bg-[#3D2616] hover:bg-purple-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
                   Apply Date Filter
                 </button>
               </div>

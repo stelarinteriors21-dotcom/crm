@@ -81,7 +81,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
     <div className="mb-4">
       {/* Quick Follow-up Section */}
       <h3 className="text-[13px] font-bold text-gray-700 mb-1.5 flex items-center">
-        <PhoneCall className="w-4 h-4 mr-2 text-[#4f46e5]" /> Quick Follow-up Call
+        <PhoneCall className="w-4 h-4 mr-2 text-[#3D2616]" /> Quick Follow-up Call
       </h3>
       <p className="text-[11px] text-gray-500 mb-3 leading-relaxed">
         Need to call them back shortly? Tap a preset to schedule an automatic alert and set Call Status to <strong>Follow Up</strong>.
@@ -134,7 +134,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
       {/* Custom Follow-up Section */}
       <div className="pt-3 border-t border-gray-100">
         <h4 className="text-[12px] font-bold text-gray-800 mb-1 flex items-center">
-          <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#4f46e5]" /> Custom Follow-up
+          <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#3D2616]" /> Custom Follow-up
         </h4>
         <p className="text-[11px] text-gray-500 mb-2.5">
           Pick a specific date and time for custom follow-up:
@@ -151,7 +151,7 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
               value={customDateTime}
               onChange={e => setCustomDateTime(e.target.value)}
               required
-              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white text-gray-800 focus:outline-none focus:border-[#4f46e5] font-medium"
+              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white text-gray-800 focus:outline-none focus:border-[#3D2616] font-medium"
             />
           </div>
 
@@ -168,14 +168,14 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
               value={customNote}
               onChange={e => setCustomNote(e.target.value)}
               required
-              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white text-gray-800 focus:outline-none focus:border-[#4f46e5] font-medium"
+              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white text-gray-800 focus:outline-none focus:border-[#3D2616] font-medium"
             />
           </div>
 
           <button
             type="submit"
             disabled={customLoading || loading || !customDateTime || !customNote.trim()}
-            className="w-full mt-1 flex items-center justify-center py-2 px-3 bg-[#4f46e5] hover:bg-[#4338ca] text-white text-xs font-bold rounded-lg transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+            className="w-full mt-1 flex items-center justify-center py-2 px-3 bg-[#3D2616] hover:bg-[#2A1A0F] text-white text-xs font-bold rounded-lg transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {customLoading ? (
               "Scheduling..."

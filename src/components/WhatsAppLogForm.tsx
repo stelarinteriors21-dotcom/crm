@@ -92,7 +92,7 @@ export default function WhatsAppLogForm({ leadId, phone }: { leadId: string, pho
               <label className="block text-[11px] font-semibold text-gray-500 mb-1">Model Name</label>
               <input type="text" value={localAiModel} onChange={e => setLocalAiModel(e.target.value)} className="w-full border border-gray-200 rounded px-2 py-1 text-xs outline-none focus:border-purple-500" />
             </div>
-            <button onClick={saveSettings} className="w-full bg-[#4f46e5] text-white py-1.5 rounded text-xs font-bold hover:bg-purple-800 transition-colors">Save Settings</button>
+            <button onClick={saveSettings} className="w-full bg-[#3D2616] text-white py-1.5 rounded text-xs font-bold hover:bg-purple-800 transition-colors">Save Settings</button>
           </div>
         </div>
       )}

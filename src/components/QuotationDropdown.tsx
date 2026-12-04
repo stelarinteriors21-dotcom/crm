@@ -161,7 +161,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-[#4f46e5] hover:underline flex items-center mr-1"
+              className="text-[10px] text-[#3D2616] hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
