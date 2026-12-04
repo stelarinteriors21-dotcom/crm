@@ -8,7 +8,7 @@ import {
   dismissRevisionAlert,
   dismissInactivity48hAlert
 } from "@/app/actions/alertActions";
-import { Phone, AlertTriangle, ExternalLink, CheckCircle } from "lucide-react";
+import { Phone, AlertTriangle, ExternalLink, CheckCircle, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { triggerSmartCall } from "@/components/SmartCallManager";
 
