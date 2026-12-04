@@ -1,20 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Urbanist, Manjari } from "next/font/google";
 import "./globals.css";
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-urbanist",
-  display: "swap",
-});
-
-const manjari = Manjari({
-  subsets: ["malayalam", "latin"],
-  weight: ["400", "700"],
-  variable: "--font-manjari",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,9 +21,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${urbanist.variable} ${manjari.variable} font-sans antialiased bg-[var(--st-paper)] text-[var(--st-ink)]`}
-      >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Urbanist:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-sans antialiased bg-[var(--st-paper)] text-[var(--st-ink)]">
         {children}
       </body>
     </html>
