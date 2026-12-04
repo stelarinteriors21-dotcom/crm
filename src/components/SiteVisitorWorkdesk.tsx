@@ -151,7 +151,7 @@ export default function SiteVisitorWorkdesk({
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-bold border border-indigo-400/30 mb-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[12.5px] font-bold border border-indigo-400/30 mb-2">
               <MapPin className="w-3.5 h-3.5 text-indigo-400" />
               <span>Field Executive Workdesk</span>
             </div>
@@ -166,7 +166,7 @@ export default function SiteVisitorWorkdesk({
           <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-3 shrink-0 backdrop-blur-xs">
             <Calendar className="w-5 h-5 text-indigo-400" />
             <div>
-              <div className="text-[10px] uppercase font-bold text-indigo-300">Today</div>
+              <div className="text-[11.5px] uppercase font-bold text-indigo-300">Today</div>
               <div className="text-xs font-bold text-white">
                 {new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
               </div>
@@ -186,7 +186,7 @@ export default function SiteVisitorWorkdesk({
             }`}
           >
             <div className="text-2xl sm:text-3xl font-black text-white">{todayVisits.length}</div>
-            <div className="text-[10px] sm:text-xs text-indigo-200 font-semibold mt-0.5 flex items-center justify-between">
+            <div className="text-[11.5px] sm:text-xs text-indigo-200 font-semibold mt-0.5 flex items-center justify-between">
               <span>Today's Visits</span>
               {todayVisits.length > 0 && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />}
             </div>
@@ -202,7 +202,7 @@ export default function SiteVisitorWorkdesk({
             }`}
           >
             <div className="text-2xl sm:text-3xl font-black text-indigo-200">{upcomingVisits.length}</div>
-            <div className="text-[10px] sm:text-xs text-indigo-200 font-semibold mt-0.5">
+            <div className="text-[11.5px] sm:text-xs text-indigo-200 font-semibold mt-0.5">
               Upcoming Visits
             </div>
           </button>
@@ -217,7 +217,7 @@ export default function SiteVisitorWorkdesk({
             }`}
           >
             <div className="text-2xl sm:text-3xl font-black text-emerald-300">{completedVisits.length}</div>
-            <div className="text-[10px] sm:text-xs text-emerald-200/80 font-semibold mt-0.5">
+            <div className="text-[11.5px] sm:text-xs text-emerald-200/80 font-semibold mt-0.5">
               Completed Visits
             </div>
           </button>
@@ -233,7 +233,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("TODAY")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "TODAY"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -244,7 +244,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("UPCOMING")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "UPCOMING"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -255,7 +255,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("COMPLETED")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "COMPLETED"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -266,7 +266,7 @@ export default function SiteVisitorWorkdesk({
             onClick={() => setActiveTab("ALL")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
               activeTab === "ALL"
-                ? "bg-[#4f46e5] text-white shadow-xs"
+                ? "bg-[#3D2616] text-white shadow-xs"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -291,7 +291,7 @@ export default function SiteVisitorWorkdesk({
       <div className="space-y-4">
         {displayedVisits.length === 0 ? (
           <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-8 sm:p-12 text-center">
-            <div className="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 text-[#4f46e5]">
+            <div className="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 text-[#3D2616]">
               <MapPin className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-gray-800">No Site Visits Found</h3>
@@ -320,19 +320,19 @@ export default function SiteVisitorWorkdesk({
                 {/* Card Header */}
                 <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100">
                   <div className="flex items-center space-x-3 min-w-0">
-                    <div className="w-11 h-11 rounded-full bg-indigo-50 text-[#4f46e5] font-black flex items-center justify-center text-sm shrink-0 border border-indigo-100">
+                    <div className="w-11 h-11 rounded-full bg-indigo-50 text-[#3D2616] font-black flex items-center justify-center text-sm shrink-0 border border-indigo-100">
                       {initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/leads/${lead.id}`}
-                          className="font-bold text-gray-900 text-sm sm:text-base hover:text-[#4f46e5] truncate transition-colors"
+                          className="font-bold text-gray-900 text-sm sm:text-base hover:text-[#3D2616] truncate transition-colors"
                         >
                           {lead.name}
                         </Link>
                         {isToday && !isDone && (
-                          <span className="bg-red-100 text-red-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-red-200">
+                          <span className="bg-red-100 text-red-800 text-[11.5px] font-extrabold px-2 py-0.5 rounded-full border border-red-200">
                             Today
                           </span>
                         )}
@@ -364,7 +364,7 @@ export default function SiteVisitorWorkdesk({
                 <div className="p-4 sm:p-5 bg-slate-50/50 grid grid-cols-1 sm:grid-cols-3 gap-3 border-b border-gray-100 text-xs">
                   {/* Date & Time */}
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
+                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
                       <Calendar className="w-3 h-3 mr-1 text-gray-400" /> Scheduled Date & Time
                     </span>
                     <span className="font-bold text-gray-800 text-sm">
@@ -375,7 +375,7 @@ export default function SiteVisitorWorkdesk({
 
                   {/* Client Contact */}
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
+                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
                       <Phone className="w-3 h-3 mr-1 text-gray-400" /> Client Phone
                     </span>
                     {lead.phone ? (
@@ -401,7 +401,7 @@ export default function SiteVisitorWorkdesk({
 
                   {/* Location & Map Link */}
                   <div className="flex flex-col sm:col-span-1">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
+                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center">
                       <MapPin className="w-3 h-3 mr-1 text-orange-500" /> Site Location
                     </span>
                     {sv.gmapLink ? (
@@ -433,12 +433,12 @@ export default function SiteVisitorWorkdesk({
                           <div className="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
                             <span>Site Visit Confirmed & Verified</span>
                             {sv.verifiedOtp && (
-                              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded border border-emerald-200">
+                              <span className="bg-emerald-100 text-emerald-800 text-[11.5px] font-mono font-extrabold px-1.5 py-0.5 rounded border border-emerald-200">
                                 OTP: {sv.verifiedOtp}
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-emerald-700/80">
+                          <div className="text-[12.5px] text-emerald-700/80">
                             Verified on {formatDeterministicDateTime(sv.verifiedAt || lead.updatedAt)}
                           </div>
                         </div>
@@ -449,7 +449,7 @@ export default function SiteVisitorWorkdesk({
                         <button
                           type="button"
                           onClick={() => setExpandedHistoryId(expandedHistoryId === lead.id ? null : lead.id)}
-                          className="inline-flex items-center text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg border border-indigo-200 transition-colors cursor-pointer self-start sm:self-auto"
+                          className="inline-flex items-center text-[12.5px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg border border-indigo-200 transition-colors cursor-pointer self-start sm:self-auto"
                         >
                           <History className="w-3.5 h-3.5 mr-1 text-indigo-600" />
                           <span>Visit History ({lead.customFields.siteVisitHistory.length})</span>
@@ -466,7 +466,7 @@ export default function SiteVisitorWorkdesk({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       {/* Rooms to Renovate */}
                       <div className="bg-white p-3.5 rounded-xl border border-gray-200/80 shadow-2xs">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1">
+                        <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1">
                           <Home className="w-3.5 h-3.5 mr-1 text-indigo-600" /> Rooms to Renovate
                         </span>
                         <span className="font-bold text-gray-800 text-sm">
@@ -476,7 +476,7 @@ export default function SiteVisitorWorkdesk({
 
                       {/* Next Meeting Date */}
                       <div className="bg-white p-3.5 rounded-xl border border-gray-200/80 shadow-2xs">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1">
+                        <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1">
                           <Calendar className="w-3.5 h-3.5 mr-1 text-emerald-600" /> Next Meeting Date
                         </span>
                         <span className="font-bold text-gray-800 text-sm">
@@ -486,7 +486,7 @@ export default function SiteVisitorWorkdesk({
 
                       {/* Measurements & Site Specifications */}
                       <div className="bg-white p-3.5 rounded-xl border border-gray-200/80 shadow-2xs sm:col-span-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1.5">
+                        <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400 flex items-center mb-1.5">
                           <Ruler className="w-3.5 h-3.5 mr-1 text-purple-600" /> Measurements & Site Specifications
                         </span>
                         <div className="text-gray-800 font-medium whitespace-pre-wrap text-xs bg-gray-50/70 p-3 rounded-lg border border-gray-100 max-h-36 overflow-y-auto">
@@ -497,11 +497,11 @@ export default function SiteVisitorWorkdesk({
                       {/* Site Photos Gallery */}
                       <div className="bg-white p-3.5 rounded-xl border border-gray-200/80 shadow-2xs sm:col-span-2">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center">
+                          <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400 flex items-center">
                             <Camera className="w-3.5 h-3.5 mr-1 text-pink-600" /> Site Photos Captured ({sv.photos?.length || 0})
                           </span>
                           {sv.photos && sv.photos.length > 0 && (
-                            <span className="text-[10px] text-gray-500 font-medium">
+                            <span className="text-[11.5px] text-gray-500 font-medium">
                               Click any photo to view full size
                             </span>
                           )}
@@ -538,14 +538,14 @@ export default function SiteVisitorWorkdesk({
                     {expandedHistoryId === lead.id && lead.customFields?.siteVisitHistory && (
                       <div className="pt-3 border-t border-gray-200 space-y-2 animate-in fade-in duration-150">
                         <div className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center">
-                          <History className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" /> Previous Site Visit Records & Confirmation Log
+                          <History className="w-3.5 h-3.5 mr-1 text-[#3D2616]" /> Previous Site Visit Records & Confirmation Log
                         </div>
                         <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                           {lead.customFields.siteVisitHistory.map((h: any, hIdx: number) => (
                             <div key={hIdx} className="bg-white p-3 rounded-xl border border-gray-200 text-xs shadow-2xs space-y-1.5">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                  <span className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
                                     h.type === "Done" 
                                       ? "bg-emerald-100 text-emerald-800" 
                                       : h.type === "Rescheduled" 
@@ -555,17 +555,17 @@ export default function SiteVisitorWorkdesk({
                                     {h.type || "Visit Entry"}
                                   </span>
                                   {h.verifiedOtp && (
-                                    <span className="text-[10px] text-emerald-700 font-bold">
+                                    <span className="text-[11.5px] text-emerald-700 font-bold">
                                       ✓ OTP: {h.verifiedOtp}
                                     </span>
                                   )}
                                 </div>
-                                <span className="text-[10px] text-gray-400">
+                                <span className="text-[11.5px] text-gray-400">
                                   {formatDeterministicDateTime(h.timestamp)}
                                 </span>
                               </div>
 
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-gray-600">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[12.5px] text-gray-600">
                                 {(h.date || h.time) && (
                                   <div>
                                     <span className="text-gray-400">Scheduled:</span> {h.date} {h.time ? `at ${h.time}` : ""}
@@ -589,7 +589,7 @@ export default function SiteVisitorWorkdesk({
                               </div>
 
                               {h.measurements && (
-                                <div className="text-[11px] bg-gray-50 p-2 rounded border border-gray-100 text-gray-700 whitespace-pre-wrap">
+                                <div className="text-[12.5px] bg-gray-50 p-2 rounded border border-gray-100 text-gray-700 whitespace-pre-wrap">
                                   <span className="font-bold text-gray-500">Measurements:</span> {h.measurements}
                                 </div>
                               )}
@@ -619,7 +619,7 @@ export default function SiteVisitorWorkdesk({
                           type="button"
                           onClick={() => handleResendOtp(lead)}
                           disabled={resendingId === lead.id}
-                          className="text-[11px] text-indigo-600 hover:underline flex items-center font-medium cursor-pointer"
+                          className="text-[12.5px] text-indigo-600 hover:underline flex items-center font-medium cursor-pointer"
                         >
                           <RefreshCw className={`w-3 h-3 mr-1 ${resendingId === lead.id ? "animate-spin" : ""}`} />
                           Resend to WhatsApp
@@ -650,7 +650,7 @@ export default function SiteVisitorWorkdesk({
                       <button
                         type="button"
                         onClick={() => setSelectedLeadForChecklist(lead)}
-                        className="px-4 py-2 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all shadow-md shadow-indigo-500/20 flex items-center cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#3D2616] hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all shadow-md shadow-indigo-500/20 flex items-center cursor-pointer"
                       >
                         <ClipboardCheck className="w-3.5 h-3.5 mr-1.5" />
                         Complete Checklist & Finish Visit

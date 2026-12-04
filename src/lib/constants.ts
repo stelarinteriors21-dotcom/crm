@@ -1,30 +1,31 @@
 export const LEAD_STATUS_COLORS: Record<string, string> = {
-  "Fresh": "bg-teal-500 text-white",
-  "FRESH": "bg-teal-500 text-white",
-  "NEW": "bg-teal-500 text-white",
-  "RNR": "bg-gray-400 text-white",
-  "Contacted": "bg-indigo-500 text-white",
-  "follow up": "bg-blue-500 text-white",
-  "Follow Up": "bg-blue-500 text-white",
-  "Junk": "bg-gray-600 text-white",
-  "Lost": "bg-gray-600 text-white",
-  "Job enquiry": "bg-gray-500 text-white",
-  "just curious": "bg-gray-500 text-white",
-  "Hold": "bg-gray-500 text-white",
-  "Site visit Scheduled": "bg-teal-600 text-white",
-  "Site visit Rescheduled": "bg-teal-700 text-white",
-  "Site visit Schedules": "bg-teal-600 text-white", // legacy alias
-  "Site visit Recheduled": "bg-teal-700 text-white", // legacy alias
-  "Site visit done": "bg-teal-800 text-white",
-  "Estimate without site visit": "bg-amber-600 text-white",
-  "Quotation without site visit": "bg-amber-600 text-white",
-  "Quotation shared": "bg-yellow-500 text-white",
-  "Estimated Quotation": "bg-yellow-600 text-white",
-  "Revised Quotation": "bg-yellow-700 text-white",
-  "final Quotation": "bg-yellow-800 text-white",
-  "Advance recieved": "bg-blue-800 text-white",
-  "Pay Pending": "bg-orange-600 text-white",
-  "Won": "bg-green-600 text-white"
+  // Solid walnut is reserved for New / Fresh (Sheet H-01)
+  "Fresh": "bg-[#3D2616] text-[#F8F7F4]",
+  "FRESH": "bg-[#3D2616] text-[#F8F7F4]",
+  "NEW": "bg-[#3D2616] text-[#F8F7F4]",
+  "RNR": "bg-[#FBE7E5] text-[#241A13] border border-[#B3261E]/25",
+  "Contacted": "bg-[#E6EEF7] text-[#241A13] border border-[#1E5AA0]/25",
+  "follow up": "bg-[#FBEFD6] text-[#241A13] border border-[#E8891E]/35",
+  "Follow Up": "bg-[#FBEFD6] text-[#241A13] border border-[#E8891E]/35",
+  "Junk": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "Lost": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "Job enquiry": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "just curious": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "Hold": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "Site visit Scheduled": "bg-[#EFECE6] text-[#3D2616] border border-[#8C7E72]/40",
+  "Site visit Rescheduled": "bg-[#EFECE6] text-[#3D2616] border border-[#8C7E72]/40",
+  "Site visit Schedules": "bg-[#EFECE6] text-[#3D2616] border border-[#8C7E72]/40", // legacy alias
+  "Site visit Recheduled": "bg-[#EFECE6] text-[#3D2616] border border-[#8C7E72]/40", // legacy alias
+  "Site visit done": "bg-[#E6F1EA] text-[#241A13] border border-[#1F7A45]/30",
+  "Estimate without site visit": "bg-[#FBEFD6] text-[#3D2616] border border-[#8A5A00]/30",
+  "Quotation without site visit": "bg-[#FBEFD6] text-[#3D2616] border border-[#8A5A00]/30",
+  "Quotation shared": "bg-[#FBEFD6] text-[#3D2616] border border-[#8A5A00]/35",
+  "Estimated Quotation": "bg-[#FBEFD6] text-[#3D2616] border border-[#8A5A00]/35",
+  "Revised Quotation": "bg-[#FBEFD6] text-[#3D2616] border border-[#8A5A00]/45",
+  "final Quotation": "bg-[#E6EEF7] text-[#1E5AA0] border border-[#1E5AA0]/30",
+  "Advance recieved": "bg-[#E6EEF7] text-[#1E5AA0] border border-[#1E5AA0]/35",
+  "Pay Pending": "bg-[#FBEFD6] text-[#8A5A00] border border-[#8A5A00]/40",
+  "Won": "bg-[#1F7A45] text-[#F8F7F4]"
 };
 
 export const CALL_STATUS_OPTIONS = [
@@ -35,11 +36,11 @@ export const CALL_STATUS_OPTIONS = [
 ] as const;
 
 export const CALL_STATUS_COLORS: Record<string, string> = {
-  "Not Called": "bg-slate-100 text-slate-600 border border-slate-200",
-  "Contacted": "bg-indigo-100 text-indigo-700 border border-indigo-200",
-  "RNR": "bg-rose-100 text-rose-700 border border-rose-200",
-  "Follow Up": "bg-blue-100 text-blue-700 border border-blue-200",
-  "follow up": "bg-blue-100 text-blue-700 border border-blue-200",
+  "Not Called": "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]",
+  "Contacted": "bg-[#E6EEF7] text-[#1E5AA0] border border-[#1E5AA0]/25",
+  "RNR": "bg-[#FBE7E5] text-[#B3261E] border border-[#B3261E]/25",
+  "Follow Up": "bg-[#FBEFD6] text-[#8A5A00] border border-[#8A5A00]/25",
+  "follow up": "bg-[#FBEFD6] text-[#8A5A00] border border-[#8A5A00]/25",
 };
 
 export const PIPELINE_STAGE_OPTIONS = [

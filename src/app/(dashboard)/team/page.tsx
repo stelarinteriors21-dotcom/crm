@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { Download, Search, User, Shield, CheckCircle2, ShoppingCart } from "lucide-react";
+import { Download, Search, User, Shield } from "lucide-react";
 import AddEmployeeButton from "@/components/AddEmployeeButton";
 import ManageLeavesButton from "@/components/ManageLeavesButton";
 import Link from "next/link";
@@ -27,125 +27,121 @@ export default async function UserManagementPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-white overflow-y-auto p-6">
-      <div className="w-full max-w-6xl mx-auto">
+    <div className="h-full flex flex-col bg-[var(--st-paper)] overflow-y-auto p-4 sm:p-6">
+      <div className="w-full max-w-[1240px] mx-auto">
 
         {/* Header */}
-        <div className="flex justify-between items-start mb-6">
+        <div className="flex flex-wrap justify-between items-start gap-4 mb-6 border-b border-[var(--st-line)] pb-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">
-              User Management
+            <h1 className="text-[26px] sm:text-[30px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em]">
+              User management
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1 tabular-nums">
               {users.length} team member{users.length !== 1 ? "s" : ""} in your organization
             </p>
           </div>
-          <div className="flex space-x-3">
-            <button className="flex items-center px-4 py-1.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm">
-              <Download className="w-4 h-4 mr-2" /> Export
+          <div className="flex flex-wrap items-center gap-3">
+            <button className="inline-flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-field)] text-[var(--st-ink)] rounded-smctl text-[14.5px] font-semibold hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer">
+              <Download className="w-4 h-4 mr-2" strokeWidth={1.6} /> Export
             </button>
             <ManageLeavesButton />
-            {/* Live Add Employee Button */}
             <AddEmployeeButton />
           </div>
         </div>
 
         {/* Search Bar */}
-        <div className="flex items-center justify-between border-y border-gray-200 py-3 mb-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
+        <div className="flex items-center justify-between border-b border-[var(--st-line)] pb-3 mb-5 gap-4">
+          <div className="relative flex-1 max-w-md bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl h-11 flex items-center focus-within:border-[var(--st-walnut)] focus-within:ring-4 focus-within:ring-[#3D2616]/10 transition-colors">
+            <Search className="w-4 h-4 text-[var(--st-ink-2)] ml-3.5 shrink-0" />
             <input
               type="text"
-              placeholder="Search by Name or Email"
-              className="w-full pl-9 pr-4 py-1.5 border-none text-sm focus:outline-none"
+              placeholder="Search by name or email"
+              className="w-full px-3 py-1.5 bg-transparent border-none text-[15.5px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none"
             />
           </div>
-          <div className="flex items-center space-x-4 text-sm text-gray-500">
-            <span>{users.length} users total</span>
+          <div className="flex items-center space-x-4 text-[14.5px] text-[var(--st-ink-2)] font-medium tabular-nums">
+            <span>1–{users.length} of {users.length}</span>
           </div>
-        </div>
-
-        {/* Count Row */}
-        <div className="flex justify-between items-center mb-3">
-          <span className="text-sm text-gray-400 font-medium">1–{users.length} of {users.length}</span>
         </div>
 
         {/* Table */}
-        <div className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
-          <table className="min-w-full">
-            <thead className="bg-gray-50/80 border-b border-gray-100">
-              <tr>
-                <th className="px-4 md:px-6 py-3.5 w-12 text-left">
-                  <input type="checkbox" className="rounded border-gray-300 w-4 h-4" />
-                </th>
-                <th className="px-4 md:px-6 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wide">Name</th>
-                <th className="px-4 md:px-6 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wide">Role</th>
-                <th className="px-4 md:px-6 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wide">Permission Template</th>
-                <th className="px-4 md:px-6 py-3.5 text-center text-xs font-bold text-gray-600 uppercase tracking-wide">2FA</th>
-                <th className="px-4 md:px-6 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wide">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {users.map(user => {
-                const initials = user.name.split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase();
-                const roleLabel = ROLE_LABELS[user.role] ?? user.role;
-                const roleColor =
-                  user.role === "ADMIN" ? "bg-purple-100 text-purple-700" :
-                  user.role === "MANAGER" ? "bg-blue-100 text-blue-700" :
-                  user.role === "TELECALLER" ? "bg-green-100 text-green-700" :
-                  "bg-gray-100 text-gray-600";
-                return (
-                  <tr key={user.id} className="hover:bg-gray-50 transition-colors group">
-                    <td className="px-4 md:px-6 py-4">
-                      <input type="checkbox" className="rounded border-gray-300 w-4 h-4" />
-                    </td>
-                    <td className="px-4 md:px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="w-9 h-9 rounded-full bg-[#E8E2F7] flex items-center justify-center text-[#4f46e5] font-black text-xs mr-3 flex-shrink-0">
-                          {initials}
+        <div className="st-card overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="min-w-full">
+              <thead className="bg-[var(--st-stone)] border-b border-[var(--st-line)]">
+                <tr>
+                  <th className="px-4 md:px-6 py-3.5 w-12 text-left">
+                    <input type="checkbox" className="rounded-checkbox border-[var(--st-line-strong)] w-4 h-4 text-[var(--st-walnut)]" />
+                  </th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Name</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Role</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Permission template</th>
+                  <th className="px-4 md:px-6 py-3.5 text-center text-[13.5px] font-semibold text-[var(--st-ink-2)]">2FA</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--st-line)] bg-[var(--st-field)]">
+                {users.map(u => {
+                  const initials = u.name.split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase();
+                  const roleLabel = ROLE_LABELS[u.role] ?? u.role;
+                  const roleColor =
+                    u.role === "ADMIN" ? "bg-[var(--st-walnut)] text-[var(--st-paper)]" :
+                    u.role === "MANAGER" ? "bg-[var(--st-info-bg)] text-[var(--st-info)]" :
+                    u.role === "TELECALLER" ? "bg-[var(--st-success-bg)] text-[var(--st-success)]" :
+                    "bg-[var(--st-stone)] text-[var(--st-ink-2)]";
+                  return (
+                    <tr key={u.id} className="hover:bg-[var(--st-paper)] transition-colors group">
+                      <td className="px-4 md:px-6 py-4">
+                        <input type="checkbox" className="rounded-checkbox border-[var(--st-line-strong)] w-4 h-4 text-[var(--st-walnut)]" />
+                      </td>
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-9 h-9 rounded-full bg-[var(--st-walnut)] flex items-center justify-center text-[var(--st-paper)] font-bold text-[13.5px] mr-3 flex-shrink-0">
+                            {initials}
+                          </div>
+                          <div>
+                            <div className="text-[15.5px] font-bold text-[var(--st-ink)]">{u.name}</div>
+                            <div className="text-[13.5px] text-[var(--st-ink-2)]">{u.email}</div>
+                          </div>
                         </div>
-                        <div>
-                          <div className="text-[13px] font-semibold text-gray-900">{user.name}</div>
-                          <div className="text-[11px] text-gray-400">{user.email}</div>
+                      </td>
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-chip text-[12.5px] font-semibold ${roleColor}`}>
+                          {roleLabel}
+                        </span>
+                      </td>
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14.5px] text-[var(--st-ink-2)]">
+                        {u.permissionTemplate?.name ?? `Default ${roleLabel} permissions`}
+                      </td>
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap text-center">
+                        <Shield className="w-4 h-4 mx-auto text-[var(--st-stone-2)]" />
+                      </td>
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center space-x-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                          <Link
+                            href={`/team/permissions/${u.id}`}
+                            className="ub sec text-[13.5px] min-h-[34px]"
+                          >
+                            Permissions
+                          </Link>
+                          <EditPasswordModal userId={u.id} userName={u.name} />
+                          <DeleteEmployeeButton userId={u.id} />
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 md:px-6 py-4 whitespace-nowrap">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${roleColor}`}>
-                        {roleLabel}
-                      </span>
-                    </td>
-                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[12px] text-gray-500">
-                      {user.permissionTemplate?.name ?? `Default ${roleLabel} Permissions`}
-                    </td>
-                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-center">
-                      <Shield className="w-4 h-4 mx-auto text-gray-300" />
-                    </td>
-                    <td className="px-4 md:px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Link
-                          href={`/team/permissions/${user.id}`}
-                          className="text-[11px] font-bold text-[#4f46e5] border border-[#4f46e5] px-2 py-1 rounded hover:bg-purple-50 transition-colors"
-                        >
-                          Permissions
-                        </Link>
-                        <EditPasswordModal userId={user.id} userName={user.name} />
-                        <DeleteEmployeeButton userId={user.id} />
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
 
           {users.length === 0 && (
             <div className="text-center py-12">
-              <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                <User className="w-6 h-6 text-[#4f46e5]" />
+              <div className="w-12 h-12 bg-[var(--st-stone)] rounded-full flex items-center justify-center mx-auto mb-3 border border-[var(--st-line)]">
+                <User className="w-6 h-6 text-[var(--st-walnut)]" strokeWidth={1.6} />
               </div>
-              <div className="text-[14px] font-bold text-gray-600">No team members yet</div>
-              <div className="text-[12px] text-gray-400 mt-1">Click "Add Employee" to get started</div>
+              <div className="text-[16px] font-bold text-[var(--st-ink)]">No team members yet</div>
+              <div className="text-[14.5px] text-[var(--st-ink-2)] mt-1">Select Add employee to get started</div>
             </div>
           )}
         </div>

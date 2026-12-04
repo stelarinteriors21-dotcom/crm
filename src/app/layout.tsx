@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Urbanist, Manjari } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const urbanist = Urbanist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-urbanist",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+const manjari = Manjari({
+  subsets: ["malayalam", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-manjari",
   display: "swap",
 });
 
@@ -23,8 +25,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Stelar CRM",
-  description: "Stelar CRM - Sales CRM",
+  title: "Stelar Interiors CRM",
+  description: "Stelar Interiors Pvt. Ltd. — Precision crafted, elegantly efficient.",
 };
 
 export default function RootLayout({
@@ -35,12 +37,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plusJakarta.variable} font-sans antialiased bg-canvas`}
+        className={`${urbanist.variable} ${manjari.variable} font-sans antialiased bg-[var(--st-paper)] text-[var(--st-ink)]`}
       >
         {children}
       </body>
     </html>
   );
 }
-
-export const dynamic = 'force-dynamic';

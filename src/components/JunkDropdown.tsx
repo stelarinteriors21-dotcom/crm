@@ -71,7 +71,7 @@ export default function JunkSection({ lead }: { lead: any }) {
           <span className="text-xs font-bold text-gray-800 truncate">
             Junk Lead
           </span>
-          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border shrink-0 ${
+          <span className={`text-[11.5px] font-black px-2 py-0.5 rounded-full border shrink-0 ${
             isCurrentlyJunk 
               ? "bg-red-50 text-red-700 border-red-200" 
               : "bg-gray-50 text-gray-500 border-gray-200"
@@ -85,7 +85,7 @@ export default function JunkSection({ lead }: { lead: any }) {
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-indigo-600 hover:underline flex items-center mr-1"
+              className="text-[11.5px] text-indigo-600 hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
@@ -102,17 +102,17 @@ export default function JunkSection({ lead }: { lead: any }) {
       {/* History Drawer */}
       {showHistory && (
         <div className="p-3 border-t border-gray-100 bg-gray-50/60 max-h-36 overflow-y-auto text-left">
-          <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Junk History</div>
+          <div className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Junk History</div>
           {history.map((h: any, idx: number) => (
             <div key={idx} className="text-xs border-b border-gray-100 last:border-0 py-1">
-              <div className="flex items-center justify-between text-[11px] font-bold text-gray-700">
+              <div className="flex items-center justify-between text-[12.5px] font-bold text-gray-700">
                 <span className={h.status === "Junk" ? "text-red-600" : "text-emerald-600"}>{h.status}</span>
-                <span className="text-[10px] text-gray-400 font-normal">
+                <span className="text-[11.5px] text-gray-400 font-normal">
                   {h.timestamp ? new Date(h.timestamp).toLocaleDateString() : ""}
                 </span>
               </div>
               {h.reason && (
-                <p className="text-[11px] text-gray-600 mt-0.5 italic">"{h.reason}"</p>
+                <p className="text-[12.5px] text-gray-600 mt-0.5 italic">"{h.reason}"</p>
               )}
             </div>
           ))}
@@ -125,7 +125,7 @@ export default function JunkSection({ lead }: { lead: any }) {
           {isCurrentlyJunk ? (
             <div className="space-y-3">
               <div className="p-3 rounded-lg bg-red-50/60 border border-red-200/80 text-left">
-                <div className="text-[10px] font-bold text-red-600 uppercase tracking-wider">Current Junk Reason</div>
+                <div className="text-[11.5px] font-bold text-red-600 uppercase tracking-wider">Current Junk Reason</div>
                 <p className="text-xs font-medium text-gray-800 mt-1 italic">
                   "{currentJunk.reason || "Marked as Junk"}"
                 </p>
@@ -151,7 +151,7 @@ export default function JunkSection({ lead }: { lead: any }) {
             </div>
           ) : (
             <div className="space-y-2.5 text-left">
-              <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide">
+              <label className="block text-[12.5px] font-bold text-gray-700 uppercase tracking-wide">
                 Reason for marking as Junk *
               </label>
               <textarea
@@ -169,7 +169,7 @@ export default function JunkSection({ lead }: { lead: any }) {
                 }`}
               />
               {hasError && (
-                <p className="text-[11px] text-red-600 font-semibold">
+                <p className="text-[12.5px] text-red-600 font-semibold">
                   ⚠️ Please enter the reason to mark this lead as Junk.
                 </p>
               )}

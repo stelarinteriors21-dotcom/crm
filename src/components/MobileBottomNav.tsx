@@ -91,8 +91,8 @@ export default function MobileBottomNav({
 
   return (
     <>
-      {/* 1. Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-around h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] z-40 shadow-lg select-none">
+      {/* 1. Mobile Bottom Navigation Bar — Active label only (Sheet J-01) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[var(--st-field)] border-t-[1.5px] border-[var(--st-line)] flex items-center justify-around h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] z-40 select-none">
         {bottomItems.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
@@ -102,22 +102,25 @@ export default function MobileBottomNav({
             <Link
               key={item.href}
               href={item.href}
+              aria-label={item.label}
               className={`relative flex-1 flex flex-col items-center justify-center p-1.5 transition-colors ${
-                isActive ? "text-[#4f46e5] font-bold" : "text-gray-500 hover:text-[#4f46e5]"
+                isActive ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)] hover:text-[var(--st-walnut)]"
               }`}
             >
               <div className="relative">
                 <Icon 
-                  className={`w-5 h-5 mb-0.5 ${isWhatsApp && waUnreadCount > 0 ? "text-emerald-600" : isActive ? "text-[#4f46e5]" : "text-gray-500"}`} 
-                  strokeWidth={isActive ? 2.5 : 1.8} 
+                  className={`w-5 h-5 mb-0.5 ${isWhatsApp && waUnreadCount > 0 ? "text-[var(--st-success)]" : isActive ? "text-[var(--st-walnut)]" : "text-[var(--st-ink-2)]"}`} 
+                  strokeWidth={isActive ? 2.2 : 1.5} 
                 />
                 {isWhatsApp && waUnreadCount > 0 && (
-                  <span className="absolute -top-1 -right-2 px-1 text-[9px] font-bold bg-emerald-600 text-white rounded-full leading-tight shadow-xs animate-pulse">
+                  <span className="absolute -top-1 -right-2 px-1 text-[10.5px] font-bold bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip leading-tight tabular-nums">
                     {waUnreadCount}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] tracking-tight">{item.label}</span>
+              <span className={`text-[11.5px] tracking-tight ${isActive ? "block font-bold text-[var(--st-walnut)]" : "sr-only"}`}>
+                {item.label}
+              </span>
             </Link>
           );
         })}
@@ -127,12 +130,12 @@ export default function MobileBottomNav({
           type="button"
           onClick={() => setDrawerOpen(true)}
           className={`flex-1 flex flex-col items-center justify-center p-1.5 transition-colors cursor-pointer ${
-            drawerOpen ? "text-[#4f46e5] font-bold" : "text-gray-500 hover:text-[#4f46e5]"
+            drawerOpen ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)] hover:text-[var(--st-walnut)]"
           }`}
           aria-label="More navigation options"
         >
-          <Menu className={`w-5 h-5 mb-0.5 ${drawerOpen ? "text-[#4f46e5]" : "text-gray-500"}`} strokeWidth={drawerOpen ? 2.5 : 1.8} />
-          <span className="text-[10px] tracking-tight">Menu</span>
+          <Menu className={`w-5 h-5 mb-0.5 ${drawerOpen ? "text-[var(--st-walnut)]" : "text-[var(--st-ink-2)]"}`} strokeWidth={drawerOpen ? 2.2 : 1.5} />
+          <span className={drawerOpen ? "text-[11.5px] tracking-tight font-bold" : "sr-only"}>Menu</span>
         </button>
       </nav>
 
@@ -141,27 +144,27 @@ export default function MobileBottomNav({
         <div className="md:hidden fixed inset-0 z-[250] flex">
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity animate-in fade-in"
+            className="fixed inset-0 bg-[#241A13]/45 backdrop-blur-xs transition-opacity animate-in fade-in"
             onClick={() => setDrawerOpen(false)}
           />
 
           {/* Drawer Panel */}
-          <div className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative w-4/5 max-w-xs bg-[var(--st-paper)] h-full shadow-dialog flex flex-col z-10 animate-in slide-in-from-left duration-200 border-r border-[var(--st-line)]">
             {/* Drawer Header */}
-            <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-slate-50/70">
+            <div className="p-4 border-b border-[var(--st-line)] flex items-center justify-between bg-[var(--st-walnut)] text-[var(--st-paper)] st-dark">
               <div className="flex items-center space-x-2.5 overflow-hidden">
-                <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shrink-0 bg-white border border-gray-200 shadow-2xs">
+                <div className="w-8 h-8 rounded-smctl overflow-hidden flex items-center justify-center shrink-0 bg-[#2A1A0F] border border-[#F8F7F4]/20">
                   <img src="/logo.png" alt="Logo" width={32} height={32} className="w-full h-full object-contain p-0.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-xs text-gray-900 truncate leading-tight">{orgName}</div>
-                  <div className="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider">Navigation Menu</div>
+                  <div className="font-bold text-[14.5px] text-[var(--st-paper)] truncate leading-tight">{orgName}</div>
+                  <div className="text-[12.5px] font-medium text-[var(--st-stone-2)]">Workspace menu</div>
                 </div>
               </div>
               <button 
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-200/60 transition-colors cursor-pointer"
+                className="p-1.5 rounded-smctl text-[var(--st-stone-2)] hover:text-[var(--st-paper)] hover:bg-[#52341F] transition-colors cursor-pointer"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
@@ -169,16 +172,16 @@ export default function MobileBottomNav({
             </div>
 
             {/* User Pill */}
-            <div className="px-4 py-3 border-b border-gray-100 bg-white flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-full bg-purple-100 text-[#4f46e5] flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="px-4 py-3 border-b border-[var(--st-line)] bg-[var(--st-field)] flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center font-bold text-[14.5px] shrink-0">
                 {initials}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold text-gray-900 truncate">{userName}</div>
-                <div className="text-[11px] text-gray-500 truncate">{userEmail}</div>
+                <div className="text-[14.5px] font-bold text-[var(--st-ink)] truncate">{userName}</div>
+                <div className="text-[12.5px] text-[var(--st-ink-2)] truncate">{userEmail}</div>
               </div>
               {isAdmin && (
-                <span className="text-[9px] font-black uppercase px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200 shrink-0">
+                <span className="text-[11.5px] font-bold px-2 py-0.5 bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip shrink-0">
                   Admin
                 </span>
               )}
@@ -188,7 +191,7 @@ export default function MobileBottomNav({
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
               {/* Workspace */}
               <div>
-                <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   Workspace
                 </div>
                 <div className="space-y-0.5">
@@ -196,7 +199,7 @@ export default function MobileBottomNav({
                     href="/dashboard"
                     onClick={() => setDrawerOpen(false)}
                     className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                      pathname === "/dashboard" ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                      pathname === "/dashboard" ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
@@ -211,7 +214,7 @@ export default function MobileBottomNav({
                       href="/leads"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/leads") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/leads") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -233,7 +236,7 @@ export default function MobileBottomNav({
                       <MessageCircle className="w-4 h-4 text-emerald-600" />
                       <span>WhatsApp Hub</span>
                     </span>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
+                    <span className="text-[11.5px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
                       Live
                     </span>
                   </Link>
@@ -243,7 +246,7 @@ export default function MobileBottomNav({
                       href="/site-visits"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/site-visits") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/site-visits") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -259,7 +262,7 @@ export default function MobileBottomNav({
                       href="/calls"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/calls") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/calls") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -287,7 +290,7 @@ export default function MobileBottomNav({
                       <RefreshCw className="w-4 h-4 text-indigo-600" />
                       <span>Sync Calls & Audio from Phone</span>
                     </span>
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white px-2 py-0.5 rounded-full shadow-xs">
+                    <span className="text-[11.5px] font-black uppercase tracking-wider bg-indigo-600 text-white px-2 py-0.5 rounded-full shadow-xs">
                       48h Backfill
                     </span>
                   </button>
@@ -297,7 +300,7 @@ export default function MobileBottomNav({
               {/* Operations (Admin Only) */}
               {isAdmin && (
                 <div>
-                  <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                     Operations
                   </div>
                   <div className="space-y-0.5">
@@ -305,7 +308,7 @@ export default function MobileBottomNav({
                       href="/team"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/team") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/team") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -319,7 +322,7 @@ export default function MobileBottomNav({
                       href="/analytics"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/analytics") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/analytics") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -333,7 +336,7 @@ export default function MobileBottomNav({
                       href="/audit"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/audit") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/audit") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -347,7 +350,7 @@ export default function MobileBottomNav({
                       href="/reports/download"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/reports/download") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/reports/download") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">
@@ -363,7 +366,7 @@ export default function MobileBottomNav({
               {/* Configuration (Admin Only) */}
               {isAdmin && (
                 <div>
-                  <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                     Configuration
                   </div>
                   <div className="space-y-0.5">
@@ -371,7 +374,7 @@ export default function MobileBottomNav({
                       href="/settings"
                       onClick={() => setDrawerOpen(false)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        pathname.startsWith("/settings") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                        pathname.startsWith("/settings") ? "bg-indigo-50 text-[#3D2616] font-bold" : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center space-x-2.5">

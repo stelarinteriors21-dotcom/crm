@@ -113,26 +113,27 @@ export default function ActionRequiredWatcher() {
   if (alerts.length === 0) return null;
 
   return (
-    <div className={`fixed inset-0 z-[250] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? "bg-red-600/60" : "bg-black/50 backdrop-blur-sm"}`}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto flex flex-col items-center p-4 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-300 border border-red-100">
+    <div className={`fixed inset-0 z-[250] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? "bg-[#B3261E]/45" : "bg-[#241A13]/45 backdrop-blur-xs"}`}>
+      <div className="st-dialog w-full max-w-lg max-h-[92vh] overflow-y-auto flex flex-col items-center p-5 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-200">
         
         <div className="w-full flex justify-end -mt-1 sm:-mt-2 -mr-1 sm:-mr-2 mb-2">
           <button 
             type="button"
             onClick={handleDismissAll}
-            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center font-bold text-sm transition-colors shrink-0"
+            className="w-9 h-9 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] flex items-center justify-center font-bold text-sm transition-colors shrink-0"
             title="Dismiss Alert"
+            aria-label="Dismiss Alert"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-100 rounded-full flex items-center justify-center mb-4 sm:mb-6 shadow-inner relative">
-          <AlertTriangle className="w-8 h-8 sm:w-10 sm:h-10 text-red-600 animate-pulse" />
+        <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[var(--st-danger-bg)] border border-[#B3261E]/25 rounded-full flex items-center justify-center mb-4 relative">
+          <AlertTriangle className="w-7 h-7 sm:w-8 sm:h-8 text-[var(--st-danger)]" strokeWidth={1.7} />
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-1 sm:mb-2">ACTION REQUIRED!</h2>
-        <p className="text-red-600 font-bold mb-3 sm:mb-4 text-xs sm:text-sm">
-          You have {alerts.length} urgent workflow violation(s) that must be resolved immediately.
+        <h2 className="text-[22px] sm:text-[26px] font-bold text-[var(--st-ink)] tracking-[-0.01em] mb-1">Action required</h2>
+        <p className="text-[var(--st-danger)] font-semibold mb-4 text-[14.5px] sm:text-[15.5px] tabular-nums">
+          You have {alerts.length} urgent workflow violation(s) that must be resolved.
         </p>
 
         <button
@@ -144,10 +145,9 @@ export default function ActionRequiredWatcher() {
             AlertNotificationManager.dismissEqualAlert();
             window.location.href = "/leads?violations=true";
           }}
-          className="w-full flex items-center justify-center gap-2 py-2 px-4 mb-3 sm:mb-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+          className="ub danger mb-4"
         >
-          <span>📋 View Violations in Leads Table</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          View violations in leads table
         </button>
 
         <div className="w-full space-y-2.5 sm:space-y-3 mb-4 sm:mb-6 max-h-[48vh] overflow-y-auto pr-0.5">
@@ -155,7 +155,7 @@ export default function ActionRequiredWatcher() {
             <div key={idx} className="bg-red-50/70 border border-red-200 rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row justify-between items-start sm:items-center text-left gap-2 sm:gap-3 shadow-2xs">
               <div className="flex-1 min-w-0 pr-1">
                 <div className="font-black text-red-900 text-xs sm:text-sm mb-0.5 truncate">{alert.lead.name}</div>
-                <div className="text-[11px] sm:text-xs text-red-700 font-medium leading-snug">{alert.message}</div>
+                <div className="text-[12.5px] sm:text-xs text-red-700 font-medium leading-snug">{alert.message}</div>
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto justify-end pt-1 sm:pt-0 border-t sm:border-t-0 border-red-100">
                 {alert.type === "QUOTATION_FOLLOWUP_DUE" && (
@@ -166,7 +166,7 @@ export default function ActionRequiredWatcher() {
                       await recordQuotationFollowUpDone(alert.lead.id);
                       removeSingleAlert(alert.lead.id);
                     }}
-                    className="flex items-center text-[11px] sm:text-xs font-bold text-white bg-green-600 hover:bg-green-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
+                    className="flex items-center text-[12.5px] sm:text-xs font-bold text-white bg-green-600 hover:bg-green-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
                     title="Mark Follow-up as Done (Next in 24h)"
                   >
                     <CheckCircle className="w-3.5 h-3.5 mr-1" /> Done
@@ -180,7 +180,7 @@ export default function ActionRequiredWatcher() {
                       await dismissInactivity48hAlert(alert.lead.id);
                       removeSingleAlert(alert.lead.id);
                     }}
-                    className="flex items-center text-[11px] sm:text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
+                    className="flex items-center text-[12.5px] sm:text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
                     title="Acknowledge 48h Inactivity Alert"
                   >
                     <CheckCircle className="w-3.5 h-3.5 mr-1" /> Ack
@@ -214,7 +214,7 @@ export default function ActionRequiredWatcher() {
                     removeSingleAlert(alert.lead.id);
                     window.location.href = `/leads/${alert.lead.id}`;
                   }}
-                  className="flex items-center text-[11px] sm:text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
+                  className="flex items-center text-[12.5px] sm:text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
                   title="Open Lead"
                 >
                   Open <ExternalLink className="w-3 h-3 ml-1" />

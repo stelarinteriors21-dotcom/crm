@@ -22,7 +22,7 @@ export default function DeleteEmployeeButton({ userId }: { userId: string }) {
     <button
       onClick={handleDelete}
       disabled={isDeleting}
-      className={"text-[11px] font-bold text-red-600 border border-red-200 px-2 py-1 rounded hover:bg-red-50 transition-colors ml-2 disabled:opacity-50"}
+      className={"text-[12.5px] font-bold text-red-600 border border-red-200 px-2 py-1 rounded hover:bg-red-50 transition-colors ml-2 disabled:opacity-50"}
     >
       {isDeleting ? "Deleting..." : "Delete"}
     </button>

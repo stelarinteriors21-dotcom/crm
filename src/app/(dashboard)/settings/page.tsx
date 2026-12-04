@@ -19,14 +19,21 @@ export default async function SettingsPage() {
   ]);
 
   return (
-    <div className="max-w-3xl mx-auto py-8">
-      <h1 className="text-2xl font-black text-gray-900 mb-6">Organization Settings</h1>
-      
+    <div className="max-w-3xl mx-auto px-4 sm:px-0 py-6 sm:py-8">
+      <div className="mb-6 border-b border-[var(--st-line)] pb-4">
+        <h1 className="text-[26px] sm:text-[30px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em]">
+          Organization settings
+        </h1>
+        <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1">
+          Configure Meta lead forms, sound overrides, field verification, escalations, and tags.
+        </p>
+      </div>
+
       <SettingsClient 
         initialEmails={settings?.escalationEmails || ""} 
         initialLabels={stripInternalOrgConfigKeys(settings?.customFieldLabels)}
         initialRequireGps={settings?.requireGps || false}
-        initialTags={(settings?.customTags as any[]) || [{name: "Potential lead", color: "#3b82f6"}, {name: "Future potential lead", color: "#8b5cf6"}]}
+        initialTags={(settings?.customTags as any[]) || [{name: "Potential lead", color: "#3D2616"}, {name: "Future potential lead", color: "#1E5AA0"}]}
         initialSoundMuted={Boolean((settings?.customFieldLabels as any)?.globalSoundMuted)}
         initialMetaForms={metaForms}
       />

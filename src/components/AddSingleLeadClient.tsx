@@ -105,18 +105,18 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
   };
 
   return (
-    <div className="h-full bg-[#FDFDFD] flex flex-col -m-3 md:-m-6 relative">
+    <div className="h-full bg-[var(--st-paper)] flex flex-col -m-3 md:-m-6 relative">
       
       {/* Top Header & Tab Switcher */}
-      <div className="px-4 md:px-8 py-5 border-b border-gray-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0 shadow-xs">
+      <div className="px-4 md:px-8 py-5 border-b border-[var(--st-line)] bg-[var(--st-field)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div>
-          <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
-            <Link href="/leads" className="hover:text-indigo-600 transition-colors">Leads</Link>
+          <div className="flex items-center gap-2 text-[13.5px] text-[var(--st-ink-2)] mb-1">
+            <Link href="/leads" className="hover:text-[var(--st-walnut)] hover:underline underline-offset-4 transition-colors">Leads</Link>
             <span>/</span>
-            <span className="font-semibold text-gray-800">Add Lead</span>
+            <span className="font-semibold text-[var(--st-ink)]">Add lead</span>
           </div>
-          <h1 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-            <UserPlus className="w-6 h-6 text-indigo-600" /> Add Single Lead
+          <h1 className="text-[22px] md:text-[26px] font-bold text-[var(--st-ink)] tracking-[-0.01em] flex items-center gap-2.5">
+            <UserPlus className="w-5 h-5 text-[var(--st-walnut)]" strokeWidth={1.6} /> Add single lead
           </h1>
         </div>
 
@@ -152,7 +152,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
 
           {/* NAME */}
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Name</label>
+            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Name</label>
             <div className="flex items-center border border-gray-200 rounded overflow-hidden bg-white">
               <div className="px-3 border-r border-gray-100 text-gray-400">
                 <Type className="w-4 h-4" />
@@ -164,8 +164,8 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
           {/* PHONE */}
           <div>
             <div className="flex items-center mb-2">
-              <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Phone</label>
-              <span className="ml-3 bg-purple-100 text-[#4f46e5] text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center">
+              <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">Phone</label>
+              <span className="ml-3 bg-purple-100 text-[#3D2616] text-[10.5px] font-bold px-1.5 py-0.5 rounded flex items-center">
                 <svg className="w-2.5 h-2.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
                 Lead ID
               </span>
@@ -186,7 +186,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
           {/* ALTERNATE PHONE */}
           <div>
             <div className="flex items-center mb-2">
-              <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Alternate Phone (Optional)</label>
+              <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">Alternate Phone (Optional)</label>
             </div>
             <div className="flex items-center border border-gray-200 rounded overflow-hidden bg-white">
               <div className="px-3 border-r border-gray-100 text-gray-400">
@@ -203,7 +203,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
 
           {/* EMAIL */}
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Email</label>
+            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Email</label>
             <div className="flex items-center border border-gray-200 rounded overflow-hidden bg-white">
               <div className="px-3 border-r border-gray-100 text-gray-400">
                 <Mail className="w-4 h-4" />
@@ -214,7 +214,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
 
           {/* APPROXIMATE BUDGET */}
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Approximate Budget</label>
+            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">Approximate Budget</label>
             <div className="flex items-center border border-gray-200 rounded overflow-hidden bg-white">
               <div className="px-3 border-r border-gray-100 text-gray-400">
                 <ChevronDown className="w-4 h-4" />
@@ -230,7 +230,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
 
           {/* CITY */}
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">City</label>
+            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-2 block">City</label>
             <div className="flex items-center border border-gray-200 rounded overflow-hidden bg-white">
               <div className="px-3 border-r border-gray-100 text-gray-400">
                 <Type className="w-4 h-4" />
@@ -243,15 +243,15 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
           {isAdmin && (
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-indigo-600" />
-                  Lead Source <span className="text-[9px] bg-indigo-50 text-indigo-700 font-bold px-1.5 py-0.5 rounded">Admin Only</span>
+                  Lead Source <span className="text-[10.5px] bg-indigo-50 text-indigo-700 font-bold px-1.5 py-0.5 rounded">Admin Only</span>
                 </label>
                 {!isAddingCustomSource && (
                   <button
                     type="button"
                     onClick={() => setIsAddingCustomSource(true)}
-                    className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center cursor-pointer"
+                    className="text-[12.5px] font-bold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center cursor-pointer"
                   >
                     <Plus className="w-3 h-3 mr-1" /> Add Custom Source
                   </button>
@@ -260,7 +260,7 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
 
               {isAddingCustomSource ? (
                 <div className="p-3 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-2 animate-in fade-in duration-150">
-                  <div className="text-[11px] font-semibold text-gray-700">Enter New Lead Source Name:</div>
+                  <div className="text-[12.5px] font-semibold text-gray-700">Enter New Lead Source Name:</div>
                   <div className="flex gap-2">
                     <input
                       type="text"
@@ -319,15 +319,16 @@ export default function AddSingleLeadClient({ isAdmin = false }: AddSingleLeadCl
       </div>
 
       {/* Sticky Bottom Action Bar */}
-      <div className="absolute bottom-0 left-0 w-full bg-white border-t border-gray-100 px-4 md:px-6 py-3 flex items-center justify-end shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+      <div className="absolute bottom-0 left-0 w-full bg-[var(--st-field)] border-t border-[var(--st-line)] px-4 md:px-8 py-3 flex items-center justify-between">
+        <span className="text-[13.5px] text-[var(--st-ink-2)]">New lead starts in Fresh stage</span>
         <div className="flex items-center gap-4">
-          {errorMsg && <span className="text-red-500 text-sm font-semibold">{errorMsg}</span>}
+          {errorMsg && <span className="text-[var(--st-danger)] text-[14.5px] font-semibold">{errorMsg}</span>}
           <button 
             onClick={handleSubmit}
             disabled={loading}
-            className={`bg-[#4f46e5] hover:bg-purple-800 text-white font-bold text-sm px-10 py-2.5 rounded shadow-sm transition-colors ${loading ? "opacity-50" : ""}`}
+            className="ub"
           >
-            {loading ? "SAVING..." : success ? "SAVED!" : "ADD LEAD"}
+            {loading ? "Saving..." : success ? "Lead saved" : "Add lead"}
           </button>
         </div>
       </div>

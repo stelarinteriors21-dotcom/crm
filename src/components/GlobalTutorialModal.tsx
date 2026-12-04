@@ -42,10 +42,10 @@ export default function GlobalTutorialModal() {
       {/* Persistent Floating / Header Tutorial Button */}
       <button
         onClick={handleOpen}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#4f46e5] bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-all hover:scale-105 shadow-2xs"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#3D2616] bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-all hover:scale-105 shadow-2xs"
         title="Open interactive step-by-step tutorial for this page"
       >
-        <HelpCircle className="w-4 h-4 text-[#4f46e5]" />
+        <HelpCircle className="w-4 h-4 text-[#3D2616]" />
         <span className="hidden sm:inline">Help & Tutorial</span>
       </button>
 
@@ -58,12 +58,12 @@ export default function GlobalTutorialModal() {
             <div className="w-full md:w-64 max-h-40 sm:max-h-48 md:max-h-none bg-gray-50/80 border-b md:border-b-0 md:border-r border-gray-200 flex flex-col shrink-0">
               <div className="p-4 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#4f46e5] text-white flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#3D2616] text-white flex items-center justify-center">
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-gray-900">App Academy</h3>
-                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Interactive Guides</p>
+                    <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">Interactive Guides</p>
                   </div>
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function GlobalTutorialModal() {
                       onClick={() => setActiveGuideId(guide.id)}
                       className={`w-full text-left p-3 rounded-xl transition-all flex items-center justify-between text-xs font-bold ${
                         isActive 
-                          ? "bg-[#4f46e5] text-white shadow-sm" 
+                          ? "bg-[#3D2616] text-white shadow-sm" 
                           : "text-gray-700 hover:bg-gray-100/80"
                       }`}
                     >
@@ -90,7 +90,7 @@ export default function GlobalTutorialModal() {
                         <div className="truncate">
                           <div className="truncate">{guide.title.split(" & ")[0]}</div>
                           {isCurrentPage && (
-                            <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded font-extrabold ${
+                            <span className={`text-[10.5px] uppercase px-1.5 py-0.2 rounded font-extrabold ${
                               isActive ? "bg-white/20 text-white" : "bg-indigo-100 text-indigo-700"
                             }`}>
                               Current Page
@@ -104,7 +104,7 @@ export default function GlobalTutorialModal() {
                 })}
               </div>
 
-              <div className="p-3 bg-white border-t border-gray-200 text-[11px] text-gray-400 text-center font-medium">
+              <div className="p-3 bg-white border-t border-gray-200 text-[12.5px] text-gray-400 text-center font-medium">
                 Click any section above to review its rules & workflow.
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function GlobalTutorialModal() {
               {/* Header */}
               <div className="p-5 md:px-7 border-b border-gray-200 flex items-center justify-between bg-gradient-to-r from-gray-50 via-white to-indigo-50/30 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#4f46e5] flex items-center justify-center shrink-0 border border-indigo-100">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#3D2616] flex items-center justify-center shrink-0 border border-indigo-100">
                     {getIcon(activeGuide.id)}
                   </div>
                   <div className="min-w-0">
@@ -123,7 +123,7 @@ export default function GlobalTutorialModal() {
                       <h2 className="text-base md:text-lg font-black text-gray-900 truncate">
                         {activeGuide.title}
                       </h2>
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 uppercase">
+                      <span className="text-[11.5px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 uppercase">
                         {activeGuide.roleBadge}
                       </span>
                     </div>
@@ -176,13 +176,13 @@ export default function GlobalTutorialModal() {
 
                 {/* Overview Banner */}
                 <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent border border-indigo-100 rounded-xl p-4 text-xs text-indigo-950 font-medium leading-relaxed">
-                  <span className="font-bold text-[#4f46e5]">What this section is for:</span> {activeGuide.overview}
+                  <span className="font-bold text-[#3D2616]">What this section is for:</span> {activeGuide.overview}
                 </div>
 
                 {/* Steps Section */}
                 <div>
                   <h4 className="text-xs font-black uppercase tracking-wider text-gray-400 mb-4 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#4f46e5]" />
+                    <Sparkles className="w-4 h-4 text-[#3D2616]" />
                     Step-by-Step Procedure
                   </h4>
 
@@ -198,7 +198,7 @@ export default function GlobalTutorialModal() {
                             <p className="text-xs text-gray-600 mt-1 leading-relaxed">{step.description}</p>
                             
                             {step.proTip && (
-                              <div className="mt-2.5 bg-amber-50 border border-amber-200/60 rounded-lg p-2 text-[11px] text-amber-900 font-medium flex items-start gap-1.5">
+                              <div className="mt-2.5 bg-amber-50 border border-amber-200/60 rounded-lg p-2 text-[12.5px] text-amber-900 font-medium flex items-start gap-1.5">
                                 <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                                 <div><strong className="font-bold text-amber-800">Pro-Tip:</strong> {step.proTip}</div>
                               </div>

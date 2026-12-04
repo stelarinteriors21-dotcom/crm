@@ -23,29 +23,29 @@ export default async function PermissionTemplateDetailsPage({ params }: { params
           <h1 className="text-[22px] font-bold text-gray-800 leading-tight">
             {template.name} Permissions
           </h1>
-          <button className="text-[#4f46e5] hover:bg-purple-50 p-1.5 rounded-full transition-colors shrink-0 ml-2">
+          <button className="text-[#3D2616] hover:bg-purple-50 p-1.5 rounded-full transition-colors shrink-0 ml-2">
             <Edit2 className="w-4 h-4" />
           </button>
         </div>
 
         <div className="space-y-1">
-          <button className="w-full flex justify-between items-center px-4 py-3 bg-[#f8f6fd] text-gray-900 font-semibold rounded-lg text-[15px]">
+          <button className="w-full flex justify-between items-center px-4 py-3 bg-[#f8f6fd] text-gray-900 font-semibold rounded-lg text-[16px]">
             Assignee
             <ChevronRight className="w-4 h-4 text-gray-400" />
           </button>
-          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[15px] transition-colors">
+          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[16px] transition-colors">
             Access
             <ChevronRight className="w-4 h-4 text-gray-400" />
           </button>
-          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[15px] transition-colors">
+          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[16px] transition-colors">
             View
             <ChevronRight className="w-4 h-4 text-gray-400" />
           </button>
-          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[15px] transition-colors">
+          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[16px] transition-colors">
             Templates
             <ChevronRight className="w-4 h-4 text-gray-400" />
           </button>
-          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[15px] transition-colors">
+          <button className="w-full flex justify-between items-center px-4 py-3 text-gray-900 font-semibold hover:bg-gray-50 rounded-lg text-[16px] transition-colors">
             Embedded Apps
             <ChevronRight className="w-4 h-4 text-gray-400" />
           </button>
@@ -53,20 +53,20 @@ export default async function PermissionTemplateDetailsPage({ params }: { params
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 bg-[#f8fafc] p-8 overflow-y-auto">
+      <div className="flex-1 bg-[#F8F7F4] p-8 overflow-y-auto">
         
         {/* Header Metadata */}
         <div className="flex justify-between items-start mb-8">
           <h2 className="text-2xl font-bold text-gray-800">Assignees</h2>
           
-          <div className="text-[10px] text-gray-500 text-right leading-relaxed flex flex-col items-end">
+          <div className="text-[11.5px] text-gray-500 text-right leading-relaxed flex flex-col items-end">
             <div className="flex items-center">
               <span>Created On: <span className="font-semibold text-gray-700">{""}</span> | Created by:</span>
               <div className="w-4 h-4 rounded-full bg-gray-200 flex items-center justify-center text-[8px] font-bold text-gray-600 ml-1 border border-gray-300">SI</div>
             </div>
             <div className="flex items-center mt-1">
               <span>Last Modified On: <span className="font-semibold text-gray-700">{""}</span> | Last Modified by:</span>
-              <div className="w-4 h-4 rounded-full bg-[#E8E2F7] flex items-center justify-center text-[8px] font-bold text-[#4f46e5] ml-1 border border-[#d6cbf0]">SI</div>
+              <div className="w-4 h-4 rounded-full bg-[#EFECE6] flex items-center justify-center text-[8px] font-bold text-[#3D2616] ml-1 border border-[#d6cbf0]">SI</div>
             </div>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default async function PermissionTemplateDetailsPage({ params }: { params
           <input 
             type="text" 
             placeholder="Search" 
-            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:border-[#4f46e5] bg-white shadow-sm"
+            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:border-[#3D2616] bg-white shadow-sm"
           />
         </div>
 
@@ -102,7 +102,7 @@ export default async function PermissionTemplateDetailsPage({ params }: { params
                 ))
               ) : (
                 <tr>
-                  <td colSpan={3} className="px-4 md:px-6 py-16 text-center text-[15px] text-gray-500">
+                  <td colSpan={3} className="px-4 md:px-6 py-16 text-center text-[16px] text-gray-500">
                     Not assigned to user
                   </td>
                 </tr>

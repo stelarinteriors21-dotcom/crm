@@ -7,10 +7,8 @@ import {
   EyeOff,
   Loader2,
   RefreshCw,
-  Save,
   Search,
   Layers,
-  ExternalLink,
   AlertTriangle,
 } from "lucide-react";
 import {
@@ -105,7 +103,7 @@ export default function MetaFormsSettingsSection({
         res?.matchedHiddenCount && res.matchedHiddenCount > 0
           ? ` (${res.matchedHiddenCount} existing lead${res.matchedHiddenCount === 1 ? "" : "s"} matched & hidden)`
           : "";
-      setSavedMsg(`Form visibility saved! Hidden forms will not appear in Leads.${matchedInfo}`);
+      setSavedMsg(`Form visibility saved. Hidden forms will not appear in Leads.${matchedInfo}`);
       router.refresh();
       setTimeout(() => setSavedMsg(""), 5000);
     } catch (err: any) {
@@ -153,26 +151,26 @@ export default function MetaFormsSettingsSection({
   const visibleCount = forms.length - hiddenCount;
 
   return (
-    <div id="meta-forms" className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <div className="flex items-start space-x-3">
-          <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-[#4f46e5] shrink-0">
-            <Layers className="w-5 h-5" />
+    <div id="meta-forms" className="st-card p-6">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+        <div className="flex items-start space-x-3.5">
+          <div className="w-10 h-10 bg-[var(--st-stone)] border border-[var(--st-line)] rounded-lgctl flex items-center justify-center text-[var(--st-walnut)] shrink-0">
+            <Layers className="w-5 h-5" strokeWidth={1.6} />
           </div>
           <div>
             <div className="flex items-center flex-wrap gap-2">
-              <h2 className="text-lg font-bold text-gray-900">Meta Lead Forms Visibility</h2>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                {visibleCount} Shown
+              <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Meta lead forms visibility</h2>
+              <span className="text-[12.5px] font-semibold px-2.5 py-0.5 rounded-chip bg-[var(--st-success-bg)] text-[var(--st-ink)] tabular-nums">
+                {visibleCount} shown
               </span>
               {hiddenCount > 0 && (
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                  {hiddenCount} Hidden
+                <span className="text-[12.5px] font-semibold px-2.5 py-0.5 rounded-chip bg-[var(--st-danger-bg)] text-[var(--st-ink)] tabular-nums">
+                  {hiddenCount} hidden
                 </span>
               )}
             </div>
-            <p className="text-sm text-gray-500 mt-0.5">
-              Choose which Facebook/Meta Lead Forms appear in Leads. Unwanted forms are kept out of Leads, calls, and alerts.
+            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1">
+              Choose which Facebook/Meta lead forms appear in Leads. Unwanted forms are kept out of leads, calls, and alerts.
             </p>
           </div>
         </div>
@@ -181,39 +179,40 @@ export default function MetaFormsSettingsSection({
           type="button"
           onClick={handleSyncExisting}
           disabled={syncing}
-          className="inline-flex items-center justify-center text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-[#4f46e5] border border-indigo-200 px-3 py-2 rounded-lg transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
+          aria-busy={syncing}
+          className="inline-flex items-center justify-center text-[14.5px] font-semibold bg-[var(--st-stone)] hover:bg-[#e5dfd6] text-[var(--st-walnut)] border border-[var(--st-line-strong)] px-3.5 h-10 rounded-smctl transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
           title="Fetch latest Meta forms and match existing CRM leads without changing statuses or callers"
         >
           {syncing ? (
-            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+            <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
           ) : (
-            <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+            <RefreshCw className="w-3.5 h-3.5 mr-2" />
           )}
-          {syncing ? "Syncing Forms..." : "Sync Forms & Tag Existing Leads"}
+          {syncing ? "Syncing forms..." : "Sync forms & match existing"}
         </button>
       </div>
 
       {errorMsg && (
-        <div className="mb-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="mb-4 p-3.5 rounded-lgctl bg-[var(--st-warning-bg)] border border-[#8A5A00]/25 text-[var(--st-ink)] text-[14.5px] flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 text-[var(--st-warning)] shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {syncMsg && (
-        <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <div className="mb-4 p-3.5 rounded-lgctl bg-[var(--st-success-bg)] border border-[#1F7A45]/25 text-[var(--st-ink)] text-[14.5px] font-semibold">
           {syncMsg}
         </div>
       )}
 
       {/* Default behavior for future forms */}
-      <div className="mb-4 p-3.5 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between gap-4">
+      <div className="mb-4 p-4 rounded-lgctl bg-[var(--st-paper)] border border-[var(--st-line)] flex items-center justify-between gap-4">
         <div>
-          <div className="text-sm font-semibold text-gray-800">
+          <div className="text-[15.5px] font-semibold text-[var(--st-ink)]">
             Hide brand-new Meta forms by default
           </div>
-          <div className="text-xs text-gray-500">
-            When ON, any newly created Meta form stays hidden from Leads until you enable it here.
+          <div className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5">
+            When enabled, any newly created Meta form stays hidden from Leads until enabled here.
           </div>
         </div>
         <button
@@ -222,13 +221,16 @@ export default function MetaFormsSettingsSection({
             setAutoHideNew((v) => !v);
             setSavedMsg("");
           }}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 shrink-0 cursor-pointer ${
-            autoHideNew ? "bg-[#4f46e5]" : "bg-gray-300"
+          aria-pressed={autoHideNew}
+          className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors shrink-0 cursor-pointer border ${
+            autoHideNew
+              ? "bg-[var(--st-walnut)] border-[var(--st-walnut)]"
+              : "bg-[var(--st-stone)] border-[var(--st-line-strong)]"
           }`}
         >
           <span
-            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-              autoHideNew ? "translate-x-6" : "translate-x-1"
+            className={`inline-block h-5 w-5 transform rounded-full transition-transform ${
+              autoHideNew ? "translate-x-6 bg-[var(--st-paper)]" : "translate-x-1 bg-[var(--st-ink-2)]"
             }`}
           />
         </button>
@@ -237,57 +239,57 @@ export default function MetaFormsSettingsSection({
       {/* Search bar */}
       {forms.length > 4 && (
         <div className="relative mb-3">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--st-ink-2)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter forms by name or form ID..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-[#4f46e5]"
+            className="w-full h-11 pl-10 pr-3.5 text-[15.5px] text-[var(--st-ink)] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10"
           />
         </div>
       )}
 
       {/* Forms list */}
       {filteredForms.length === 0 ? (
-        <div className="py-8 px-4 text-center bg-gray-50 border border-dashed border-gray-200 rounded-lg text-sm text-gray-500">
+        <div className="py-8 px-4 text-center bg-[var(--st-paper)] border border-dashed border-[var(--st-line-strong)] rounded-lgctl text-[14.5px] text-[var(--st-ink-2)]">
           {forms.length === 0
-            ? 'No Meta Lead Forms loaded yet. Click "Sync Forms & Tag Existing Leads" above to fetch your Facebook Page forms.'
+            ? 'No Meta Lead Forms loaded yet. Click "Sync forms & match existing" above to fetch your Facebook Page forms.'
             : "No forms match your search."}
         </div>
       ) : (
-        <div className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-96 overflow-y-auto">
+        <div className="border border-[var(--st-line)] rounded-lgctl divide-y divide-[var(--st-line)] max-h-96 overflow-y-auto">
           {filteredForms.map((form) => {
             const hidden = isFormHidden(form);
             return (
               <div
                 key={form.id || form.name}
                 className={`p-3.5 flex items-center justify-between gap-3 transition-colors ${
-                  hidden ? "bg-gray-50/80" : "bg-white hover:bg-indigo-50/20"
+                  hidden ? "bg-[var(--st-paper)]" : "bg-[var(--st-field)] hover:bg-[var(--st-paper)]"
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
-                      className={`text-sm font-bold truncate ${
-                        hidden ? "text-gray-500 line-through" : "text-gray-900"
+                      className={`text-[15.5px] font-bold truncate ${
+                        hidden ? "text-[var(--st-ink-2)] line-through" : "text-[var(--st-ink)]"
                       }`}
                     >
                       {form.name}
                     </span>
                     {form.status && (
                       <span
-                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                        className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-chip uppercase ${
                           form.status === "ACTIVE"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-gray-100 text-gray-500"
+                            ? "bg-[var(--st-success-bg)] text-[var(--st-success)]"
+                            : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
                         }`}
                       >
                         {form.status}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-gray-500 flex items-center flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+                  <div className="text-[13.5px] text-[var(--st-ink-2)] flex items-center flex-wrap gap-x-3 gap-y-0.5 mt-0.5 tabular-nums">
                     {form.id && <span className="font-mono">ID: {form.id}</span>}
                     <span>{form.dbLeadsCount} in CRM</span>
                     {typeof form.metaLeadsCount === "number" && (
@@ -299,10 +301,10 @@ export default function MetaFormsSettingsSection({
                 <button
                   type="button"
                   onClick={() => toggleForm(form)}
-                  className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center px-3 h-9 rounded-smctl text-[13.5px] font-semibold border transition-colors shrink-0 cursor-pointer ${
                     hidden
-                      ? "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
-                      : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                      ? "bg-[var(--st-danger-bg)] text-[var(--st-danger)] border-[#B3261E]/25 hover:bg-[#f6d3d0]"
+                      : "bg-[var(--st-success-bg)] text-[var(--st-success)] border-[#1F7A45]/25 hover:bg-[#d7eadf]"
                   }`}
                 >
                   {hidden ? (
@@ -311,7 +313,7 @@ export default function MetaFormsSettingsSection({
                     </>
                   ) : (
                     <>
-                      <Eye className="w-3.5 h-3.5 mr-1.5" /> Shown in Leads
+                      <Eye className="w-3.5 h-3.5 mr-1.5" /> Shown in leads
                     </>
                   )}
                 </button>
@@ -321,31 +323,33 @@ export default function MetaFormsSettingsSection({
         </div>
       )}
 
-      {/* Footer Actions */}
-      <div className="pt-4 mt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      {/* Footer Actions · Primary underline action on left, Secondary on right */}
+      <div className="pt-4 mt-5 border-t border-[var(--st-line)] flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center bg-[#4f46e5] hover:bg-purple-800 text-white font-bold py-2.5 px-5 rounded-lg transition-colors disabled:opacity-50 text-sm cursor-pointer"
+            aria-busy={saving}
+            className="ub"
           >
             {saving ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <span className="inline-flex items-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" /> Saving...
+              </span>
             ) : (
-              <Save className="w-4 h-4 mr-2" />
+              "Save form visibility"
             )}
-            {saving ? "Saving..." : "Save Form Visibility"}
           </button>
 
-          {savedMsg && <span className="text-xs font-semibold text-emerald-700">{savedMsg}</span>}
+          {savedMsg && <span className="text-[14.5px] font-semibold text-[var(--st-success)]">{savedMsg}</span>}
         </div>
 
         <a
           href="/leads?includeHiddenForms=true"
-          className="inline-flex items-center text-xs font-semibold text-gray-500 hover:text-[#4f46e5]"
+          className="ub sec text-[14.5px] min-h-[38px]"
         >
-          View All Leads incl. Hidden <ExternalLink className="w-3.5 h-3.5 ml-1" />
+          View all leads incl. hidden
         </a>
       </div>
     </div>

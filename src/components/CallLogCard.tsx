@@ -239,32 +239,32 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-1">
-            <span className={`text-[13px] font-semibold ${isMissed ? 'text-red-700' : 'text-gray-800'}`}>
+            <span className={`text-[14.5px] font-semibold ${isMissed ? 'text-red-700' : 'text-gray-800'}`}>
               {isMissed ? 'Call Attempted (Missed)' : 'Call Completed'}
             </span>
-            <span suppressHydrationWarning className="text-[11px] text-gray-400">{timeAgo(log.createdAt)}</span>
+            <span suppressHydrationWarning className="text-[12.5px] text-gray-400">{timeAgo(log.createdAt)}</span>
           </div>
-          <div className="flex items-center flex-wrap gap-2 text-[12px] text-gray-500 mb-3">
+          <div className="flex items-center flex-wrap gap-2 text-[13.5px] text-gray-500 mb-3">
             <span className="flex items-center shrink-0"><Clock className="w-3 h-3 mr-1 text-gray-400" /> Duration: <strong className="text-gray-700 ml-1">{formatDuration(displayDuration)}</strong></span>
             {log.notes && (log.notes.includes('FAKE DIAL') || log.notes.includes('Quick Drop') || log.notes.includes('QUICK DROP') || log.notes.includes('INSTANT DROP')) && !log.recordingUrl && (!displayDuration || displayDuration === 0) && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                 Quick Drop
               </span>
             )}
             {log.notes && log.notes.includes('[⚠️ SHORT RING') && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
                 ⚠️ Short Ring (~1 ring)
               </span>
             )}
             {log.notes && log.notes.includes('[🔔') && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
+              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
                 {log.notes.match(/\[🔔 (?:FULL RINGOUT|PARTIAL RING|UNANSWERED):\s*([^\]]+)\]/)?.[1] 
                   || log.notes.match(/~(\d+)\s*rings?/i)?.[0] 
                   || "🔔 Rang unanswered"}
               </span>
             )}
             {log.notes && log.notes.includes('[✅ CONNECTED') && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                 {log.notes.match(/Pre-ring\s*(~\d+\s*rings?)/i)
                   ? `✅ Connected (${log.notes.match(/Pre-ring\s*(~\d+\s*rings?)/i)?.[1]})`
                   : `✅ Connected (${formatDuration(displayDuration)})`}
@@ -278,14 +278,14 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
           <div className="mb-3">
             {editingNotes ? (
               <div className="space-y-2 bg-purple-50/60 p-3 rounded-xl border border-purple-200">
-                <label className="block text-[11px] font-bold text-[#4f46e5] uppercase tracking-wider">
+                <label className="block text-[12.5px] font-bold text-[#3D2616] uppercase tracking-wider">
                   Call Summary / Notes
                 </label>
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Type key discussion points, requirements, or follow-up notes..."
-                  className="w-full text-xs text-gray-900 bg-white border border-purple-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5] resize-none"
+                  className="w-full text-xs text-gray-900 bg-white border border-purple-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3D2616]/20 focus:border-[#3D2616] resize-none"
                   rows={3}
                   autoFocus
                 />
@@ -293,7 +293,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
                   <button
                     onClick={handleSaveNotes}
                     disabled={savingNotes}
-                    className="flex items-center text-xs bg-[#4f46e5] hover:bg-purple-800 text-white font-bold px-3 py-1.5 rounded-lg disabled:opacity-50 transition-colors shadow-sm"
+                    className="flex items-center text-xs bg-[#3D2616] hover:bg-purple-800 text-white font-bold px-3 py-1.5 rounded-lg disabled:opacity-50 transition-colors shadow-sm"
                   >
                     {savingNotes ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <Check className="w-3.5 h-3.5 mr-1.5" />}
                     {savingNotes ? "Saving..." : "Save Note"}
@@ -313,13 +313,13 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
                     <div className="flex items-start space-x-2 flex-1 mr-2">
                       <MessageSquare className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
                       <div className="flex-1">
-                        <span className="font-bold text-amber-900 block text-[10px] uppercase tracking-wider mb-0.5">Call Note</span>
+                        <span className="font-bold text-amber-900 block text-[11.5px] uppercase tracking-wider mb-0.5">Call Note</span>
                         <span className="whitespace-pre-wrap text-gray-700 leading-relaxed">{displayNotes}</span>
                       </div>
                     </div>
                     <button 
                       onClick={() => setEditingNotes(true)} 
-                      className="flex items-center text-[11px] font-bold text-[#4f46e5] hover:bg-purple-50 px-2 py-1 rounded-md transition-colors flex-shrink-0 border border-purple-200 bg-white"
+                      className="flex items-center text-[12.5px] font-bold text-[#3D2616] hover:bg-purple-50 px-2 py-1 rounded-md transition-colors flex-shrink-0 border border-purple-200 bg-white"
                     >
                       <Pencil className="w-3 h-3 mr-1" /> Edit
                     </button>
@@ -327,7 +327,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
                 ) : (
                   <button
                     onClick={() => setEditingNotes(true)}
-                    className="flex items-center text-xs font-bold text-[#4f46e5] bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-lg transition-colors shadow-sm"
+                    className="flex items-center text-xs font-bold text-[#3D2616] bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-lg transition-colors shadow-sm"
                   >
                     <Pencil className="w-3.5 h-3.5 mr-1.5" />
                     {notesSaved ? "✓ Note Saved!" : "+ Add Call Note"}
@@ -345,7 +345,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
               <button
                 onClick={handleTranscribe}
                 disabled={transcribing}
-                className="flex items-center text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 transition-colors disabled:opacity-60"
+                className="flex items-center text-[12.5px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 transition-colors disabled:opacity-60"
               >
                 {transcribing ? (
                   <><Loader2 className="w-3 h-3 mr-1.5 animate-spin" /> Transcribing...</>
@@ -355,20 +355,20 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
               </button>
 
               {transcriptError && (
-                <div className="text-[11px] text-red-500 bg-red-50 rounded-lg px-3 py-2">{transcriptError}</div>
+                <div className="text-[12.5px] text-red-500 bg-red-50 rounded-lg px-3 py-2">{transcriptError}</div>
               )}
 
               {transcript && (
                 <div className="border border-gray-200 rounded-lg overflow-hidden">
                   <button
                     onClick={() => setShowTranscript(!showTranscript)}
-                    className="w-full flex items-center justify-between px-3 py-2 bg-gray-50 text-[12px] font-semibold text-gray-600 hover:bg-gray-100"
+                    className="w-full flex items-center justify-between px-3 py-2 bg-gray-50 text-[13.5px] font-semibold text-gray-600 hover:bg-gray-100"
                   >
                     <span className="flex items-center"><FileText className="w-3.5 h-3.5 mr-1.5 text-indigo-500" /> Call Transcript</span>
                     {showTranscript ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
                   {showTranscript && (
-                    <div className="px-3 py-2 text-[12px] text-gray-600 bg-white leading-relaxed border-t border-gray-100">
+                    <div className="px-3 py-2 text-[13.5px] text-gray-600 bg-white leading-relaxed border-t border-gray-100">
                       {transcript}
                     </div>
                   )}
@@ -378,19 +378,19 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
               {showWaDraft && (
                 <div className="border border-green-200 rounded-lg overflow-hidden">
                   <div className="px-3 py-2 bg-green-50 flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-green-700"><MessageCircle className="w-3.5 h-3.5 inline mr-1" /> WhatsApp Reply Draft</span>
-                    <button onClick={() => setShowWaDraft(false)} className="text-[11px] text-green-600 hover:text-green-800"><X className="w-3.5 h-3.5" /></button>
+                    <span className="text-[13.5px] font-semibold text-green-700"><MessageCircle className="w-3.5 h-3.5 inline mr-1" /> WhatsApp Reply Draft</span>
+                    <button onClick={() => setShowWaDraft(false)} className="text-[12.5px] text-green-600 hover:text-green-800"><X className="w-3.5 h-3.5" /></button>
                   </div>
                   <div className="p-3">
                     <textarea
                       value={whatsappDraft}
                       onChange={(e) => setWhatsappDraft(e.target.value)}
-                      className="w-full text-[12px] text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:border-green-400 resize-none"
+                      className="w-full text-[13.5px] text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:border-green-400 resize-none"
                       rows={5}
                     />
                     <button
                       onClick={sendWhatsApp}
-                      className="mt-2 flex items-center text-[12px] bg-[#25D366] hover:bg-green-500 text-white font-bold px-4 py-2 rounded-lg shadow-sm"
+                      className="mt-2 flex items-center text-[13.5px] bg-[#25D366] hover:bg-green-500 text-white font-bold px-4 py-2 rounded-lg shadow-sm"
                     >
                       Send on WhatsApp
                     </button>
@@ -409,7 +409,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
                   <button
                     onClick={handleScanDevice}
                     disabled={isScanningPhone || isUploadingAudio}
-                    className="flex items-center text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
+                    className="flex items-center text-[12.5px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
                   >
                     {isScanningPhone ? (
                       <><Loader2 className="w-3 h-3 mr-1 animate-spin text-indigo-600" /> Scanning...</>
@@ -421,7 +421,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingAudio || isScanningPhone}
-                    className="flex items-center text-[11px] font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
+                    className="flex items-center text-[12.5px] font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
                   >
                     {isUploadingAudio ? (
                       <><Loader2 className="w-3 h-3 mr-1 animate-spin text-slate-600" /> Uploading...</>
@@ -442,7 +442,7 @@ export default function CallLogCard({ log, leadPhone }: { log: any; leadPhone: s
           )}
 
           {audioFeedback && (
-            <div className={`mt-2 text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center justify-between ${
+            <div className={`mt-2 text-[12.5px] px-2.5 py-1.5 rounded-lg font-medium flex items-center justify-between ${
               audioFeedback.type === "success" 
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200" 
                 : "bg-amber-50 text-amber-800 border border-amber-200"
