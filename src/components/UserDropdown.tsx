@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LogOut, User, Settings, Calendar } from "lucide-react";
+import { LogOut, Settings, Calendar } from "lucide-react";
 import { logout } from "@/app/actions/authActions";
 import Link from "next/link";
 import ManageLeavesModal from "./ManageLeavesModal";
@@ -23,7 +23,8 @@ export default function UserDropdown({ initials, name, email, isAdmin = false }:
       <div className="relative">
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className="w-8 h-8 rounded-full bg-purple-100 text-[#4f46e5] flex items-center justify-center text-sm font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4f46e5] focus:ring-offset-2"
+          className="w-9 h-9 rounded-full bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[#F8F7F4]/30 flex items-center justify-center text-[13px] font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--st-paper)]"
+          title={name}
         >
           {initials}
         </button>
@@ -31,34 +32,34 @@ export default function UserDropdown({ initials, name, email, isAdmin = false }:
         {isOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 z-50 overflow-hidden">
-              <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
-                <p className="text-sm font-bold text-gray-900 truncate">{name}</p>
-                <p className="text-xs text-gray-500 truncate">{email}</p>
+            <div className="absolute right-0 mt-2 w-60 bg-[var(--st-field)] text-[var(--st-ink)] rounded-card shadow-dialog border-[1.5px] border-[var(--st-line)] z-50 overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--st-line)] bg-[var(--st-paper)]">
+                <p className="text-[14px] font-bold text-[var(--st-ink)] truncate">{name}</p>
+                <p className="text-[12px] text-[var(--st-ink-2)] truncate">{email}</p>
               </div>
-              <div className="p-1">
+              <div className="p-1.5 space-y-0.5">
                 {isAdmin && (
                   <button
                     onClick={() => { setIsOpen(false); setShowLeavesModal(true); }}
-                    className="w-full flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors font-medium mb-1"
+                    className="w-full flex items-center px-3 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] rounded-smctl transition-colors font-medium"
                   >
-                    <Calendar className="w-4 h-4 mr-2 text-purple-600" /> Manage Team Leaves
+                    <Calendar className="w-4 h-4 mr-2.5 text-[var(--st-walnut)]" /> Manage team leaves
                   </button>
                 )}
                 {isAdmin && (
                   <Link
                     href="/settings"
-                    className="w-full flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors font-medium mb-1"
+                    className="w-full flex items-center px-3 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] rounded-smctl transition-colors font-medium"
                     onClick={() => setIsOpen(false)}
                   >
-                    <Settings className="w-4 h-4 mr-2 text-gray-500" /> Settings
+                    <Settings className="w-4 h-4 mr-2.5 text-[var(--st-ink-2)]" /> Settings
                   </Link>
                 )}
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium"
+                  className="w-full flex items-center px-3 py-2 text-[13px] text-[var(--st-danger)] hover:bg-[var(--st-danger-bg)] rounded-smctl transition-colors font-semibold"
                 >
-                  <LogOut className="w-4 h-4 mr-2" /> Sign out
+                  <LogOut className="w-4 h-4 mr-2.5" /> Sign out
                 </button>
               </div>
             </div>

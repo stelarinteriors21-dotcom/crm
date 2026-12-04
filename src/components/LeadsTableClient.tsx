@@ -709,59 +709,59 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
 
       {/* ── DESKTOP TABLE VIEW ── */}
       <div className="flex-1 overflow-auto hidden md:block">
-        <table className="min-w-max w-full divide-y divide-gray-200 border-b border-gray-200">
+        <table className="min-w-max w-full divide-y divide-[var(--st-line)] border-b border-[var(--st-line)]">
           
-            <thead className="bg-gray-100/80 sticky top-0 z-10">
+            <thead className="bg-[var(--st-stone)] sticky top-0 z-10 border-b border-[var(--st-line)]">
               <tr>
                 <th className="px-4 py-3 text-left w-10">
-                  <input type="checkbox" checked={filteredLeads.length > 0 && selectedLeads.length === filteredLeads.length} onChange={toggleSelectAll} className="rounded border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5]" />
+                  <input type="checkbox" checked={filteredLeads.length > 0 && selectedLeads.length === filteredLeads.length} onChange={toggleSelectAll} className="rounded-checkbox border-[var(--st-line-strong)] text-[var(--st-walnut)] focus:ring-[var(--st-walnut)]" />
                 </th>
                 {columnOrder.filter(id => isCol(id)).map(colId => {
                   switch(colId) {
-                    case 'name': return <React.Fragment key="name"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Name</th></React.Fragment>;
-                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Pipeline Stage</th></React.Fragment>;
-                    case 'callStatus': return <React.Fragment key="callStatus"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Call Status</th></React.Fragment>;
-                    case 'followUpReason': return <React.Fragment key="followUpReason"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Follow-up Reason</th></React.Fragment>;
-                    case 'tag': return <React.Fragment key="tag"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Tag</th></React.Fragment>;
-                    case 'leadSource': return <React.Fragment key="leadSource"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Lead Source</th></React.Fragment>;
-                    case 'approximateBudget': return <React.Fragment key="approximateBudget"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Approximate Budget</th></React.Fragment>;
-                    case 'assignee': return <React.Fragment key="assignee"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Assignee</th></React.Fragment>;
-                    case 'capturedOn': return <React.Fragment key="capturedOn"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Captured On ⇕</th></React.Fragment>;
-                    case 'city': return <React.Fragment key="city"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">City</th></React.Fragment>;
-                                        case 'siteVisitDate': return <React.Fragment key="siteVisitDate"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Site Visit Date ⇕</th></React.Fragment>;
-                    case 'email': return <React.Fragment key="email"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Email</th></React.Fragment>;
-                    case 'typeOfSpace': return <React.Fragment key="typeOfSpace"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Type of space</th></React.Fragment>;
-                    case 'facebookAd': return <React.Fragment key="facebookAd"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Facebook Ad</th></React.Fragment>;
-                    case 'facebookCampaign': return <React.Fragment key="facebookCampaign"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Facebook Campaign</th></React.Fragment>;
-                    case 'phone': return <React.Fragment key="phone"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Phone</th></React.Fragment>;
-                    case 'alternatePhone': return <React.Fragment key="alternatePhone"><th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">Alternate Phone</th></React.Fragment>;
+                    case 'name': return <React.Fragment key="name"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Name</th></React.Fragment>;
+                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Pipeline Stage</th></React.Fragment>;
+                    case 'callStatus': return <React.Fragment key="callStatus"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Call Status</th></React.Fragment>;
+                    case 'followUpReason': return <React.Fragment key="followUpReason"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Follow-up Reason</th></React.Fragment>;
+                    case 'tag': return <React.Fragment key="tag"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Tag</th></React.Fragment>;
+                    case 'leadSource': return <React.Fragment key="leadSource"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Lead Source</th></React.Fragment>;
+                    case 'approximateBudget': return <React.Fragment key="approximateBudget"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Approximate Budget</th></React.Fragment>;
+                    case 'assignee': return <React.Fragment key="assignee"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Assignee</th></React.Fragment>;
+                    case 'capturedOn': return <React.Fragment key="capturedOn"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Captured On ⇕</th></React.Fragment>;
+                    case 'city': return <React.Fragment key="city"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">City</th></React.Fragment>;
+                                        case 'siteVisitDate': return <React.Fragment key="siteVisitDate"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Site Visit Date ⇕</th></React.Fragment>;
+                    case 'email': return <React.Fragment key="email"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Email</th></React.Fragment>;
+                    case 'typeOfSpace': return <React.Fragment key="typeOfSpace"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Type of space</th></React.Fragment>;
+                    case 'facebookAd': return <React.Fragment key="facebookAd"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Ad</th></React.Fragment>;
+                    case 'facebookCampaign': return <React.Fragment key="facebookCampaign"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Campaign</th></React.Fragment>;
+                    case 'phone': return <React.Fragment key="phone"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Phone</th></React.Fragment>;
+                    case 'alternatePhone': return <React.Fragment key="alternatePhone"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Alternate Phone</th></React.Fragment>;
                     default: 
                       if (colId.startsWith('custom_')) {
                         const col = allColumns.find(c => c.id === colId);
-                        return <th key={colId} className="px-4 py-3 text-left text-xs font-semibold text-gray-600 border-r border-white/50">{col?.label}</th>;
+                        return <th key={colId} className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">{col?.label}</th>;
                       }
                       return null;
                   }
                 })}
               </tr>
             </thead>
-          <tbody className="bg-white divide-y divide-gray-200 text-sm">
+          <tbody className="bg-[var(--st-field)] divide-y divide-[var(--st-line)] text-[14px]">
             {filteredLeads.map((lead) => (
-              <tr key={lead.id} className={`hover:bg-gray-50/50 ${selectedLeads.includes(lead.id) ? 'bg-purple-50/30' : ''}`}>
+              <tr key={lead.id} className={`hover:bg-[var(--st-paper)] transition-colors ${selectedLeads.includes(lead.id) ? 'bg-[var(--st-stone)]' : ''}`}>
                   <td className="px-4 py-2.5">
                     <input 
                       type="checkbox" 
                       checked={selectedLeads.includes(lead.id)}
                       onChange={() => toggleSelectLead(lead.id)}
-                      className="rounded border-gray-300 text-[#4f46e5] focus:ring-[#4f46e5]" 
+                      className="rounded-checkbox border-[var(--st-line-strong)] text-[var(--st-walnut)] focus:ring-[var(--st-walnut)]" 
                     />
                   </td>
                   {columnOrder.filter(id => isCol(id)).map(colId => {
                     switch(colId) {
-                      case 'name': return <React.Fragment key="name"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
+                      case 'name': return <React.Fragment key="name"><td className="px-4 py-2.5 whitespace-nowrap border-r border-[var(--st-line)]">
                       <Link
                         href={`/leads/${lead.id}`}
-                        className="text-[#4f46e5] font-semibold hover:underline text-left cursor-pointer"
+                        className="text-[var(--st-walnut)] font-bold hover:underline decoration-1 underline-offset-4 text-left cursor-pointer"
                         title="Open Full Details"
                       >
                         {lead.name}
@@ -769,8 +769,8 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                   </td></React.Fragment>;
                       case 'status': {
                         const effStage = getEffectivePipelineStage(lead);
-                        return <React.Fragment key="status"><td className="px-4 py-2.5 whitespace-nowrap border-r border-gray-100">
-                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${LEAD_STATUS_COLORS[effStage] ?? "bg-gray-100 text-gray-700"}`}>
+                        return <React.Fragment key="status"><td className="px-4 py-2.5 whitespace-nowrap border-r border-[var(--st-line)]">
+                    <span className={`inline-flex px-2.5 py-0.5 rounded-chip text-[12px] font-semibold ${LEAD_STATUS_COLORS[effStage] ?? "bg-[var(--st-stone)] text-[var(--st-ink)]"}`}>
                       {effStage}
                     </span>
                   </td></React.Fragment>;

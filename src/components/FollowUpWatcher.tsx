@@ -148,24 +148,24 @@ export default function FollowUpWatcher() {
     : (taskLeads.length > 0 ? "TASKS" : "MANUAL");
 
   return (
-    <div className={`fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? (currentTab === "MANUAL" ? "bg-indigo-600/60" : "bg-emerald-600/60") : "bg-black/50 backdrop-blur-sm"}`}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col items-center p-4 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-300 border border-gray-100">
+    <div className={`fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? "bg-[#3D2616]/55" : "bg-[#241A13]/45 backdrop-blur-xs"}`}>
+      <div className="st-dialog w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col items-center p-5 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-200">
         
         {/* Top Bar with Dismiss and Tab Switchers */}
-        <div className="w-full flex items-center justify-between mb-3 sm:mb-4">
+        <div className="w-full flex items-center justify-between mb-4 border-b border-[var(--st-line)] pb-2">
           {manualLeads.length > 0 && taskLeads.length > 0 ? (
-            <div className="flex items-center gap-1 sm:gap-1.5 bg-gray-100 p-1 rounded-xl">
+            <div className="flex items-center gap-5">
               <button
                 type="button"
                 onClick={() => setActiveTab("MANUAL")}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1 sm:gap-1.5 ${
+                className={`py-2 text-[13px] border-b-2 -mb-[9px] transition-colors flex items-center gap-1.5 ${
                   currentTab === "MANUAL"
-                    ? "bg-white text-indigo-700 shadow-xs"
-                    : "text-gray-600 hover:text-gray-900"
+                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
+                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
-                <span>🔔 Manual</span>
-                <span className="bg-indigo-100 text-indigo-700 text-[10px] px-1.5 py-0.2 rounded-full font-black">
+                <span>Manual</span>
+                <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] text-[11px] px-1.5 py-0.2 rounded-chip font-bold tabular-nums">
                   {manualLeads.length}
                 </span>
               </button>
@@ -173,14 +173,14 @@ export default function FollowUpWatcher() {
               <button
                 type="button"
                 onClick={() => setActiveTab("TASKS")}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`py-2 text-[13px] border-b-2 -mb-[9px] transition-colors flex items-center gap-1.5 ${
                   currentTab === "TASKS"
-                    ? "bg-white text-emerald-700 shadow-xs"
-                    : "text-gray-600 hover:text-gray-900"
+                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
+                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
-                <span>📋 Tasks</span>
-                <span className="bg-emerald-100 text-emerald-700 text-[10px] px-1.5 py-0.2 rounded-full font-black">
+                <span>Tasks</span>
+                <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] text-[11px] px-1.5 py-0.2 rounded-chip font-bold tabular-nums">
                   {taskLeads.length}
                 </span>
               </button>
@@ -192,10 +192,11 @@ export default function FollowUpWatcher() {
           <button 
             type="button"
             onClick={() => handleDismissAll()}
-            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center font-bold text-sm transition-colors shrink-0"
+            className="w-9 h-9 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] flex items-center justify-center font-bold text-sm transition-colors shrink-0"
             title="Dismiss Alert"
+            aria-label="Dismiss Alert"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
 

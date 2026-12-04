@@ -68,33 +68,33 @@ export default function LeadsFilterClient() {
   };
 
   return (
-    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-gray-100 bg-gray-50/30">
-      <div className="flex items-center flex-1 max-w-2xl bg-white border border-gray-200 rounded-md shadow-sm relative">
+    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-[var(--st-line)] bg-[var(--st-paper)]">
+      <div className="flex items-center flex-1 max-w-2xl bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl h-10 focus-within:border-[var(--st-walnut)] focus-within:ring-4 focus-within:ring-[#3D2616]/10 transition-colors relative">
         <div 
           ref={searchFieldRef}
           onClick={() => setShowSearchFieldMenu(!showSearchFieldMenu)}
-          className="flex items-center px-3 py-1.5 border-r border-gray-200 cursor-pointer relative"
+          className="flex items-center px-3 h-full border-r border-[var(--st-line)] cursor-pointer relative"
         >
-          <Search className="w-4 h-4 text-gray-400 mr-2" />
-          <span className="text-sm text-gray-600 w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
-          <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
+          <Search className="w-4 h-4 text-[var(--st-ink-2)] mr-2" />
+          <span className="text-[13px] font-medium text-[var(--st-ink)] w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
+          <ChevronDown className="w-4 h-4 ml-1 text-[var(--st-ink-2)]" />
           
           {showSearchFieldMenu && (
-            <div className="absolute top-full left-0 mt-1 w-32 bg-white border border-gray-200 rounded-md shadow-lg z-50 overflow-hidden">
+            <div className="absolute top-full left-0 mt-1 w-32 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] rounded-card shadow-dialog z-50 overflow-hidden">
               <div 
-                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'all')}
               >All</div>
               <div 
-                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'name')}
               >Name</div>
               <div 
-                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'phone')}
               >Phone</div>
               <div 
-                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'email')}
               >Email</div>
             </div>
@@ -105,17 +105,17 @@ export default function LeadsFilterClient() {
           placeholder={currentSearchField === 'phone' ? "Search lead by phone" : currentSearchField === 'name' ? "Search lead by name" : "Search lead by name, phone, or email"} 
           defaultValue={currentQuery}
           onChange={(e) => handleSearch(e.target.value)}
-          className="flex-1 px-3 py-1.5 outline-none text-sm" 
+          className="flex-1 px-3 py-1.5 outline-none text-[14px] text-[var(--st-ink)] bg-transparent placeholder-[var(--st-ink-2)]/65" 
         />
       </div>
 
-      <div className="flex space-x-3 text-sm text-gray-600">
+      <div className="flex space-x-3 text-[13px] text-[var(--st-ink)]">
         <div className="relative" ref={assigneeRef}>
           <button 
             onClick={() => setShowAssigneeMenu(!showAssigneeMenu)}
-            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentAssignee ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'bg-white'}`}
+            className={`flex items-center px-3 h-10 border-[1.5px] rounded-mdctl transition-colors ${currentAssignee ? 'bg-[var(--st-stone)] text-[var(--st-walnut)] font-semibold border-[var(--st-walnut)]' : 'bg-[var(--st-field)] border-[var(--st-line-strong)] hover:border-[var(--st-walnut)]'}`}
           >
-            <span className="mr-2">👤</span> {currentAssignee ? `Assignee: ${currentAssignee}` : 'Assignee'} <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
+            <span className="mr-1.5">Assignee{currentAssignee ? `: ${currentAssignee}` : ''}</span> <ChevronDown className="w-4 h-4 ml-1 text-[var(--st-ink-2)]" />
           </button>
           
           {showAssigneeMenu && (

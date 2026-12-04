@@ -100,25 +100,25 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
 
   return (
     <aside 
-      className={`hidden md:flex flex-col bg-white border-r border-gray-200 z-20 shrink-0 transition-all duration-200 ease-in-out select-none ${
+      className={`hidden md:flex flex-col bg-[var(--st-field)] border-r-[1.5px] border-[var(--st-line)] z-20 shrink-0 transition-all duration-200 ease-in-out select-none ${
         isCollapsed ? "w-[68px]" : "w-60"
       }`}
     >
       {/* Brand Header */}
-      <div className={`h-16 flex items-center border-b border-gray-100 px-4 ${
+      <div className={`h-16 flex items-center border-b border-[var(--st-line)] px-4 ${
         isCollapsed ? "justify-center" : "justify-between"
       }`}>
         <div className="flex items-center space-x-3 overflow-hidden">
-          <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shrink-0 bg-white border border-gray-100 shadow-xs">
+          <div className="w-8 h-8 rounded-smctl overflow-hidden flex items-center justify-center shrink-0 bg-[var(--st-paper)] border border-[var(--st-line)]">
             <img src="/logo.png" alt="Stelar Interiors" width={32} height={32} style={{ width: 32, height: 32 }} className="w-full h-full object-contain p-0.5" />
           </div>
           {!isCollapsed && (
             <div className="min-w-0">
-              <span className="font-bold text-sm text-gray-900 truncate block leading-tight">
+              <span className="font-bold text-[14px] text-[var(--st-walnut)] truncate block leading-tight tracking-[-0.01em]">
                 {orgName}
               </span>
-              <span className="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.2 rounded uppercase tracking-wider">
-                CRM
+              <span className="text-[10px] font-semibold text-[var(--st-ink-2)] tracking-wide">
+                Private Limited
               </span>
             </div>
           )}
@@ -128,7 +128,7 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
           <button
             type="button"
             onClick={toggleCollapse}
-            className="p-1 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] transition-colors"
             title="Collapse Sidebar"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -137,13 +137,13 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
       </div>
 
       {/* Global Command Bar Trigger */}
-      <div className="p-3 border-b border-gray-100">
+      <div className="p-3 border-b border-[var(--st-line)]">
         {isCollapsed ? (
           <button
             type="button"
             onClick={handleOpenSearch}
             title="Search Leads & Team (Cmd + K)"
-            className="w-full flex items-center justify-center p-2 rounded-xl text-gray-500 hover:text-[#4f46e5] hover:bg-indigo-50/70 border border-transparent hover:border-indigo-100 transition-all"
+            className="w-full flex items-center justify-center p-2 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] border border-transparent hover:border-[var(--st-line)] transition-all"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -151,13 +151,13 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
           <button
             type="button"
             onClick={handleOpenSearch}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-indigo-50/60 border border-gray-200/80 hover:border-indigo-200 text-gray-500 hover:text-[#4f46e5] transition-all group cursor-pointer shadow-2xs"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-smctl bg-[var(--st-paper)] hover:bg-[var(--st-stone)] border-[1.5px] border-[var(--st-line)] hover:border-[var(--st-line-strong)] text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] transition-all group cursor-pointer"
           >
-            <span className="flex items-center space-x-2 text-xs font-medium">
-              <Search className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#4f46e5]" />
+            <span className="flex items-center space-x-2 text-[13px] font-medium">
+              <Search className="w-3.5 h-3.5 text-[var(--st-ink-2)] group-hover:text-[var(--st-walnut)]" />
               <span>Search...</span>
             </span>
-            <kbd className="text-[10px] font-bold text-gray-400 group-hover:text-indigo-600 bg-white border border-gray-200 px-1.5 py-0.5 rounded shadow-2xs font-mono">
+            <kbd className="text-[10px] font-semibold text-[var(--st-ink-2)] bg-[var(--st-field)] border border-[var(--st-line)] px-1.5 py-0.5 rounded font-mono">
               ⌘K
             </kbd>
           </button>
@@ -182,14 +182,14 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
             <div key={group.title} className="space-y-1">
               {/* Group Label */}
               {!isCollapsed ? (
-                <div className="px-2.5 pb-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 pb-1 text-[11px] font-semibold text-[var(--st-ink-2)] tracking-wide">
                   {group.title}
                 </div>
               ) : (
-                groupIdx > 0 && <div className="border-t border-gray-100 my-2 mx-1" />
+                groupIdx > 0 && <div className="border-t border-[var(--st-line)] my-2 mx-1" />
               )}
 
-              {/* Group Links */}
+              {/* Group Links — Weight + Hairline (Sheet J-01) */}
               <div className="space-y-1">
                 {visibleItems.map((item) => {
                   const Icon = item.icon;
@@ -204,45 +204,49 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
                       key={item.href}
                       href={item.href}
                       title={isCollapsed ? (isWhatsAppItem && waUnreadCount > 0 ? `WhatsApp (${waUnreadCount} unread)` : item.label) : undefined}
-                      className={`relative flex items-center rounded-xl transition-all ${
+                      className={`relative flex items-center rounded-smctl transition-all ${
                         isCollapsed 
                           ? "justify-center p-2.5" 
-                          : "px-3 py-2 space-x-3 text-xs"
+                          : "px-3 py-2.5 space-x-3 text-[13px]"
                       } ${
                         isActive
-                          ? "bg-indigo-50 text-[#4f46e5] font-bold shadow-2xs"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-100/70 font-medium"
+                          ? "bg-[var(--st-stone)] text-[var(--st-walnut)] font-bold"
+                          : "text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-paper)] font-medium"
                       }`}
                     >
+                      {isActive && !isCollapsed && (
+                        <span className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-r bg-[var(--st-saffron)]" />
+                      )}
                       <div className="relative shrink-0">
                         <Icon 
+                          strokeWidth={isActive ? 2 : 1.5}
                           className={`transition-transform ${
                             isCollapsed ? "w-5 h-5" : "w-4 h-4"
                           } ${
                             isWhatsAppItem && waUnreadCount > 0 
-                              ? "text-emerald-600" 
-                              : isActive ? "text-[#4f46e5]" : "text-gray-400 group-hover:text-gray-600"
+                              ? "text-[var(--st-success)]" 
+                              : isActive ? "text-[var(--st-walnut)]" : "text-[var(--st-ink-2)]"
                           }`} 
                         />
                         {isCollapsed && isWhatsAppItem && waUnreadCount > 0 && (
-                          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />
+                          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--st-success)] ring-2 ring-white animate-pulse" />
                         )}
                       </div>
                       {!isCollapsed && (
                         <span className="truncate flex-1">{item.label}</span>
                       )}
                       {!isCollapsed && isWhatsAppItem && waUnreadCount > 0 && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 text-white rounded-full leading-none shadow-xs animate-pulse">
+                        <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip leading-none tabular-nums">
                           {waUnreadCount}
                         </span>
                       )}
                       {!isCollapsed && isWhatsAppItem && waUnreadCount === 0 && (
-                        <span className="text-[9px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.5 rounded-md leading-none">
+                        <span className="text-[10px] font-semibold text-[var(--st-success)] bg-[var(--st-success-bg)] px-1.5 py-0.5 rounded-chip leading-none">
                           Live
                         </span>
                       )}
                       {!isCollapsed && isActive && !isWhatsAppItem && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#4f46e5] shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--st-saffron)] shrink-0" />
                       )}
                     </Link>
                   );
@@ -254,13 +258,13 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
       </div>
 
       {/* Bottom Sidebar Footer */}
-      <div className="p-3 border-t border-gray-100 bg-gray-50/50">
+      <div className="p-3 border-t border-[var(--st-line)] bg-[var(--st-paper)]">
         {isCollapsed ? (
           <button
             type="button"
             onClick={toggleCollapse}
             title="Expand Sidebar"
-            className="w-full flex items-center justify-center p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-200/60 transition-colors"
+            className="w-full flex items-center justify-center p-2 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -268,10 +272,10 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
           <button
             type="button"
             onClick={toggleCollapse}
-            className="w-full flex items-center justify-center space-x-2 py-1.5 px-3 rounded-xl text-xs font-semibold text-gray-500 hover:text-gray-800 hover:bg-gray-200/50 transition-colors"
+            className="w-full flex items-center justify-center space-x-2 py-2 px-3 rounded-smctl text-[12px] font-semibold text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] transition-colors"
           >
             <PanelLeftClose className="w-3.5 h-3.5" />
-            <span>Collapse Sidebar</span>
+            <span>Collapse sidebar</span>
           </button>
         )}
       </div>

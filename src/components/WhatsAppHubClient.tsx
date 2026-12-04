@@ -695,19 +695,19 @@ export default function WhatsAppHubClient({
   };
 
   return (
-    <div className="w-full h-[calc(100vh-4.25rem)] flex flex-col bg-gray-100 -m-3 md:-m-6 overflow-hidden select-none">
+    <div className="w-full h-[calc(100vh-4.25rem)] flex flex-col bg-[var(--st-paper)] -m-3 md:-m-6 overflow-hidden select-none">
       
       {/* 1. Top Global Navigation Header */}
-      <header className="h-14 bg-white border-b border-gray-200 px-4 flex items-center justify-between shrink-0 shadow-xs z-10">
+      <header className="h-14 bg-[var(--st-field)] border-b-[1.5px] border-[var(--st-line)] px-4 flex items-center justify-between shrink-0 z-10">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-xs">
-            <MessageCircle className="w-5 h-5" />
+          <div className="w-8 h-8 rounded-smctl bg-[var(--st-success-bg)] border border-[#1F7A45]/25 flex items-center justify-center text-[var(--st-success)]">
+            <MessageCircle className="w-4 h-4" strokeWidth={1.7} />
           </div>
           <div>
-            <h1 className="text-sm font-bold text-gray-900 leading-tight flex items-center gap-2">
+            <h1 className="text-[15px] font-bold text-[var(--st-ink)] leading-tight flex items-center gap-2 tracking-[-0.01em]">
               <span>WhatsApp Business Hub</span>
             </h1>
-            <p className="text-[11px] text-gray-500 hidden sm:block">
+            <p className="text-[12px] text-[var(--st-ink-2)] hidden sm:block">
               Send quotations, site visit photos, and chat directly with clients
             </p>
           </div>
@@ -720,9 +720,9 @@ export default function WhatsAppHubClient({
             <button
               type="button"
               onClick={() => setShowConfigModal(true)}
-              className="flex items-center px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-black text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+              className="ub sec text-[13px] min-h-[38px] gap-1.5"
             >
-              <Settings className="w-3.5 h-3.5 mr-1" />
+              <Settings className="w-3.5 h-3.5" />
               <span>Connect API</span>
             </button>
           </div>
@@ -733,24 +733,24 @@ export default function WhatsAppHubClient({
       <div className="flex-1 flex overflow-hidden">
         
         {/* ================= LEFT COLUMN: CONVERSATION LIST ================= */}
-        <div className="w-80 md:w-96 bg-white border-r border-gray-200 flex flex-col shrink-0">
+        <div className="w-80 md:w-96 bg-[var(--st-field)] border-r-[1.5px] border-[var(--st-line)] flex flex-col shrink-0">
           
           {/* Search & New Chat Header */}
-          <div className="p-3 border-b border-gray-100 space-y-2.5 bg-gray-50/50">
+          <div className="p-3 border-b border-[var(--st-line)] space-y-2.5 bg-[var(--st-paper)]">
             <div className="relative">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--st-ink-2)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search chats, names, or messages..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                className="w-full h-10 pl-9 pr-3 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[13px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)] hover:text-[var(--st-walnut)]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -758,16 +758,16 @@ export default function WhatsAppHubClient({
             </div>
 
             {/* Filter Pills */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px]">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[12px]">
               {(["ALL", "UNREAD", "SITE_VISITS", "QUOTATIONS"] as const).map((filter) => (
                 <button
                   key={filter}
                   type="button"
                   onClick={() => setActiveFilter(filter)}
-                  className={`px-2.5 py-1 rounded-lg font-semibold shrink-0 transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-chip font-semibold shrink-0 transition-colors cursor-pointer ${
                     activeFilter === filter
-                      ? "bg-emerald-600 text-white shadow-2xs"
-                      : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
+                      ? "bg-[var(--st-walnut)] text-[var(--st-paper)]"
+                      : "bg-[var(--st-field)] text-[var(--st-ink-2)] border border-[var(--st-line)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)]"
                   }`}
                 >
                   {filter === "ALL"
@@ -775,7 +775,7 @@ export default function WhatsAppHubClient({
                     : filter === "UNREAD"
                     ? "Unread"
                     : filter === "SITE_VISITS"
-                    ? "Site Visits"
+                    ? "Site visits"
                     : "Quotations"}
                 </button>
               ))}
@@ -783,12 +783,12 @@ export default function WhatsAppHubClient({
           </div>
 
           {/* Conversations List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
+          <div className="flex-1 overflow-y-auto divide-y divide-[var(--st-line)]">
             {filteredConversations.length === 0 ? (
               <div className="text-center py-12 px-4">
-                <MessageCircle className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                <div className="text-xs font-bold text-gray-700">No conversations found</div>
-                <p className="text-[11px] text-gray-400 mt-0.5">
+                <MessageCircle className="w-8 h-8 text-[var(--st-line-strong)] mx-auto mb-2" strokeWidth={1.5} />
+                <div className="text-[13px] font-bold text-[var(--st-ink)]">No conversations found</div>
+                <p className="text-[12px] text-[var(--st-ink-2)] mt-0.5">
                   {searchQuery ? "Try searching another keyword" : "All your CRM leads will show here"}
                 </p>
               </div>
@@ -806,16 +806,16 @@ export default function WhatsAppHubClient({
                     onClick={() => setSelectedLeadId(c.leadId)}
                     className={`p-3 flex items-start space-x-3 transition-colors cursor-pointer relative ${
                       isSelected
-                        ? "bg-emerald-50/70 border-l-4 border-emerald-600"
-                        : "hover:bg-gray-50"
+                        ? "bg-[var(--st-stone)] border-l-[3px] border-[var(--st-walnut)]"
+                        : "hover:bg-[var(--st-paper)]"
                     }`}
                   >
                     {/* Contact Avatar with Status */}
                     <div className="relative shrink-0">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                      <div className="w-10 h-10 rounded-full bg-[var(--st-walnut)] text-[var(--st-paper)] font-bold text-[12px] flex items-center justify-center">
                         {initials}
                       </div>
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--st-success)] border-2 border-[var(--st-field)] absolute bottom-0 right-0" />
                     </div>
 
                     {/* Chat Item Details */}

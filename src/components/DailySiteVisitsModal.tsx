@@ -193,30 +193,26 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
   const currentTabVisits = activeTab === "passed" ? passedVisits : todayVisits;
 
   return (
-    <div className="fixed inset-0 z-[250] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 border border-gray-100">
+    <div className="fixed inset-0 z-[250] bg-[#241A13]/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div className="st-dialog w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
-        {/* Header with tabs */}
-        <div className={`p-4 text-white flex flex-col gap-2 shrink-0 ${
-          passedVisits.length > 0 
-            ? "bg-gradient-to-r from-amber-600 via-rose-600 to-rose-700" 
-            : "bg-gradient-to-r from-purple-600 to-[#4f46e5]"
-        }`}>
+        {/* Header · Walnut Band with optional saffron/warning indicator */}
+        <div className="p-4 sm:px-5 bg-[var(--st-walnut)] text-[var(--st-paper)] flex flex-col gap-2 shrink-0 st-dark border-b border-[var(--st-walnut-press)]">
           <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2.5">
               {passedVisits.length > 0 ? (
-                <AlertTriangle className="w-5 h-5 text-amber-200 animate-pulse" />
+                <AlertTriangle className="w-5 h-5 text-[var(--st-saffron)]" />
               ) : (
-                <Calendar className="w-5 h-5 text-purple-200" />
+                <Calendar className="w-5 h-5 text-[var(--st-stone-2)]" />
               )}
-              <h2 className="font-bold text-base sm:text-lg">
-                {passedVisits.length > 0 ? "Site Visit Outcome Verification" : "Today's Site Visits"}
+              <h2 className="font-bold text-[17px] sm:text-[18px] tracking-[-0.01em]">
+                {passedVisits.length > 0 ? "Site visit outcome verification" : "Today's site visits"}
               </h2>
             </div>
             <button 
               type="button"
               onClick={handleClose} 
-              className="text-white/80 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+              className="text-[var(--st-stone-2)] hover:text-[var(--st-paper)] p-1.5 rounded-smctl transition-colors cursor-pointer"
               title="Close modal"
             >
               <X className="w-5 h-5" />

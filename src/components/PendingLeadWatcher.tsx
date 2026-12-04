@@ -237,30 +237,30 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 transition-colors duration-300 backdrop-blur-sm ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 transition-colors duration-300 backdrop-blur-xs ${
         flashing
-          ? isRnrTab
-            ? "bg-amber-500/35"
-            : "bg-emerald-600/40"
-          : "bg-black/45"
+          ? "bg-[#3D2616]/55"
+          : "bg-[#241A13]/45"
       }`}
     >
-      <div className="bg-white w-full max-w-xl max-h-[92vh] rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
-        {/* Top Bar with Tabs & Close */}
-        <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-gray-100 flex items-center justify-between gap-2 bg-gray-50/70">
-          <div className="flex items-center gap-1.5">
+      <div className="st-dialog w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        {/* Top Bar with Hairline Tabs & Close (Sheet J-01 / Sheet K-01) */}
+        <div className="px-5 pt-3 border-b border-[var(--st-line)] flex items-center justify-between gap-2 bg-[var(--st-field)]">
+          <div className="flex items-center gap-5">
             {pendingLeads.length > 0 && (
               <button
                 type="button"
                 onClick={() => setActiveTab("PENDING")}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`py-3 text-[13px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
                   currentTab === "PENDING"
-                    ? "bg-white text-emerald-700 shadow-xs border border-emerald-200"
-                    : "text-gray-600 hover:bg-white/60"
+                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
+                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
-                <span>🚨 New Leads</span>
-                <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.2 rounded-full font-black">
+                <span>New leads</span>
+                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                  currentTab === "PENDING" ? "bg-[var(--st-walnut)] text-[var(--st-paper)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
+                }`}>
                   {pendingLeads.length}
                 </span>
               </button>
@@ -269,14 +269,16 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
               <button
                 type="button"
                 onClick={() => setActiveTab("RNR")}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`py-3 text-[13px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
                   currentTab === "RNR"
-                    ? "bg-white text-amber-800 shadow-xs border border-amber-200"
-                    : "text-gray-600 hover:bg-white/60"
+                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
+                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
-                <span>🔔 RNR Redials</span>
-                <span className="bg-amber-100 text-amber-900 text-[10px] px-1.5 py-0.2 rounded-full font-black">
+                <span>RNR redials</span>
+                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                  currentTab === "RNR" ? "bg-[var(--st-warning-bg)] text-[var(--st-warning)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
+                }`}>
                   {rnrLeads.length}
                 </span>
               </button>
@@ -286,55 +288,39 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
           <button
             type="button"
             onClick={handleCloseSnooze15}
-            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] flex items-center justify-center transition-colors shrink-0 cursor-pointer mb-1"
             title="Snooze popup for 15 minutes"
+            aria-label="Close and remind in 15 minutes"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Header */}
-        <div className="px-4 sm:px-6 pt-4 pb-3 text-center">
-          <div className="flex items-center justify-center mb-2.5">
-            <div
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center relative ${
-                isRnrTab ? "bg-amber-100 text-amber-600" : "bg-red-100 text-red-600"
-              }`}
-            >
-              {isRnrTab ? (
-                <PhoneMissed className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse" />
-              ) : (
-                <AlertCircle className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse" />
-              )}
-              <span
-                className={`absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-[10px] font-black flex items-center justify-center ${
-                  isRnrTab ? "bg-amber-600" : "bg-red-600"
-                }`}
-              >
-                {currentList.length}
-              </span>
-            </div>
-          </div>
-
+        <div className="px-5 sm:px-6 pt-5 pb-3 text-left border-b border-[var(--st-line)] bg-[var(--st-paper)]">
           {isRnrTab ? (
             <>
-              <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 mb-1.5">
-                <Clock className="w-3 h-3 mr-1 text-amber-600" />
+              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[11px] font-semibold bg-[var(--st-warning-bg)] text-[var(--st-ink)] border border-[#8A5A00]/25 mb-2">
+                <Clock className="w-3 h-3 mr-1.5 text-[var(--st-warning)]" />
                 {slotLabel}
               </div>
-              <h2 className="text-lg sm:text-xl font-black text-gray-900">
-                🔔 RNR REDIAL QUEUE ({rnrLeads.length})
+              <h2 className="text-[20px] sm:text-[22px] font-bold text-[var(--st-ink)] tracking-[-0.01em] tabular-nums">
+                RNR redial queue ({rnrLeads.length})
               </h2>
-              <p className="text-xs text-amber-700 font-medium mt-0.5">
-                All due unanswered leads in one scrollable list — call, snooze, or pass quickly.
+              <p className="text-[13px] text-[var(--st-ink-2)] mt-1">
+                All due unanswered leads in one scrollable list — call, snooze, or pass.
               </p>
             </>
           ) : (
             <>
-              <h2 className="text-lg sm:text-xl font-black text-gray-900">
-                🚨 NEW LEADS ASSIGNED ({pendingLeads.length})
+              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[11px] font-semibold bg-[var(--st-walnut)] text-[var(--st-paper)] mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--st-saffron)] mr-1.5" />
+                New assignment
+              </div>
+              <h2 className="text-[20px] sm:text-[22px] font-bold text-[var(--st-ink)] tracking-[-0.01em] tabular-nums">
+                New leads assigned ({pendingLeads.length})
               </h2>
-              <p className="text-xs text-gray-600 font-medium mt-0.5">
+              <p className="text-[13px] text-[var(--st-ink-2)] mt-1">
                 Incoming leads awaiting first response — call, snooze, or accept all below.
               </p>
             </>
@@ -342,32 +328,28 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
         </div>
 
         {/* Unified Scrollable Leads List */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 pb-3 space-y-2.5 max-h-[46vh]">
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-3 max-h-[46vh] bg-[var(--st-paper)]">
           {currentList.map((lead) => {
             const isBusy = busyId === lead.id || bulkBusy;
             return (
               <div
                 key={lead.id}
-                className={`rounded-xl border p-3 sm:p-3.5 transition-all ${
-                  isRnrTab
-                    ? "bg-amber-50/50 border-amber-200/80"
-                    : "bg-gray-50/90 border-gray-200/90"
-                }`}
+                className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 transition-colors hover:border-[var(--st-line-strong)]"
               >
-                <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="flex items-start justify-between gap-2 mb-2.5">
                   <div className="min-w-0 flex-1">
-                    <div className="font-bold text-sm text-gray-900 flex items-center gap-1.5 truncate">
-                      <User className="w-3.5 h-3.5 text-[#4f46e5] shrink-0" />
+                    <div className="font-bold text-[15px] text-[var(--st-ink)] flex items-center gap-2 truncate">
+                      <User className="w-4 h-4 text-[var(--st-walnut)] shrink-0" strokeWidth={1.6} />
                       <span className="truncate">{lead.name}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-[11px] text-gray-600 font-medium mt-1 flex-wrap">
-                      <span className="flex items-center gap-1 font-mono font-semibold text-gray-800">
-                        <Phone className="w-3 h-3 text-gray-400" />
+                    <div className="flex items-center gap-3 text-[12px] text-[var(--st-ink-2)] font-medium mt-1 flex-wrap">
+                      <span className="flex items-center gap-1 font-semibold text-[var(--st-ink)] tabular-nums">
+                        <Phone className="w-3.5 h-3.5 text-[var(--st-ink-2)]" strokeWidth={1.6} />
                         {lead.phone || "--"}
                       </span>
                       {lead.city && (
-                        <span className="flex items-center gap-1 text-gray-500">
-                          <MapPin className="w-3 h-3 text-gray-400" />
+                        <span className="flex items-center gap-1 text-[var(--st-ink-2)]">
+                          <MapPin className="w-3.5 h-3.5 text-[var(--st-ink-2)]" strokeWidth={1.6} />
                           {lead.city}
                         </span>
                       )}
@@ -375,46 +357,46 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                   </div>
 
                   {/* Stage & Call Badges */}
-                  <div className="flex items-center gap-1 flex-wrap justify-end shrink-0">
+                  <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
                     {isRnrTab ? (
                       <>
                         {lead.status && (
-                          <span className="bg-teal-100 text-teal-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-teal-200">
+                          <span className="bg-[var(--st-stone)] text-[var(--st-ink)] text-[11px] font-semibold px-2 py-0.5 rounded-chip border border-[var(--st-line)]">
                             {lead.status}
                           </span>
                         )}
-                        <span className="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-amber-300">
+                        <span className="bg-[var(--st-warning-bg)] text-[var(--st-ink)] text-[11px] font-semibold px-2 py-0.5 rounded-chip border border-[#8A5A00]/25">
                           RNR
                         </span>
                       </>
                     ) : (
-                      <span className="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                        {lead.source || "NEW"}
+                      <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[11px] font-semibold px-2 py-0.5 rounded-chip">
+                        {lead.source || "New"}
                       </span>
                     )}
                   </div>
                 </div>
 
                 {/* Per-Lead Quick Actions */}
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-200/70">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--st-line)]">
                   <Link
                     href={`/leads/${lead.id}`}
                     onClick={() => handleCloseSnooze15()}
-                    className="inline-flex items-center text-[11px] font-bold text-[#4f46e5] hover:underline"
+                    className="ub sec text-[12px] min-h-[36px]"
                   >
-                    Open <ExternalLink className="w-3 h-3 ml-1" />
+                    Open details
                   </Link>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={isBusy}
                       onClick={() =>
                         isRnrTab ? handlePassRnr(lead) : handlePassPending(lead)
                       }
-                      className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold border border-red-200 transition-colors disabled:opacity-50 cursor-pointer"
+                      className="px-2.5 h-9 rounded-chip bg-[var(--st-danger-bg)] hover:bg-[#f6d3d0] text-[var(--st-danger)] text-[12px] font-bold transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      {isBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : "PASS"}
+                      {isBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : "Pass"}
                     </button>
 
                     <button
@@ -423,9 +405,9 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                       onClick={() =>
                         isRnrTab ? handleSnoozeRnr(lead) : handleSnoozePending(lead)
                       }
-                      className="px-2.5 py-1 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-[11px] font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                      className="px-2.5 h-9 rounded-chip bg-[var(--st-stone)] hover:bg-[#e5dfd6] text-[var(--st-walnut)] border border-[var(--st-line-strong)] text-[12px] font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      SNOOZE 15m
+                      Snooze 15m
                     </button>
 
                     {lead.phone && (
@@ -435,10 +417,9 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                         onClick={() =>
                           isRnrTab ? handleCallRnr(lead) : handleCallPending(lead)
                         }
-                        className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+                        className="ub text-[13px] min-h-[36px] px-2"
                       >
-                        <Phone className="w-3 h-3" />
-                        CALL
+                        Call now
                       </button>
                     )}
                   </div>
@@ -448,33 +429,33 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
           })}
         </div>
 
-        {/* Footer Bulk Controls */}
-        <div className="px-4 sm:px-6 py-3 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2">
+        {/* Footer Bulk Controls · Way out bottom right / Primary underlined (Sheet K-01) */}
+        <div className="px-5 sm:px-6 py-3 bg-[var(--st-field)] border-t border-[var(--st-line)] flex flex-wrap items-center justify-between gap-3">
           {isRnrTab ? (
             <>
               <Link
                 href="/leads?callStatus=RNR"
                 onClick={() => handleCloseSnooze15()}
-                className="text-xs font-bold text-[#4f46e5] hover:underline inline-flex items-center gap-1"
+                className="ub sec text-[13px]"
               >
-                View All RNR in Table <ExternalLink className="w-3 h-3" />
+                View all RNR
               </Link>
-              <div className="flex items-center gap-2 ml-auto">
+              <div className="flex items-center gap-4 ml-auto">
                 <button
                   type="button"
                   disabled={bulkBusy}
                   onClick={handleBulkPassRnr}
-                  className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="ub danger text-[13px]"
                 >
-                  Pass All Slot
+                  Pass all slot
                 </button>
                 <button
                   type="button"
                   disabled={bulkBusy}
                   onClick={handleBulkSnoozeRnr}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="ub text-[14px]"
                 >
-                  Snooze All 15m
+                  Snooze all 15m
                 </button>
               </div>
             </>
@@ -482,19 +463,18 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
             <>
               <button
                 type="button"
-                onClick={handleCloseSnooze15}
-                className="text-xs font-bold text-gray-500 hover:text-gray-800 underline cursor-pointer"
+                disabled={bulkBusy}
+                onClick={handleBulkAcceptPending}
+                className="ub"
               >
-                Remind in 15 mins
+                Accept all ({pendingLeads.length})
               </button>
               <button
                 type="button"
-                disabled={bulkBusy}
-                onClick={handleBulkAcceptPending}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer ml-auto"
+                onClick={handleCloseSnooze15}
+                className="ub sec ml-auto"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Accept All ({pendingLeads.length})
+                Remind in 15 mins
               </button>
             </>
           )}

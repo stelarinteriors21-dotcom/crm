@@ -95,26 +95,29 @@ export default async function DashboardLayout({
       <GlobalCommandPalette isAdmin={isAdmin} userRole={user?.role} />
       <GlobalSoundWatcher initialMuted={globalSoundMuted} />
       <WhatsAppNotificationWatcher />
-      <div className="flex h-screen bg-[#f8fafc] text-[#333333] font-sans flex-col md:flex-row overflow-hidden">
+      <div className="flex h-screen bg-[var(--st-paper)] text-[var(--st-ink)] font-sans flex-col md:flex-row overflow-hidden">
 
       {/* Modern Collapsible Desktop Sidebar */}
       <Sidebar isAdmin={isAdmin} userRole={user?.role} orgName={user?.organization?.name || "Stelar CRM"} />
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Top Header */}
-        <header className="bg-white border-b border-gray-200 z-[100] relative shadow-xs shrink-0 pt-[env(safe-area-inset-top,0px)]">
+        {/* Top Header — Walnut Architectural Band (Sheet C-01 / Sheet F-01) */}
+        <header className="bg-[var(--st-walnut)] text-[var(--st-paper)] border-b border-[var(--st-walnut-press)] z-[100] relative shrink-0 pt-[env(safe-area-inset-top,0px)] st-dark">
           <div className="h-14 sm:h-16 flex items-center justify-between px-3 md:px-6">
-            <div className="flex items-center space-x-1.5 sm:space-x-2.5 overflow-hidden min-w-0">
+            <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden min-w-0">
               <MobileMenuButton />
-              <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shrink-0 bg-white border border-gray-100 shadow-2xs">
-                <img src="/logo.png" alt="Stelar Interiors" width={32} height={32} style={{ width: 32, height: 32 }} className="w-full h-full object-contain p-0.5" />
+              <div className="w-8 h-8 rounded-smctl overflow-hidden flex items-center justify-center shrink-0 border border-[#F8F7F4]/20 bg-[#2A1A0F]">
+                <svg width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M96,50 L95.3,50.5 C71,52 52,71 50.5,95.3 L50,96 L49.5,95.3 C48,71 29,52 4.7,50.5 L4,50 L4.7,49.5 C29,48 48,29 49.5,4.7 L50,4 L50.5,4.7 C52,29 71,48 95.3,49.5 Z" stroke="#F8F7F4" strokeWidth="4" />
+                  <path d="M78,50 C62,51 51,62 50,78 C49,62 38,51 22,50 C38,49 49,38 50,22 C51,38 62,49 78,50 Z" stroke="#F8F7F4" strokeWidth="2.5" />
+                </svg>
               </div>
-              <span className="font-semibold text-sm md:text-[15px] truncate max-w-[120px] xs:max-w-[150px] sm:max-w-xs md:max-w-none text-gray-900 tracking-tight">
-                {user?.organization?.name || "Stelar CRM"}
+              <span className="font-bold text-[15px] md:text-[16px] truncate max-w-[140px] xs:max-w-[170px] sm:max-w-xs md:max-w-none text-[var(--st-paper)] tracking-[-0.01em]">
+                {user?.organization?.name || "Stelar Interiors"}
               </span>
             </div>
             
-            <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-4 shrink-0">
+            <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4 shrink-0">
               <NotificationBell tasks={upcomingTasks} />
               <AddLeadButton isAdmin={isAdmin} />
               <UserDropdown 
@@ -128,7 +131,7 @@ export default async function DashboardLayout({
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#f8fafc] p-0 md:p-6 pb-20 md:pb-6 w-full max-w-full">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[var(--st-paper)] p-0 md:p-6 pb-20 md:pb-6 w-full max-w-full">
           {children}
         </main>
       </div>

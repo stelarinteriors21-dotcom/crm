@@ -49,27 +49,37 @@ export default function LeadStatusDropdown({
 
   // Clean Pipeline Stage name & colors
   const stageClean = effectiveStage.replace(/\s*\([^)]*\)\s*/g, '').trim() || "Fresh";
-  const stageClass = LEAD_STATUS_COLORS[stageClean] ?? LEAD_STATUS_COLORS[effectiveStage] ?? "bg-gray-500 text-white";
+  const stageClass = LEAD_STATUS_COLORS[stageClean] ?? LEAD_STATUS_COLORS[effectiveStage] ?? "bg-[#EFECE6] text-[#241A13] border border-[#DDD7CD]";
   const stageDisplayName = DISPLAY_NAMES[stageClean] || stageClean;
+  const stageDotClass =
+    stageClean === "Fresh" || stageClean === "FRESH" || stageClean === "NEW"
+      ? "bg-[#E8891E]"
+      : stageClean === "Won"
+      ? "bg-white"
+      : stageClean === "RNR"
+      ? "bg-[#B3261E]"
+      : stageClean === "Site visit done"
+      ? "bg-[#1F7A45]"
+      : "bg-[#E8891E]";
 
   // Call Status colors
-  const callClass = CALL_STATUS_COLORS[effectiveCall] ?? "bg-slate-100 text-slate-700 border border-slate-200";
+  const callClass = CALL_STATUS_COLORS[effectiveCall] ?? "bg-[#EFECE6] text-[#5E5249] border border-[#DDD7CD]";
 
   return (
     <div className="mt-1.5 mb-2 flex items-center flex-wrap gap-2 relative">
       {/* 1. PIPELINE STAGE BADGE (Automated Milestone) */}
       <span
         title={`Pipeline Stage: ${stageDisplayName}`}
-        className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wide shadow-xs ${stageClass}`}
+        className={`inline-flex items-center px-2.5 py-1 rounded-chip text-[12px] font-semibold tracking-wide ${stageClass}`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-white mr-1.5 opacity-90 animate-pulse" />
+        <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${stageDotClass}`} />
         <span>Stage: {stageDisplayName}</span>
       </span>
 
       {/* 2. CALL STATUS BADGE (Reachability) */}
       <span
         title={`Call Status: ${effectiveCall}`}
-        className={`inline-flex items-center text-xs px-2.5 py-1 rounded-md shadow-2xs font-bold ${callClass}`}
+        className={`inline-flex items-center text-[12px] px-2.5 py-1 rounded-chip font-semibold ${callClass}`}
       >
         <PhoneCall className="w-3 h-3 mr-1.5 opacity-80" />
         <span>Call: {effectiveCall}</span>
@@ -80,7 +90,7 @@ export default function LeadStatusDropdown({
         <button
           type="button"
           onClick={() => setShowHistoryModal(true)}
-          className="inline-flex items-center text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-200/70 px-2 py-0.5 rounded-md transition-colors"
+          className="inline-flex items-center text-[11px] font-semibold text-[var(--st-walnut)] hover:text-[var(--st-ink)] bg-[var(--st-stone)] hover:bg-[#e5dfd6] border border-[var(--st-line)] px-2.5 py-1 rounded-chip transition-colors"
           title="View full status transition history"
         >
           <Clock className="w-3 h-3 mr-1" />
@@ -90,22 +100,23 @@ export default function LeadStatusDropdown({
 
       {/* 4. STATUS HISTORY MODAL */}
       {showHistoryModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-[99999] p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100 flex flex-col">
-            <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
-              <div className="flex items-center space-x-2">
-                <div className="w-7 h-7 rounded-lg bg-indigo-50 text-[#4f46e5] flex items-center justify-center">
+        <div className="fixed inset-0 bg-[#241A13]/45 backdrop-blur-xs flex items-center justify-center z-[99999] p-4">
+          <div className="st-dialog max-w-md w-full overflow-hidden flex flex-col">
+            <div className="px-5 py-4 border-b border-[var(--st-line)] flex items-center justify-between bg-[var(--st-field)]">
+              <div className="flex items-center space-x-2.5">
+                <div className="w-8 h-8 rounded-smctl bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)] flex items-center justify-center">
                   <History className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-gray-900 leading-none">Status Audit Trail</h3>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Timeline of past and current statuses</p>
+                  <h3 className="text-[15px] font-bold text-[var(--st-ink)] leading-none">Status audit trail</h3>
+                  <p className="text-[12px] text-[var(--st-ink-2)] mt-1">Timeline of past and current statuses</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowHistoryModal(false)}
-                className="p-1 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100"
+                className="p-1.5 text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] rounded-smctl hover:bg-[var(--st-stone)]"
+                aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
