@@ -53,7 +53,7 @@ export default function AddEmployeeButton() {
       {/* Trigger Button */}
       <button
         onClick={() => { setOpen(true); setError(""); setSuccess(false); }}
-        className="ub text-[14px]"
+        className="ub text-[15.5px]"
       >
         + Add employee
       </button>
@@ -67,7 +67,7 @@ export default function AddEmployeeButton() {
             <div className="px-5 py-4 border-b border-[var(--st-line)] flex items-center justify-between bg-[var(--st-field)]">
               <div>
                 <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Add new employee</h2>
-                <p className="text-[12px] text-[var(--st-ink-2)] mt-0.5">Create a login for a new team member</p>
+                <p className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5">Create a login for a new team member</p>
               </div>
               <button onClick={() => setOpen(false)} className="p-1.5 hover:bg-[var(--st-stone)] rounded-smctl transition-colors" aria-label="Close">
                 <X className="w-5 h-5 text-[var(--st-ink-2)]" />
@@ -79,7 +79,7 @@ export default function AddEmployeeButton() {
               
               {/* Name */}
               <div>
-                <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">Full name <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Full name <span className="text-[var(--st-danger)]">*</span></label>
                 <div className="relative">
                   <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
                   <input
@@ -87,14 +87,14 @@ export default function AddEmployeeButton() {
                     type="text"
                     required
                     placeholder="e.g. Shilpa Rajan"
-                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">Email address <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Email address <span className="text-[var(--st-danger)]">*</span></label>
                 <div className="relative">
                   <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
                   <input
@@ -102,14 +102,14 @@ export default function AddEmployeeButton() {
                     type="email"
                     required
                     placeholder="e.g. shilpa@stelar.in"
-                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">Password <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Password <span className="text-[var(--st-danger)]">*</span></label>
                 <div className="relative">
                   <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
                   <input
@@ -118,7 +118,7 @@ export default function AddEmployeeButton() {
                     required
                     minLength={6}
                     placeholder="Min. 6 characters"
-                    className="w-full h-12 pl-10 pr-10 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    className="w-full h-12 pl-10 pr-10 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
                   />
                   <button
                     type="button"
@@ -132,18 +132,18 @@ export default function AddEmployeeButton() {
 
               {/* Role Dropdown */}
               <div>
-                <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">Role <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Role <span className="text-[var(--st-danger)]">*</span></label>
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setRoleOpen(!roleOpen)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[13px] hover:border-[var(--st-walnut)] transition-colors focus:outline-none focus:border-[var(--st-walnut)]"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14.5px] hover:border-[var(--st-walnut)] transition-colors focus:outline-none focus:border-[var(--st-walnut)]"
                   >
                     <div className="flex items-center">
                       <Shield className="w-4 h-4 text-[var(--st-walnut)] mr-2.5" />
                       <div className="text-left">
                         <div className="font-semibold text-[var(--st-ink)]">{selectedRoleObj.label}</div>
-                        <div className="text-[11px] text-[var(--st-ink-2)]">{selectedRoleObj.desc}</div>
+                        <div className="text-[12.5px] text-[var(--st-ink-2)]">{selectedRoleObj.desc}</div>
                       </div>
                     </div>
                     <ChevronDown className={`w-4 h-4 text-[var(--st-ink-2)] transition-transform ${roleOpen ? "rotate-180" : ""}`} />
@@ -161,8 +161,8 @@ export default function AddEmployeeButton() {
                             {selectedRole === r.value && <div className="w-1.5 h-1.5 bg-[var(--st-paper)] rounded-full" />}
                           </div>
                           <div>
-                            <div className="text-[13px] font-bold text-[var(--st-ink)]">{r.label}</div>
-                            <div className="text-[11px] text-[var(--st-ink-2)]">{r.desc}</div>
+                            <div className="text-[14.5px] font-bold text-[var(--st-ink)]">{r.label}</div>
+                            <div className="text-[12.5px] text-[var(--st-ink-2)]">{r.desc}</div>
                           </div>
                         </button>
                       ))}
@@ -173,14 +173,14 @@ export default function AddEmployeeButton() {
 
               {/* Error */}
               {error && (
-                <div className="bg-[var(--st-danger-bg)] border border-[#B3261E]/25 text-[var(--st-ink)] text-[12px] font-medium px-4 py-2.5 rounded-smctl flex items-center">
+                <div className="bg-[var(--st-danger-bg)] border border-[#B3261E]/25 text-[var(--st-ink)] text-[13.5px] font-medium px-4 py-2.5 rounded-smctl flex items-center">
                   <X className="w-4 h-4 mr-2 flex-shrink-0 text-[var(--st-danger)]" /> {error}
                 </div>
               )}
 
               {/* Success */}
               {success && (
-                <div className="bg-[var(--st-success-bg)] border border-[#1F7A45]/25 text-[var(--st-ink)] text-[12px] font-semibold px-4 py-2.5 rounded-smctl">
+                <div className="bg-[var(--st-success-bg)] border border-[#1F7A45]/25 text-[var(--st-ink)] text-[13.5px] font-semibold px-4 py-2.5 rounded-smctl">
                   Employee added successfully.
                 </div>
               )}

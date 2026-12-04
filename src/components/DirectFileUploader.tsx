@@ -226,11 +226,11 @@ export default function DirectFileUploader({
             <div className="flex items-center gap-2 min-w-0">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <div className="min-w-0">
-                <div className="text-[12px] font-semibold text-gray-800 truncate" title={displayLabel}>
+                <div className="text-[13.5px] font-semibold text-gray-800 truncate" title={displayLabel}>
                   {displayLabel || "Uploaded File"}
                 </div>
                 {statsText && (
-                  <div className="text-[10px] text-emerald-700 font-medium flex items-center gap-1">
+                  <div className="text-[11.5px] text-emerald-700 font-medium flex items-center gap-1">
                     <Sparkles className="w-3 h-3 shrink-0" />
                     <span>{statsText}</span>
                   </div>
@@ -242,7 +242,7 @@ export default function DirectFileUploader({
                 href={normalizeDocumentHref(value)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 px-2 py-1 rounded flex items-center gap-1"
+                className="text-[12.5px] font-semibold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 px-2 py-1 rounded flex items-center gap-1"
               >
                 <span>View</span>
                 <ExternalLink className="w-3 h-3" />
@@ -251,7 +251,7 @@ export default function DirectFileUploader({
                 type="button"
                 disabled={isBusy}
                 onClick={() => inputRef.current?.click()}
-                className="text-[11px] font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 px-2 py-1 rounded"
+                className="text-[12.5px] font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 px-2 py-1 rounded"
               >
                 Replace
               </button>
@@ -283,18 +283,18 @@ export default function DirectFileUploader({
           {isBusy ? (
             <>
               <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
-              <span className="text-[12px] font-semibold text-indigo-700">
+              <span className="text-[13.5px] font-semibold text-indigo-700">
                 {status === "compressing" ? "Compressing file cleanly..." : "Uploading to CRM storage..."}
               </span>
-              {statsText && <span className="text-[10px] text-emerald-700 font-medium">{statsText}</span>}
+              {statsText && <span className="text-[11.5px] text-emerald-700 font-medium">{statsText}</span>}
             </>
           ) : (
             <>
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-gray-700">
+              <div className="flex items-center gap-1.5 text-[13.5px] font-bold text-gray-700">
                 <Upload className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Click to Upload File Directly</span>
               </div>
-              <span className="text-[10px] text-gray-500">{helperText}</span>
+              <span className="text-[11.5px] text-gray-500">{helperText}</span>
             </>
           )}
         </button>
@@ -321,7 +321,7 @@ export default function DirectFileUploader({
           <button
             type="button"
             onClick={() => setShowUrlMode(false)}
-            className="text-[11px] font-semibold text-indigo-600 hover:underline px-2 py-1 shrink-0"
+            className="text-[12.5px] font-semibold text-indigo-600 hover:underline px-2 py-1 shrink-0"
           >
             Upload File
           </button>
@@ -329,7 +329,7 @@ export default function DirectFileUploader({
       )}
 
       {errorMsg && (
-        <p className="text-[11px] text-red-600 font-semibold flex items-center gap-1">
+        <p className="text-[12.5px] text-red-600 font-semibold flex items-center gap-1">
           <span>⚠️ {errorMsg}</span>
         </p>
       )}
@@ -339,7 +339,7 @@ export default function DirectFileUploader({
           <button
             type="button"
             onClick={() => setShowUrlMode(true)}
-            className="text-[10px] text-gray-400 hover:text-gray-600 underline flex items-center gap-1"
+            className="text-[11.5px] text-gray-400 hover:text-gray-600 underline flex items-center gap-1"
           >
             <FileText className="w-2.5 h-2.5" /> Or paste an external link
           </button>

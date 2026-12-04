@@ -290,7 +290,7 @@ export default function LeadsFilterDropdowns({
                 <span className="text-xs text-[#3D2616] cursor-pointer" onClick={() => handleAssigneeChange("all")}>Clear All</span>
               </div>
               <div className="p-2 overflow-y-auto max-h-72">
-                <label className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
+                <label className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
                   <input 
                     type="radio" 
                     name="assignee"
@@ -300,7 +300,7 @@ export default function LeadsFilterDropdowns({
                   /> 
                   <span className="font-medium">Anyone</span>
                 </label>
-                <label className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1 border-b border-gray-100 pb-2">
+                <label className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1 border-b border-gray-100 pb-2">
                   <input 
                     type="radio" 
                     name="assignee"
@@ -314,7 +314,7 @@ export default function LeadsFilterDropdowns({
                   </span>
                 </label>
                 {callers.map(caller => (
-                  <label key={caller.id} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
+                  <label key={caller.id} className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
                     <input 
                       type="radio" 
                       name="assignee"
@@ -355,7 +355,7 @@ export default function LeadsFilterDropdowns({
                 {TAG_OPTIONS.map(tagOption => {
                   const tagColor = customTags.find((t: any) => t.name === tagOption)?.color;
                   return (
-                    <label key={tagOption} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
+                    <label key={tagOption} className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-2 rounded mb-1">
                       <input 
                         type="radio" 
                         name="tag"
@@ -398,7 +398,7 @@ export default function LeadsFilterDropdowns({
               <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/70">
                 <div>
                   <span className="text-sm font-bold text-gray-800 block">Stage & Call Filter</span>
-                  <span className="text-[10px] text-gray-500">Combine deal milestones & call reachability</span>
+                  <span className="text-[11.5px] text-gray-500">Combine deal milestones & call reachability</span>
                 </div>
                 {(selectedStatus.length > 0 || selectedCallStatus.length > 0) && (
                   <button 
@@ -424,7 +424,7 @@ export default function LeadsFilterDropdowns({
                 >
                   <span>Pipeline Stage</span>
                   {selectedStatus.length > 0 && (
-                    <span className="px-1.5 py-0.2 bg-purple-100 text-[#3D2616] rounded-full text-[10px] font-bold">
+                    <span className="px-1.5 py-0.2 bg-purple-100 text-[#3D2616] rounded-full text-[11.5px] font-bold">
                       {selectedStatus.length}
                     </span>
                   )}
@@ -441,7 +441,7 @@ export default function LeadsFilterDropdowns({
                 >
                   <span>Call Status</span>
                   {selectedCallStatus.length > 0 && (
-                    <span className="px-1.5 py-0.2 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold">
+                    <span className="px-1.5 py-0.2 bg-blue-100 text-blue-700 rounded-full text-[11.5px] font-bold">
                       {selectedCallStatus.length}
                     </span>
                   )}
@@ -457,15 +457,15 @@ export default function LeadsFilterDropdowns({
                         <Layers className="w-3.5 h-3.5 mr-1 text-[#3D2616]" />
                         Deal & Work Milestones
                       </p>
-                      <p className="text-[11px] text-purple-700 mt-0.5">
+                      <p className="text-[12.5px] text-purple-700 mt-0.5">
                         Never overwritten by phone calls. Select one or more milestones (e.g. Site Visit Done or Quotation Shared).
                       </p>
                     </div>
 
                     {selectedStatus.length > 0 && (
                       <div className="flex justify-between items-center px-1">
-                        <span className="text-[11px] font-semibold text-purple-800">{selectedStatus.length} stage(s) selected</span>
-                        <button type="button" onClick={clearStageStatuses} className="text-[11px] text-[#3D2616] hover:underline">
+                        <span className="text-[12.5px] font-semibold text-purple-800">{selectedStatus.length} stage(s) selected</span>
+                        <button type="button" onClick={clearStageStatuses} className="text-[12.5px] text-[#3D2616] hover:underline">
                           Clear Stages
                         </button>
                       </div>
@@ -474,8 +474,8 @@ export default function LeadsFilterDropdowns({
                     {PIPELINE_STAGE_GROUPS.map(group => (
                       <div key={group.category} className="space-y-1">
                         <div className="px-2 pt-1 pb-0.5">
-                          <span className="text-[11px] font-bold text-gray-800 tracking-wide block">{group.category}</span>
-                          <span className="text-[10px] text-gray-400 block">{group.description}</span>
+                          <span className="text-[12.5px] font-bold text-gray-800 tracking-wide block">{group.category}</span>
+                          <span className="text-[11.5px] text-gray-400 block">{group.description}</span>
                         </div>
                         <div className="space-y-0.5">
                           {group.statuses.map(s => {
@@ -501,7 +501,7 @@ export default function LeadsFilterDropdowns({
                   <div>
                     {/* Quick Filter: Violations */}
                     <div className="p-1.5 mb-1.5 border border-red-100 rounded-lg bg-red-50/70">
-                      <label className="flex items-center text-[12px] font-bold text-red-900 cursor-pointer hover:bg-red-100/70 px-2 py-1 rounded transition-colors">
+                      <label className="flex items-center text-[13.5px] font-bold text-red-900 cursor-pointer hover:bg-red-100/70 px-2 py-1 rounded transition-colors">
                         <input 
                           type="checkbox" 
                           checked={isViolations}
@@ -517,7 +517,7 @@ export default function LeadsFilterDropdowns({
 
                     {/* Quick Filter: Auto Follow-up */}
                     <div className="p-1.5 mb-2 border border-amber-100 rounded-lg bg-amber-50/70">
-                      <label className="flex items-center text-[12px] font-bold text-amber-900 cursor-pointer hover:bg-amber-100/70 px-2 py-1 rounded transition-colors">
+                      <label className="flex items-center text-[13.5px] font-bold text-amber-900 cursor-pointer hover:bg-amber-100/70 px-2 py-1 rounded transition-colors">
                         <input 
                           type="checkbox" 
                           checked={isAutoFollowUp}
@@ -536,7 +536,7 @@ export default function LeadsFilterDropdowns({
                         <PhoneCall className="w-3.5 h-3.5 mr-1 text-blue-600" />
                         Call Reachability Status
                       </p>
-                      <p className="text-[11px] text-blue-700 mt-0.5">
+                      <p className="text-[12.5px] text-blue-700 mt-0.5">
                         Updates automatically on every call attempt without overwriting your Pipeline Stage.
                       </p>
                     </div>
@@ -544,9 +544,9 @@ export default function LeadsFilterDropdowns({
                     {/* Call Status Options */}
                     <div className="space-y-0.5">
                       <div className="flex justify-between items-center px-2 py-1">
-                        <span className="text-[10px] uppercase font-bold text-gray-400">All Call Statuses</span>
+                        <span className="text-[11.5px] uppercase font-bold text-gray-400">All Call Statuses</span>
                         {selectedCallStatus.length > 0 && (
-                          <button type="button" onClick={clearCallStatuses} className="text-[11px] text-gray-500 hover:text-gray-800">
+                          <button type="button" onClick={clearCallStatuses} className="text-[12.5px] text-gray-500 hover:text-gray-800">
                             Clear ({selectedCallStatus.length})
                           </button>
                         )}
@@ -554,14 +554,14 @@ export default function LeadsFilterDropdowns({
                       {CALL_STATUS_OPTIONS.map(cs => {
                         const badgeClass = CALL_STATUS_COLORS[cs] ?? "bg-slate-100 text-slate-700";
                         return (
-                          <label key={cs} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
+                          <label key={cs} className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded transition-colors">
                             <input 
                               type="checkbox" 
                               checked={selectedCallStatus.includes(cs)}
                               onChange={() => toggleCallStatus(cs)}
                               className="w-3.5 h-3.5 mr-2.5 border-gray-300 rounded text-blue-600 focus:ring-blue-500" 
                             /> 
-                            <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${badgeClass}`}>{cs}</span>
+                            <span className={`px-2 py-0.5 rounded text-[12.5px] font-semibold ${badgeClass}`}>{cs}</span>
                           </label>
                         );
                       })}
@@ -575,13 +575,13 @@ export default function LeadsFilterDropdowns({
                 {(selectedStatus.length > 0 || selectedCallStatus.length > 0) && (
                   <div className="flex flex-wrap gap-1 max-h-16 overflow-y-auto">
                     {selectedStatus.map(s => (
-                      <span key={`stage-${s}`} className="inline-flex items-center text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">
+                      <span key={`stage-${s}`} className="inline-flex items-center text-[11.5px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">
                         Stage: {s}
                         <button type="button" onClick={() => toggleStatus(s)} className="ml-1 text-purple-600 hover:text-purple-900 font-bold cursor-pointer">×</button>
                       </span>
                     ))}
                     {selectedCallStatus.map(cs => (
-                      <span key={`call-${cs}`} className="inline-flex items-center text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">
+                      <span key={`call-${cs}`} className="inline-flex items-center text-[11.5px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">
                         Call: {cs}
                         <button type="button" onClick={() => toggleCallStatus(cs)} className="ml-1 text-blue-600 hover:text-blue-900 font-bold cursor-pointer">×</button>
                       </span>
@@ -637,7 +637,7 @@ export default function LeadsFilterDropdowns({
                   <div className="text-xs text-gray-500 p-2 text-center">No cities found</div>
                 )}
                 {uniqueCities.map(c => (
-                  <label key={c} className="flex items-center text-[13px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded">
+                  <label key={c} className="flex items-center text-[14.5px] text-gray-700 cursor-pointer hover:bg-gray-50 px-2 py-1.5 rounded">
                     <input 
                       type="checkbox" 
                       checked={selectedCity.includes(c)}
@@ -681,7 +681,7 @@ export default function LeadsFilterDropdowns({
               </div>
               <div className="p-3 space-y-3">
                 <div>
-                  <label className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-1 block">Start Date</label>
+                  <label className="text-[12.5px] font-semibold text-gray-500 uppercase tracking-wide mb-1 block">Start Date</label>
                   <input 
                     type="date" 
                     value={startDate}
@@ -690,7 +690,7 @@ export default function LeadsFilterDropdowns({
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-1 block">End Date</label>
+                  <label className="text-[12.5px] font-semibold text-gray-500 uppercase tracking-wide mb-1 block">End Date</label>
                   <input 
                     type="date" 
                     value={endDate}

@@ -29,7 +29,7 @@ export default function APITemplateManagerPage() {
             
             {/* Steps */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-[15px] font-bold text-gray-800 mb-6">Create Template</h3>
+              <h3 className="text-[16px] font-bold text-gray-800 mb-6">Create Template</h3>
               <div className="flex items-start">
                 <div className="w-8 h-8 rounded-full bg-[#4d3691] text-white flex items-center justify-center font-bold text-sm shrink-0 mr-4">
                   1
@@ -43,7 +43,7 @@ export default function APITemplateManagerPage() {
 
             {/* Need Help Card */}
             <div className="bg-purple-50 rounded-xl p-6">
-              <h3 className="text-[15px] font-bold text-gray-800 mb-2">Need Help?</h3>
+              <h3 className="text-[16px] font-bold text-gray-800 mb-2">Need Help?</h3>
               <p className="text-sm text-gray-600 mb-4 leading-relaxed">
                 Check our documentation for detailed guides on creating templates.
               </p>
@@ -65,17 +65,17 @@ export default function APITemplateManagerPage() {
             </div>
 
             <div className="p-6 flex-1 overflow-y-auto">
-              <h4 className="text-[15px] font-bold text-gray-800 mb-6">Request Information</h4>
+              <h4 className="text-[16px] font-bold text-gray-800 mb-6">Request Information</h4>
               
               <div className="space-y-6">
                 <div>
-                  <label className="block text-[13px] font-semibold text-gray-700 mb-1.5">Template Name <span className="text-red-500">*</span></label>
+                  <label className="block text-[14.5px] font-semibold text-gray-700 mb-1.5">Template Name <span className="text-red-500">*</span></label>
                   <input type="text" placeholder="My Awesome API" className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:border-[#3D2616]" />
                 </div>
 
                 <div className="flex gap-4">
                   <div className="w-1/4">
-                    <label className="block text-[13px] font-semibold text-gray-700 mb-1.5">HTTP Method <span className="text-red-500">*</span></label>
+                    <label className="block text-[14.5px] font-semibold text-gray-700 mb-1.5">HTTP Method <span className="text-red-500">*</span></label>
                     <select className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm bg-white focus:outline-none focus:border-[#3D2616]">
                       <option>POST</option>
                       <option>GET</option>
@@ -85,8 +85,8 @@ export default function APITemplateManagerPage() {
                   </div>
                   <div className="flex-1 relative">
                     <div className="flex justify-between">
-                      <label className="block text-[13px] font-semibold text-gray-700 mb-1.5">API Endpoint URL <span className="text-red-500">*</span></label>
-                      <button className="text-[11px] font-bold text-[#3D2616] border border-purple-200 bg-purple-50 px-2 py-0.5 rounded-sm">Add Variable</button>
+                      <label className="block text-[14.5px] font-semibold text-gray-700 mb-1.5">API Endpoint URL <span className="text-red-500">*</span></label>
+                      <button className="text-[12.5px] font-bold text-[#3D2616] border border-purple-200 bg-purple-50 px-2 py-0.5 rounded-sm">Add Variable</button>
                     </div>
                     <div className="flex items-center">
                       <input type="text" placeholder="https://awesome-api.com/customers/{{lead.id}}" className="flex-1 px-3 py-2 border border-gray-200 rounded-l-md text-sm focus:outline-none focus:border-[#3D2616]" />
@@ -98,7 +98,7 @@ export default function APITemplateManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[13px] font-semibold text-gray-700 mb-1.5">API Timeout (s) <span className="text-red-500">*</span></label>
+                  <label className="block text-[14.5px] font-semibold text-gray-700 mb-1.5">API Timeout (s) <span className="text-red-500">*</span></label>
                   <input type="text" defaultValue="3" className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:border-[#3D2616]" />
                 </div>
 

@@ -255,7 +255,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
             <div>
               <span className="font-bold">Action Required: </span>
               The scheduled date for the visit(s) below has passed. Please confirm if the visit was completed or reschedule.
-              <span className="text-[11px] text-amber-700 block mt-0.5 font-medium">
+              <span className="text-[12.5px] text-amber-700 block mt-0.5 font-medium">
                 (You will be reminded every 20 minutes until completed or rescheduled.)
               </span>
             </div>
@@ -285,7 +285,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-bold text-gray-900 text-sm">{item.leadName}</h3>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full ${
                           item.isPassed ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-purple-50 text-purple-700 border border-purple-200"
                         }`}>
                           {item.isToday ? "Scheduled Today" : `${item.daysPassed} day${item.daysPassed > 1 ? "s" : ""} overdue`}
@@ -311,7 +311,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
                       <span className="text-xs font-bold text-gray-800 block">
                         {item.scheduledDate}
                       </span>
-                      <span className="text-[11px] text-gray-500">
+                      <span className="text-[12.5px] text-gray-500">
                         {item.scheduledTime}
                       </span>
                     </div>
@@ -423,7 +423,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[11px] font-semibold text-gray-600 block mb-0.5">New Visit Date</label>
+                          <label className="text-[12.5px] font-semibold text-gray-600 block mb-0.5">New Visit Date</label>
                           <input
                             type="date"
                             value={state.rescheduleDate || defaultRescheduleDate}
@@ -435,7 +435,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-gray-600 block mb-0.5">New Visit Time</label>
+                          <label className="text-[12.5px] font-semibold text-gray-600 block mb-0.5">New Visit Time</label>
                           <input
                             type="time"
                             value={state.rescheduleTime || "11:00"}
@@ -490,7 +490,7 @@ export default function DailySiteVisitsModal({ tasks = [] }: { tasks?: any[] }) 
 
         {/* Footer */}
         <div className="p-3 sm:p-4 border-t border-gray-100 bg-white flex justify-between items-center shrink-0">
-          <div className="text-[11px] text-gray-400">
+          <div className="text-[12.5px] text-gray-400">
             {passedVisits.length > 0 ? (
               <span className="text-amber-600 font-medium">
                 • {passedVisits.length} pending outcome verification

@@ -63,7 +63,7 @@ const CallHistoryModal = ({ phone, onClose }: { phone: string, onClose: () => vo
            <div className="space-y-3">
              {logs.map(log => (
                <div key={log.id} className="border border-gray-100 p-3 rounded-lg bg-white shadow-sm text-sm">
-                 <div className="flex justify-between text-[11px] text-gray-500 mb-2 pb-2 border-b border-gray-50">
+                 <div className="flex justify-between text-[12.5px] text-gray-500 mb-2 pb-2 border-b border-gray-50">
                    <span className="font-bold text-[#3D2616]">{log.user?.name || "User"}</span>
                    <span>{new Date(log.createdAt).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})}</span>
                  </div>
@@ -434,7 +434,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
               onChange={toggleSelectAll}
               className="rounded border-gray-300 text-[#3D2616] focus:ring-[#3D2616] w-3.5 h-3.5 sm:w-4 sm:h-4" 
             />
-            <span className="bg-gray-100 px-2 py-0.5 rounded text-[11px] sm:text-xs font-semibold flex items-center shrink-0">
+            <span className="bg-gray-100 px-2 py-0.5 rounded text-[12.5px] sm:text-xs font-semibold flex items-center shrink-0">
               {selectedLeads.length > 0 ? `${selectedLeads.length} selected` : `1-${filteredLeads.length} of ${totalLeads}`}
             </span>
           </div>
@@ -449,7 +449,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
             {showColMenu && (
               <div className="absolute left-0 mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-xl z-50 p-2">
                 <div className="text-xs font-semibold text-gray-700 px-2 pt-1">Customise view ({visibleCols.length}/12)</div>
-                <div className="text-[10px] text-gray-400 px-2 pb-2">Select at max 12 fields</div>
+                <div className="text-[11.5px] text-gray-400 px-2 pb-2">Select at max 12 fields</div>
                 <div className="px-2 mb-2">
                    <input type="text" placeholder="Search fields" className="w-full border border-gray-200 rounded px-2 py-1 text-xs outline-none" />
                 </div>
@@ -573,7 +573,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                   href={`/leads/${lead.id}`}
                   className="flex-1 min-w-0 cursor-pointer block"
                 >
-                  <div className="font-bold text-gray-900 text-[14px] truncate flex items-center justify-between">
+                  <div className="font-bold text-gray-900 text-[15.5px] truncate flex items-center justify-between">
                     <span>{lead.name}</span>
                     <span className="text-gray-400 text-xs font-normal">›</span>
                   </div>
@@ -592,10 +592,10 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       const effCall = getEffectiveCallStatus(lead);
                       return (
                         <>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${LEAD_STATUS_COLORS[effStage] ?? "bg-gray-100 text-gray-700"}`}>
+                          <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full ${LEAD_STATUS_COLORS[effStage] ?? "bg-gray-100 text-gray-700"}`}>
                             {effStage}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${CALL_STATUS_COLORS[effCall] ?? "bg-slate-100 text-slate-600"}`}>
+                          <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${CALL_STATUS_COLORS[effCall] ?? "bg-slate-100 text-slate-600"}`}>
                             <PhoneCall className="w-2.5 h-2.5" />
                             {effCall}
                           </span>
@@ -626,7 +626,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       if (hasViolation) {
                         return (
                           <span 
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-800 border border-red-200 inline-flex items-center shadow-2xs"
+                            className="text-[11.5px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-800 border border-red-200 inline-flex items-center shadow-2xs"
                             title={violationTooltip}
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse mr-1 shrink-0" />
@@ -642,7 +642,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       if (isAutoFollowUp) {
                         return (
                           <span 
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center shadow-2xs"
+                            className="text-[11.5px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center shadow-2xs"
                             title="Lead remained in 'RNR' for >24 hours"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1 shrink-0" />
@@ -662,7 +662,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       }
                       return (
                         <span 
-                          className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 truncate max-w-[200px]"
+                          className="text-[11.5px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 truncate max-w-[200px]"
                           title={reason}
                         >
                           💬 {reason}
@@ -670,7 +670,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       );
                     })()}
                     {lead.source && (
-                      <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                      <span className={`text-[11.5px] font-medium px-2 py-0.5 rounded-full ${
                         lead.source.toLowerCase().includes('whatsapp') ? 'bg-green-100 text-green-800' :
                         lead.source.toLowerCase().includes('facebook') ? 'bg-blue-100 text-blue-800' :
                         'bg-gray-100 text-gray-700'
@@ -679,7 +679,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       </span>
                     )}
                     {lead.city && (
-                      <span className="text-[10px] text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-full truncate max-w-[100px]">
+                      <span className="text-[11.5px] text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-full truncate max-w-[100px]">
                         📍 {lead.city}
                       </span>
                     )}
@@ -718,34 +718,34 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                 </th>
                 {columnOrder.filter(id => isCol(id)).map(colId => {
                   switch(colId) {
-                    case 'name': return <React.Fragment key="name"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Name</th></React.Fragment>;
-                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Pipeline Stage</th></React.Fragment>;
-                    case 'callStatus': return <React.Fragment key="callStatus"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Call Status</th></React.Fragment>;
-                    case 'followUpReason': return <React.Fragment key="followUpReason"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Follow-up Reason</th></React.Fragment>;
-                    case 'tag': return <React.Fragment key="tag"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Tag</th></React.Fragment>;
-                    case 'leadSource': return <React.Fragment key="leadSource"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Lead Source</th></React.Fragment>;
-                    case 'approximateBudget': return <React.Fragment key="approximateBudget"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Approximate Budget</th></React.Fragment>;
-                    case 'assignee': return <React.Fragment key="assignee"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Assignee</th></React.Fragment>;
-                    case 'capturedOn': return <React.Fragment key="capturedOn"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Captured On ⇕</th></React.Fragment>;
-                    case 'city': return <React.Fragment key="city"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">City</th></React.Fragment>;
-                                        case 'siteVisitDate': return <React.Fragment key="siteVisitDate"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Site Visit Date ⇕</th></React.Fragment>;
-                    case 'email': return <React.Fragment key="email"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Email</th></React.Fragment>;
-                    case 'typeOfSpace': return <React.Fragment key="typeOfSpace"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Type of space</th></React.Fragment>;
-                    case 'facebookAd': return <React.Fragment key="facebookAd"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Ad</th></React.Fragment>;
-                    case 'facebookCampaign': return <React.Fragment key="facebookCampaign"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Campaign</th></React.Fragment>;
-                    case 'phone': return <React.Fragment key="phone"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Phone</th></React.Fragment>;
-                    case 'alternatePhone': return <React.Fragment key="alternatePhone"><th className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Alternate Phone</th></React.Fragment>;
+                    case 'name': return <React.Fragment key="name"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Name</th></React.Fragment>;
+                    case 'status': return <React.Fragment key="status"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Pipeline Stage</th></React.Fragment>;
+                    case 'callStatus': return <React.Fragment key="callStatus"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Call Status</th></React.Fragment>;
+                    case 'followUpReason': return <React.Fragment key="followUpReason"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Follow-up Reason</th></React.Fragment>;
+                    case 'tag': return <React.Fragment key="tag"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Tag</th></React.Fragment>;
+                    case 'leadSource': return <React.Fragment key="leadSource"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Lead Source</th></React.Fragment>;
+                    case 'approximateBudget': return <React.Fragment key="approximateBudget"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Approximate Budget</th></React.Fragment>;
+                    case 'assignee': return <React.Fragment key="assignee"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Assignee</th></React.Fragment>;
+                    case 'capturedOn': return <React.Fragment key="capturedOn"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Captured On ⇕</th></React.Fragment>;
+                    case 'city': return <React.Fragment key="city"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">City</th></React.Fragment>;
+                                        case 'siteVisitDate': return <React.Fragment key="siteVisitDate"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Site Visit Date ⇕</th></React.Fragment>;
+                    case 'email': return <React.Fragment key="email"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Email</th></React.Fragment>;
+                    case 'typeOfSpace': return <React.Fragment key="typeOfSpace"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Type of space</th></React.Fragment>;
+                    case 'facebookAd': return <React.Fragment key="facebookAd"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Ad</th></React.Fragment>;
+                    case 'facebookCampaign': return <React.Fragment key="facebookCampaign"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Facebook Campaign</th></React.Fragment>;
+                    case 'phone': return <React.Fragment key="phone"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Phone</th></React.Fragment>;
+                    case 'alternatePhone': return <React.Fragment key="alternatePhone"><th className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">Alternate Phone</th></React.Fragment>;
                     default: 
                       if (colId.startsWith('custom_')) {
                         const col = allColumns.find(c => c.id === colId);
-                        return <th key={colId} className="px-4 py-3 text-left text-[12px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">{col?.label}</th>;
+                        return <th key={colId} className="px-4 py-3 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)] border-r border-[var(--st-line)]">{col?.label}</th>;
                       }
                       return null;
                   }
                 })}
               </tr>
             </thead>
-          <tbody className="bg-[var(--st-field)] divide-y divide-[var(--st-line)] text-[14px]">
+          <tbody className="bg-[var(--st-field)] divide-y divide-[var(--st-line)] text-[15.5px]">
             {filteredLeads.map((lead) => (
               <tr key={lead.id} className={`hover:bg-[var(--st-paper)] transition-colors ${selectedLeads.includes(lead.id) ? 'bg-[var(--st-stone)]' : ''}`}>
                   <td className="px-4 py-2.5">
@@ -770,7 +770,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                       case 'status': {
                         const effStage = getEffectivePipelineStage(lead);
                         return <React.Fragment key="status"><td className="px-4 py-2.5 whitespace-nowrap border-r border-[var(--st-line)]">
-                    <span className={`inline-flex px-2.5 py-0.5 rounded-chip text-[12px] font-semibold ${LEAD_STATUS_COLORS[effStage] ?? "bg-[var(--st-stone)] text-[var(--st-ink)]"}`}>
+                    <span className={`inline-flex px-2.5 py-0.5 rounded-chip text-[13.5px] font-semibold ${LEAD_STATUS_COLORS[effStage] ?? "bg-[var(--st-stone)] text-[var(--st-ink)]"}`}>
                       {effStage}
                     </span>
                   </td></React.Fragment>;
@@ -934,7 +934,7 @@ export default function LeadsTableClient({ leads, totalLeads, customTags = [], i
                     <div className="flex items-center">
                     {lead.assignedTo ? (
                       <>
-                        <span className="w-6 h-6 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center mr-2 text-[10px] uppercase">
+                        <span className="w-6 h-6 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center mr-2 text-[11.5px] uppercase">
                           {lead.assignedTo.name.substring(0, 2)}
                         </span>
                         {lead.assignedTo.name}

@@ -135,20 +135,20 @@ export default function ReportDownloadClient() {
 
       {/* Tabs */}
       <div className="px-2 border-b border-gray-100 shrink-0 overflow-x-auto flex relative hide-scrollbar">
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-[#3D2616] border-b-2 border-[#3D2616]">All</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Leads</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Tasks</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Leaderboard</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Calls</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Sales</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Action</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Salesform</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Bulk Edit</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Excel Bulk Edit</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Bulk cancel tasks</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Bulk Delete</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">Bulk User Upload</button>
-        <button className="whitespace-nowrap px-4 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700 flex items-center">Users export <ChevronRight className="w-3 h-3 ml-1" /></button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-[#3D2616] border-b-2 border-[#3D2616]">All</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Leads</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Tasks</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Leaderboard</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Calls</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Sales</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Action</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Salesform</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Bulk Edit</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Excel Bulk Edit</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Bulk cancel tasks</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Bulk Delete</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">Bulk User Upload</button>
+        <button className="whitespace-nowrap px-4 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700 flex items-center">Users export <ChevronRight className="w-3 h-3 ml-1" /></button>
       </div>
 
       {/* Table */}
@@ -171,10 +171,10 @@ export default function ReportDownloadClient() {
                   <div className="flex items-start">
                     <FileSpreadsheet className="w-4 h-4 text-green-600 mr-3 mt-0.5 shrink-0" />
                     <div>
-                      <div className="text-[13px] font-medium text-[#3D2616] cursor-pointer hover:underline truncate max-w-[280px]">
+                      <div className="text-[14.5px] font-medium text-[#3D2616] cursor-pointer hover:underline truncate max-w-[280px]">
                         {report.name}
                       </div>
-                      <div className="text-[11px] text-gray-400 mt-0.5">Size: {report.size}</div>
+                      <div className="text-[12.5px] text-gray-400 mt-0.5">Size: {report.size}</div>
                     </div>
                   </div>
                 </td>
@@ -182,19 +182,19 @@ export default function ReportDownloadClient() {
                   <Filter className="w-4 h-4 text-gray-400" />
                 </td>
                 <td className="px-4 md:px-6 py-3">
-                  <span className="bg-green-50 text-green-600 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">
+                  <span className="bg-green-50 text-green-600 font-bold px-2 py-0.5 rounded text-[11.5px] uppercase tracking-wider">
                     Completed
                   </span>
                 </td>
-                <td className="px-4 md:px-6 py-3 text-[13px] text-gray-700 font-medium whitespace-nowrap">
+                <td className="px-4 md:px-6 py-3 text-[14.5px] text-gray-700 font-medium whitespace-nowrap">
                   {report.date}
                 </td>
                 <td className="px-4 md:px-6 py-3">
                   <div className="flex items-center">
-                    <div className="w-5 h-5 rounded-full bg-purple-100 text-[#3D2616] flex items-center justify-center text-[9px] font-bold mr-2">
+                    <div className="w-5 h-5 rounded-full bg-purple-100 text-[#3D2616] flex items-center justify-center text-[10.5px] font-bold mr-2">
                       SI
                     </div>
-                    <span className="text-[13px] text-gray-600">Stelar Interiors</span>
+                    <span className="text-[14.5px] text-gray-600">Stelar Interiors</span>
                   </div>
                 </td>
                 <td className="px-4 md:px-6 py-3 text-center">
@@ -214,7 +214,7 @@ export default function ReportDownloadClient() {
 
       {/* Pagination Footer */}
       <div className="h-12 border-t border-gray-100 flex items-center justify-between px-4 md:px-6 bg-white shrink-0">
-        <div className="text-[11px] font-bold text-gray-500">1-15 of 15</div>
+        <div className="text-[12.5px] font-bold text-gray-500">1-15 of 15</div>
         <div className="flex items-center space-x-1">
           <button className="text-gray-400 hover:text-gray-600 p-1"><ChevronRight className="w-4 h-4 rotate-180" /></button>
           <button className="w-6 h-6 rounded bg-[#4d3691] text-white text-xs font-bold flex items-center justify-center">1</button>

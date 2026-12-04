@@ -147,6 +147,14 @@ const config: Config = {
         display: ['var(--font-urbanist)', '"Urbanist"', '"Segoe UI"', 'system-ui', 'sans-serif'],
         ml: ['var(--font-manjari)', '"Manjari"', '"Noto Sans Malayalam"', 'sans-serif'],
       },
+      fontSize: {
+        xs: ["0.8125rem", { lineHeight: "1.4" }],     // 13px
+        sm: ["0.9375rem", { lineHeight: "1.48" }],    // 15px
+        base: ["1.0625rem", { lineHeight: "1.55" }],  // 17px
+        lg: ["1.1875rem", { lineHeight: "1.5" }],     // 19px
+        xl: ["1.375rem", { lineHeight: "1.35" }],     // 22px
+        "2xl": ["1.75rem", { lineHeight: "1.2" }],    // 28px
+      },
       borderRadius: {
         checkbox: "4px",
         chip: "6px",

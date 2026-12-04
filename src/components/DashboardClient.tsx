@@ -206,7 +206,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
             <h1 className="text-[28px] sm:text-[32px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em] flex items-center gap-2">
               Caller daily workdesk
             </h1>
-            <p className="text-[14px] text-[var(--st-ink-2)] mt-1">
+            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1">
               Complete your daily call tasks. Carried-over and scheduled tasks appear in your Today&apos;s tasks queue.
             </p>
           </div>
@@ -215,18 +215,18 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
         {/* Quick KPI Strip · Figure Cards (Sheet K-01) */}
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           <div id="tour-calls-stat" className="bg-[var(--st-field)] p-3.5 sm:p-5 rounded-lgctl border-[1.5px] border-[var(--st-line)] flex flex-col justify-between">
-            <div className="text-[12px] sm:text-[13px] font-semibold text-[var(--st-ink-2)]">Calls today</div>
+            <div className="text-[13.5px] sm:text-[14.5px] font-semibold text-[var(--st-ink-2)]">Calls today</div>
             <div className="text-[24px] sm:text-[34px] leading-none font-bold text-[var(--st-walnut)] mt-2 tabular-nums">{myActivity?.calls || 0}</div>
-            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--st-ink-2)] mt-2">
+            <div className="hidden sm:flex items-center gap-1.5 text-[13.5px] text-[var(--st-ink-2)] mt-2">
               <PhoneCall className="w-3.5 h-3.5 text-[var(--st-walnut)]" />
               <span>Logged conversations</span>
             </div>
           </div>
 
           <div className="bg-[var(--st-field)] p-3.5 sm:p-5 rounded-lgctl border-[1.5px] border-[var(--st-line)] flex flex-col justify-between">
-            <div className="text-[12px] sm:text-[13px] font-semibold text-[var(--st-ink-2)]">Talk time</div>
+            <div className="text-[13.5px] sm:text-[14.5px] font-semibold text-[var(--st-ink-2)]">Talk time</div>
             <div className="text-[24px] sm:text-[34px] leading-none font-bold text-[var(--st-ink)] mt-2 tabular-nums">{myActivity?.duration || "0s"}</div>
-            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--st-ink-2)] mt-2">
+            <div className="hidden sm:flex items-center gap-1.5 text-[13.5px] text-[var(--st-ink-2)] mt-2">
               <Clock className="w-3.5 h-3.5 text-[var(--st-ink-2)]" />
               <span>Total duration</span>
             </div>
@@ -234,9 +234,9 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
 
           {/* Single Walnut attention card per screen (Sheet K-01) */}
           <div id="tour-today-stat" className="bg-[var(--st-walnut)] text-[var(--st-paper)] p-3.5 sm:p-5 rounded-lgctl border-[1.5px] border-[var(--st-walnut-press)] flex flex-col justify-between st-dark">
-            <div className="text-[12px] sm:text-[13px] font-semibold text-[var(--st-stone-2)]">Due tasks</div>
+            <div className="text-[13.5px] sm:text-[14.5px] font-semibold text-[var(--st-stone-2)]">Due tasks</div>
             <div className="text-[24px] sm:text-[34px] leading-none font-bold text-[var(--st-paper)] mt-2 tabular-nums">{todayTasks.length}</div>
-            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--st-stone-2)] mt-2">
+            <div className="hidden sm:flex items-center gap-1.5 text-[13.5px] text-[var(--st-stone-2)] mt-2">
               <span className="w-2 h-2 rounded-full bg-[var(--st-saffron)]" />
               <span>Requires action today</span>
             </div>
@@ -252,14 +252,14 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
               <button
                 id="tour-today-tab"
                 onClick={() => setCallerTaskTab("TODAY")}
-                className={`py-3 text-[14px] transition-colors flex items-center gap-2 border-b-2 -mb-[1px] ${
+                className={`py-3 text-[15.5px] transition-colors flex items-center gap-2 border-b-2 -mb-[1px] ${
                   callerTaskTab === "TODAY" 
                     ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" 
                     : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
                 <span>Today&apos;s tasks</span>
-                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                <span className={`text-[12.5px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
                   callerTaskTab === "TODAY" ? "bg-[var(--st-walnut)] text-[var(--st-paper)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
                 }`}>
                   {todayTasks.length}
@@ -268,14 +268,14 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
 
               <button
                 onClick={() => setCallerTaskTab("UPCOMING")}
-                className={`py-3 text-[14px] transition-colors flex items-center gap-2 border-b-2 -mb-[1px] ${
+                className={`py-3 text-[15.5px] transition-colors flex items-center gap-2 border-b-2 -mb-[1px] ${
                   callerTaskTab === "UPCOMING" 
                     ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" 
                     : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
                 <span>Upcoming</span>
-                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                <span className={`text-[12.5px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
                   callerTaskTab === "UPCOMING" ? "bg-[var(--st-walnut)] text-[var(--st-paper)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
                 }`}>
                   {upcomingTasks.length}
@@ -283,7 +283,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
               </button>
             </div>
 
-            <div className="text-[12px] text-[var(--st-ink-2)] font-medium pb-2">
+            <div className="text-[13.5px] text-[var(--st-ink-2)] font-medium pb-2">
               Showing <strong className="text-[var(--st-ink)] tabular-nums">{activeList.length}</strong> client{activeList.length !== 1 ? "s" : ""}
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
               <div className="py-16 text-center text-[var(--st-ink-2)] flex flex-col items-center justify-center">
                 <CheckCircle2 className="w-11 h-11 text-[var(--st-success)] mb-3" strokeWidth={1.5} />
                 <h4 className="text-[16px] font-bold text-[var(--st-ink)]">All clear in this queue</h4>
-                <p className="text-[13px] text-[var(--st-ink-2)] mt-1 max-w-sm">
+                <p className="text-[14.5px] text-[var(--st-ink-2)] mt-1 max-w-sm">
                   {callerTaskTab === "TODAY" 
                     ? "You have completed all scheduled tasks for today." 
                     : "No leads due for automatic follow-up within 24 hours or scheduled upcoming."}
@@ -326,22 +326,22 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <Link 
                           href={`/leads/${lead.id}`} 
-                          className="font-bold text-[15px] text-[var(--st-ink)] hover:text-[var(--st-walnut)] truncate underline decoration-[var(--st-line-strong)] decoration-1 underline-offset-4"
+                          className="font-bold text-[16px] text-[var(--st-ink)] hover:text-[var(--st-walnut)] truncate underline decoration-[var(--st-line-strong)] decoration-1 underline-offset-4"
                         >
                           {lead.name}
                         </Link>
-                        <span className="text-[13px] font-semibold text-[var(--st-ink-2)] tabular-nums">
+                        <span className="text-[14.5px] font-semibold text-[var(--st-ink-2)] tabular-nums">
                           {lead.phone || "--"}
                         </span>
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-chip bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)]">
+                        <span className="text-[12.5px] font-semibold px-2 py-0.5 rounded-chip bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)]">
                           {lead.status || "Fresh"}
                         </span>
                       </div>
 
                       {/* Scheduled Time & Task Type */}
-                      <div className="text-[13px] text-[var(--st-ink-2)] mt-1.5 flex flex-wrap items-center gap-3">
+                      <div className="text-[14.5px] text-[var(--st-ink-2)] mt-1.5 flex flex-wrap items-center gap-3">
                         {lead.isAutoFollowUp ? (
-                          <span suppressHydrationWarning className="flex items-center gap-1.5 font-semibold text-[var(--st-ink)] bg-[var(--st-warning-bg)] border border-[#8A5A00]/20 px-2.5 py-0.5 rounded-chip text-[12px] tabular-nums">
+                          <span suppressHydrationWarning className="flex items-center gap-1.5 font-semibold text-[var(--st-ink)] bg-[var(--st-warning-bg)] border border-[#8A5A00]/20 px-2.5 py-0.5 rounded-chip text-[13.5px] tabular-nums">
                             <Clock className="w-3.5 h-3.5 text-[var(--st-warning)] shrink-0" />
                             Auto changes to Follow-up in {lead.timeRemainingLabel} ({lead.autoDueDateStr})
                           </span>
@@ -451,7 +451,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
           <h1 className="text-[22px] sm:text-[26px] font-bold text-[var(--st-ink)] tracking-[-0.01em] leading-tight">
             Admin dashboard
           </h1>
-          <p className="text-[13px] text-[var(--st-ink-2)] mt-0.5">
+          <p className="text-[14.5px] text-[var(--st-ink-2)] mt-0.5">
             Pipeline overview, field site visits, and team activity
           </p>
         </div>
@@ -467,7 +467,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
           <div className="relative">
             <button
               onClick={() => setShowReportDropdown(!showReportDropdown)}
-              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-smctl border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-field)] hover:border-[var(--st-walnut)] text-[var(--st-walnut)] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-smctl border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-field)] hover:border-[var(--st-walnut)] text-[var(--st-walnut)] text-[14.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
               title="Download Detailed Weekly & Monthly Reports"
             >
               <Download className="w-3.5 h-3.5 shrink-0" /> 
@@ -477,7 +477,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
 
             {showReportDropdown && (
               <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 p-2 text-xs animate-in fade-in zoom-in-95 duration-100">
-                <div className="px-2.5 py-1.5 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 py-1.5 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   Detailed CRM Reports (Excel)
                 </div>
                 <button
@@ -501,7 +501,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                     )}
                     Weekly Report (Detailed)
                   </span>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-black">.xlsx</span>
+                  <span className="text-[11.5px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-black">.xlsx</span>
                 </button>
 
                 <button
@@ -525,11 +525,11 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                     )}
                     Monthly Report (Detailed)
                   </span>
-                  <span className="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-black">.xlsx</span>
+                  <span className="text-[11.5px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-black">.xlsx</span>
                 </button>
 
                 <div className="border-t border-gray-100 my-1.5" />
-                <div className="px-2.5 py-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 py-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   CSV Formats
                 </div>
                 <button
@@ -543,10 +543,10 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                     }
                   }}
                   disabled={downloadingReport !== null}
-                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[11px] cursor-pointer"
+                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[12.5px] cursor-pointer"
                 >
                   <span>Weekly Report (Detailed CSV)</span>
-                  <span className="text-[10px] text-gray-400 font-mono">.csv</span>
+                  <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
                 </button>
                 <button
                   onClick={async () => {
@@ -559,10 +559,10 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                     }
                   }}
                   disabled={downloadingReport !== null}
-                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[11px] cursor-pointer"
+                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[12.5px] cursor-pointer"
                 >
                   <span>Monthly Report (Detailed CSV)</span>
-                  <span className="text-[10px] text-gray-400 font-mono">.csv</span>
+                  <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
                 </button>
               </div>
             )}
@@ -574,29 +574,29 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
         {/* Active Team Tasks Overview */}
         <div className="st-card overflow-hidden col-span-1 md:col-span-3">
           <div className="p-4 sm:px-5 border-b border-[var(--st-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-            <div className="text-[15px] font-bold text-[var(--st-ink)] flex items-center">
+            <div className="text-[16px] font-bold text-[var(--st-ink)] flex items-center">
               <CheckCircle className="w-4 h-4 mr-2 text-[var(--st-walnut)] shrink-0" strokeWidth={1.6} />
               <span>Team pipeline overview (active caller tasks)</span>
             </div>
-            <div className="text-[12px] text-[var(--st-ink-2)]">
+            <div className="text-[13.5px] text-[var(--st-ink-2)]">
               Only showing active stages (Follow Up, Negotiation, etc.)
             </div>
           </div>
           <div className="p-0 max-h-[400px] overflow-y-auto overflow-x-hidden">
             {(() => {
               const activeTeamTasks = allLeads.filter(l => !['JUNK', 'LOST', 'NOT_INTERESTED', 'WON'].includes(l.status || 'NEW'));
-              if (activeTeamTasks.length === 0) return <div className="p-8 text-center text-[var(--st-ink-2)] text-[14px] font-semibold">No active tasks in the pipeline.</div>;
+              if (activeTeamTasks.length === 0) return <div className="p-8 text-center text-[var(--st-ink-2)] text-[15.5px] font-semibold">No active tasks in the pipeline.</div>;
               return (
                 <div className="divide-y divide-[var(--st-line)]">
                   {activeTeamTasks.map((lead: any) => (
                     <div key={lead.id} className="p-3.5 px-4 sm:px-5 flex items-center justify-between hover:bg-[var(--st-paper)] transition-colors gap-3">
                       <div className="min-w-0 flex-1 pr-2">
-                        <div className="font-bold text-[14px] text-[var(--st-ink)] truncate">{lead.name}</div>
-                        <div className="text-[12px] text-[var(--st-ink-2)] mt-1 flex items-center gap-2 flex-wrap">
-                          <span className="inline-block px-2 py-0.5 rounded-chip text-[var(--st-walnut)] bg-[var(--st-stone)] font-semibold border border-[var(--st-line)] text-[11px]">
+                        <div className="font-bold text-[15.5px] text-[var(--st-ink)] truncate">{lead.name}</div>
+                        <div className="text-[13.5px] text-[var(--st-ink-2)] mt-1 flex items-center gap-2 flex-wrap">
+                          <span className="inline-block px-2 py-0.5 rounded-chip text-[var(--st-walnut)] bg-[var(--st-stone)] font-semibold border border-[var(--st-line)] text-[12.5px]">
                             {lead.status || 'Fresh'}
                           </span>
-                          <span className="text-[var(--st-ink-2)] font-medium flex items-center text-[12px]">
+                          <span className="text-[var(--st-ink-2)] font-medium flex items-center text-[13.5px]">
                             <User className="w-3.5 h-3.5 mr-1 shrink-0" strokeWidth={1.6} />
                             {lead.assignedTo?.name || 'Unassigned'}
                           </span>
@@ -619,11 +619,11 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
         {/* Site Visit Schedules */}
         <div className="st-card overflow-hidden col-span-1 md:col-span-3">
           <div className="p-4 sm:px-5 border-b border-[var(--st-line)] flex items-center justify-between">
-            <div className="text-[15px] font-bold text-[var(--st-ink)] flex items-center">
+            <div className="text-[16px] font-bold text-[var(--st-ink)] flex items-center">
               <MapPin className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} />
               Site visit overview (field team tasks)
             </div>
-            <Link href="/site-visits" className="ub sec text-[13px] min-h-[36px]">View all</Link>
+            <Link href="/site-visits" className="ub sec text-[14.5px] min-h-[36px]">View all</Link>
           </div>
           <div className="p-4 space-y-4 max-h-[600px] overflow-y-auto bg-[var(--st-paper)] grid grid-cols-1 md:grid-cols-2 gap-4">
             {scheduledLeads && scheduledLeads.length > 0 ? (
@@ -632,7 +632,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
               ))
             ) : (
               <div className="text-center py-10 bg-[var(--st-field)] rounded-lgctl border border-dashed border-[var(--st-line-strong)] col-span-1 md:col-span-2">
-                <p className="text-[var(--st-ink-2)] text-[13px]">No site visits scheduled</p>
+                <p className="text-[var(--st-ink-2)] text-[14.5px]">No site visits scheduled</p>
               </div>
             )}
           </div>
@@ -641,13 +641,13 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
         {/* Team Activity & Performance */}
         <div className="st-card overflow-hidden col-span-1 md:col-span-3">
           <div className="p-4 sm:px-5 border-b border-[var(--st-line)] flex items-center justify-between">
-            <div className="text-[15px] font-bold text-[var(--st-ink)]">Activity &amp; performance</div>
+            <div className="text-[16px] font-bold text-[var(--st-ink)]">Activity &amp; performance</div>
           </div>
           
           <div className="p-4 sm:px-5">
             {teamActivity.length > 0 ? (
               <div className="overflow-x-auto">
-                <div className="flex text-[12px] font-semibold text-[var(--st-ink-2)] pb-3 border-b border-[var(--st-line)]">
+                <div className="flex text-[13.5px] font-semibold text-[var(--st-ink-2)] pb-3 border-b border-[var(--st-line)]">
                   <div className="flex-1">Team member</div>
                   <div className="w-20 text-center">Calls</div>
                   <div className="w-24 text-center">Duration</div>
@@ -655,9 +655,9 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                 </div>
                 <div className="divide-y divide-[var(--st-line)]">
                   {teamActivity.map(m => (
-                    <div key={m.name} className="flex py-3 items-center text-[14px]">
+                    <div key={m.name} className="flex py-3 items-center text-[15.5px]">
                       <div className="flex-1 flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)] font-bold flex items-center justify-center text-[12px]">
+                        <div className="w-8 h-8 rounded-full bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)] font-bold flex items-center justify-center text-[13.5px]">
                           {m.initials}
                         </div>
                         <span className="font-semibold text-[var(--st-ink)]">{m.name}</span>
@@ -667,7 +667,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                       <div className="w-28 text-center">
                         <button
                           onClick={() => setSelectedUserReport(m.name)}
-                          className="ub sec text-[13px] min-h-[36px]"
+                          className="ub sec text-[14.5px] min-h-[36px]"
                         >
                           View report
                         </button>
@@ -677,7 +677,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
                 </div>
               </div>
             ) : (
-              <div className="text-center text-[var(--st-ink-2)] py-4 text-[14px]">No activity recorded yet.</div>
+              <div className="text-center text-[var(--st-ink-2)] py-4 text-[15.5px]">No activity recorded yet.</div>
             )}
           </div>
         </div>
@@ -706,9 +706,9 @@ function HotLeadsWidget({ hotLeads }: { hotLeads: (Lead & { computedScore?: numb
       <div className="p-4 border-b border-orange-100 flex items-center justify-between bg-white/50 backdrop-blur-sm">
         <div className="flex items-center space-x-2">
           <TrendingUp className="w-4 h-4 text-orange-600" />
-          <div className="text-[13px] font-bold text-gray-800">Hot Leads (AI Top Picks)</div>
+          <div className="text-[14.5px] font-bold text-gray-800">Hot Leads (AI Top Picks)</div>
         </div>
-        <Link href="/leads" className="text-[11px] text-orange-600 font-bold hover:underline">View All &rarr;</Link>
+        <Link href="/leads" className="text-[12.5px] text-orange-600 font-bold hover:underline">View All &rarr;</Link>
       </div>
       <div className="divide-y divide-orange-100/50 overflow-y-auto flex-1">
         {hotLeads.length === 0 ? (
@@ -717,13 +717,13 @@ function HotLeadsWidget({ hotLeads }: { hotLeads: (Lead & { computedScore?: numb
           hotLeads.map(lead => (
             <div key={lead.id} className="px-4 py-3 flex items-center justify-between hover:bg-orange-100/50 transition-colors">
               <div className="min-w-0 flex-1 mr-2">
-                <Link href={`/leads/${lead.id}`} className="text-[13px] font-semibold text-gray-900 hover:text-orange-700 cursor-pointer hover:underline truncate block">
+                <Link href={`/leads/${lead.id}`} className="text-[14.5px] font-semibold text-gray-900 hover:text-orange-700 cursor-pointer hover:underline truncate block">
                   {lead.name}
                 </Link>
-                <div className="text-[11px] text-gray-500 truncate">{lead.phone ?? "--"} &bull; {lead.status ?? "Fresh"}</div>
+                <div className="text-[12.5px] text-gray-500 truncate">{lead.phone ?? "--"} &bull; {lead.status ?? "Fresh"}</div>
               </div>
               <div className="flex items-center space-x-2 shrink-0">
-                <span className="text-[11px] font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">
+                <span className="text-[12.5px] font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">
                   🔥 Active
                 </span>
               </div>
@@ -782,8 +782,8 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
         <div className="flex items-center">
           <TrendingUp className="w-4 h-4 text-[var(--st-walnut)] mr-2" strokeWidth={1.6} />
           <div>
-            <div className="text-[14px] font-bold text-[var(--st-ink)]">{title}</div>
-            <div className="text-[11px] text-[var(--st-ink-2)] tabular-nums">Total leads: {totalLeads}</div>
+            <div className="text-[15.5px] font-bold text-[var(--st-ink)]">{title}</div>
+            <div className="text-[12.5px] text-[var(--st-ink-2)] tabular-nums">Total leads: {totalLeads}</div>
           </div>
         </div>
 
@@ -791,7 +791,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
         <div className="relative">
           <button
             onClick={() => setDateOpen(!dateOpen)}
-            className="text-[12px] font-semibold text-[var(--st-ink)] flex items-center border-[1.5px] border-[var(--st-line-strong)] rounded-smctl px-3 py-1.5 hover:border-[var(--st-walnut)] transition-colors"
+            className="text-[13.5px] font-semibold text-[var(--st-ink)] flex items-center border-[1.5px] border-[var(--st-line-strong)] rounded-smctl px-3 py-1.5 hover:border-[var(--st-walnut)] transition-colors"
           >
             <Calendar className="w-3.5 h-3.5 mr-1.5 text-[var(--st-walnut)]" /> {dateFilter} <ChevronDown className={`w-3 h-3 ml-1 transition-transform ${dateOpen ? "rotate-180" : ""}`} />
           </button>
@@ -801,7 +801,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
                 <button
                   key={opt}
                   onClick={() => { setDateFilter(opt); setDateOpen(false); }}
-                  className={`w-full text-left px-4 py-2 text-[12px] hover:bg-[var(--st-stone)] hover:text-[var(--st-walnut)] transition-colors flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-2 text-[13.5px] hover:bg-[var(--st-stone)] hover:text-[var(--st-walnut)] transition-colors flex items-center justify-between ${
                     dateFilter === opt ? "text-[var(--st-walnut)] font-bold bg-[var(--st-stone)]" : "text-[var(--st-ink)]"
                   }`}
                 >
@@ -816,7 +816,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
 
       {/* Pipeline Stage vs Call Status Mode Toggle · Hairline Tabs (Sheet J-01) */}
       <div className="px-4 pt-1 border-b border-[var(--st-line)] flex items-center justify-between bg-[var(--st-field)]">
-        <div className="flex items-center gap-5 text-[13px]">
+        <div className="flex items-center gap-5 text-[14.5px]">
           <button
             type="button"
             onClick={() => setStatusMode("stage")}
@@ -836,13 +836,13 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
             Call status
           </button>
         </div>
-        <span className="text-[11px] text-[var(--st-ink-2)] font-medium pb-1">
+        <span className="text-[12.5px] text-[var(--st-ink-2)] font-medium pb-1">
           {statusMode === "stage" ? "Deal milestone stage" : "Call reachability status"}
         </span>
       </div>
 
       {/* Sort Buttons */}
-      <div className="px-4 py-2.5 border-b border-gray-100 flex space-x-1.5 text-[11px]">
+      <div className="px-4 py-2.5 border-b border-gray-100 flex space-x-1.5 text-[12.5px]">
         {([
           { key: "default", label: "Default order" },
           { key: "count-high", label: "High-Low" },
@@ -864,7 +864,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
       </div>
 
       {/* Column Headers */}
-      <div className="px-3 py-2 border-b border-gray-100 flex text-[11px] font-bold text-gray-500">
+      <div className="px-3 py-2 border-b border-gray-100 flex text-[12.5px] font-bold text-gray-500">
         <span className="flex-1">{statusMode === "stage" ? "PIPELINE STAGE" : "CALL STATUS"}</span>
         <span className="w-16 text-center">COUNT</span>
         <span className="w-16 text-center">SHARE</span>
@@ -885,8 +885,8 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
               }}
             >
               <div className={`w-2 h-2 rounded-full mr-2 flex-shrink-0 ${STATUS_BAR_COLORS[i % STATUS_BAR_COLORS.length]}`} />
-              <span className="flex-1 text-[13px] text-gray-700 font-medium">{s.label}</span>
-              <span className="w-16 text-center text-[13px] font-bold text-gray-800">{s.count}</span>
+              <span className="flex-1 text-[14.5px] text-gray-700 font-medium">{s.label}</span>
+              <span className="w-16 text-center text-[14.5px] font-bold text-gray-800">{s.count}</span>
               <div className="w-16 flex items-center">
                 <div
                   className={`h-2 rounded-full transition-all ${STATUS_BAR_COLORS[i % STATUS_BAR_COLORS.length]}`}
@@ -900,7 +900,7 @@ function AllLeadsWidget({ statusBreakdown, totalLeads, title = "All Leads", lead
 
       {/* Footer: selected date label */}
       {dateFilter !== "All Time" && (
-        <div className="px-4 py-2 border-t border-gray-100 text-[10px] text-gray-400 flex items-center">
+        <div className="px-4 py-2 border-t border-gray-100 text-[11.5px] text-gray-400 flex items-center">
           <span className="mr-1">📅</span> Showing: <span className="font-bold text-gray-600 ml-1">{dateFilter}</span>
           <button onClick={() => setDateFilter("All Time")} className="ml-auto text-[#3D2616] hover:underline">Clear</button>
         </div>
@@ -957,13 +957,13 @@ function UserReportModal({ userName, onClose, allLeads, teamActivity }: { userNa
         <div className="p-5 border-b border-[var(--st-line)] bg-[var(--st-field)] flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] font-bold flex items-center justify-center text-[13px]">
+              <div className="w-10 h-10 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] font-bold flex items-center justify-center text-[14.5px]">
                 {userName.split(" ").map((p: string) => p[0]).join("").slice(0, 2).toUpperCase()}
               </div>
               <div>
                 <h2 className="text-[18px] font-bold text-[var(--st-ink)]">{userName}&apos;s report</h2>
-                <p className="text-[12px] text-[var(--st-ink-2)] flex items-center gap-2 mt-0.5 tabular-nums">
-                  <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)] px-2 py-0.5 rounded-chip font-semibold text-[11px]">
+                <p className="text-[13.5px] text-[var(--st-ink-2)] flex items-center gap-2 mt-0.5 tabular-nums">
+                  <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)] px-2 py-0.5 rounded-chip font-semibold text-[12.5px]">
                     {userActivity?.activeMinutes ?? 0}m active today
                   </span>
                   <span>{userActivity?.calls ?? 0} calls</span>
@@ -972,7 +972,7 @@ function UserReportModal({ userName, onClose, allLeads, teamActivity }: { userNa
             </div>
             {activeTab === "overview" && (
               <div className="flex items-center gap-2 mr-10">
-                <button onClick={downloadCSV} className="ub text-[13px] min-h-[38px]">
+                <button onClick={downloadCSV} className="ub text-[14.5px] min-h-[38px]">
                   Download CSV
                 </button>
               </div>
@@ -981,13 +981,13 @@ function UserReportModal({ userName, onClose, allLeads, teamActivity }: { userNa
           <div className="flex gap-5 border-b border-[var(--st-line)] px-1">
             <button 
               onClick={() => setActiveTab("overview")} 
-              className={`px-2 py-2 text-[14px] border-b-2 -mb-[1px] transition-colors ${activeTab === "overview" ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"}`}
+              className={`px-2 py-2 text-[15.5px] border-b-2 -mb-[1px] transition-colors ${activeTab === "overview" ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"}`}
             >
               Overview
             </button>
             <button 
               onClick={() => setActiveTab("logs")} 
-              className={`px-2 py-2 text-[14px] border-b-2 -mb-[1px] transition-colors ${activeTab === "logs" ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"}`}
+              className={`px-2 py-2 text-[15.5px] border-b-2 -mb-[1px] transition-colors ${activeTab === "logs" ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold" : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"}`}
             >
               Activity logs
             </button>

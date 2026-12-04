@@ -80,10 +80,10 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
   return (
     <div className="mb-4">
       {/* Quick Follow-up Section */}
-      <h3 className="text-[13px] font-bold text-gray-700 mb-1.5 flex items-center">
+      <h3 className="text-[14.5px] font-bold text-gray-700 mb-1.5 flex items-center">
         <PhoneCall className="w-4 h-4 mr-2 text-[#3D2616]" /> Quick Follow-up Call
       </h3>
-      <p className="text-[11px] text-gray-500 mb-3 leading-relaxed">
+      <p className="text-[12.5px] text-gray-500 mb-3 leading-relaxed">
         Need to call them back shortly? Tap a preset to schedule an automatic alert and set Call Status to <strong>Follow Up</strong>.
       </p>
 
@@ -133,16 +133,16 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
 
       {/* Custom Follow-up Section */}
       <div className="pt-3 border-t border-gray-100">
-        <h4 className="text-[12px] font-bold text-gray-800 mb-1 flex items-center">
+        <h4 className="text-[13.5px] font-bold text-gray-800 mb-1 flex items-center">
           <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#3D2616]" /> Custom Follow-up
         </h4>
-        <p className="text-[11px] text-gray-500 mb-2.5">
+        <p className="text-[12.5px] text-gray-500 mb-2.5">
           Pick a specific date and time for custom follow-up:
         </p>
 
         <form onSubmit={handleCustomSchedule} className="space-y-2 bg-gray-50/70 p-2.5 rounded-lg border border-gray-200/80">
           <div>
-            <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1">
+            <label className="block text-[11.5px] font-bold text-gray-500 uppercase mb-1">
               Select Date & Time *
             </label>
             <input 
@@ -156,9 +156,9 @@ export default function QuickFollowUp({ leadId }: { leadId: string }) {
           </div>
 
           <div>
-            <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1 flex items-center justify-between">
+            <label className="block text-[11.5px] font-bold text-gray-500 uppercase mb-1 flex items-center justify-between">
               <span>Reason for Follow-up <span className="text-red-500">*</span></span>
-              <span className="text-red-600 text-[10px] font-bold bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
+              <span className="text-red-600 text-[11.5px] font-bold bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
                 * Mandatory
               </span>
             </label>

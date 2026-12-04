@@ -154,7 +154,7 @@ export default function AdminAuditReportClient() {
 
             {showExportMenu && (
               <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-2 text-xs animate-in fade-in zoom-in-95 duration-100">
-                <div className="px-2.5 py-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 py-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   Detailed Excel Reports (.xlsx)
                 </div>
                 <button
@@ -178,7 +178,7 @@ export default function AdminAuditReportClient() {
                     )}
                     Weekly Report (Detailed)
                   </span>
-                  <span className="text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-black">.xlsx</span>
+                  <span className="text-[11.5px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-black">.xlsx</span>
                 </button>
 
                 <button
@@ -202,11 +202,11 @@ export default function AdminAuditReportClient() {
                     )}
                     Monthly Report (Detailed)
                   </span>
-                  <span className="text-[10px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded font-black">.xlsx</span>
+                  <span className="text-[11.5px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded font-black">.xlsx</span>
                 </button>
 
                 <div className="border-t border-gray-100 my-1.5" />
-                <div className="px-2.5 py-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 py-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   CSV Formats (.csv)
                 </div>
                 <button
@@ -220,10 +220,10 @@ export default function AdminAuditReportClient() {
                     }
                   }}
                   disabled={exportingDetailed !== null}
-                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-700 text-[11px] cursor-pointer"
+                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-700 text-[12.5px] cursor-pointer"
                 >
                   <span>Weekly Report (Detailed CSV)</span>
-                  <span className="text-[10px] text-gray-400 font-mono">.csv</span>
+                  <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
                 </button>
                 <button
                   onClick={async () => {
@@ -236,10 +236,10 @@ export default function AdminAuditReportClient() {
                     }
                   }}
                   disabled={exportingDetailed !== null}
-                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-700 text-[11px] cursor-pointer"
+                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-700 text-[12.5px] cursor-pointer"
                 >
                   <span>Monthly Report (Detailed CSV)</span>
-                  <span className="text-[10px] text-gray-400 font-mono">.csv</span>
+                  <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
                 </button>
 
                 <div className="border-t border-gray-100 my-1.5" />
@@ -248,10 +248,10 @@ export default function AdminAuditReportClient() {
                     downloadCSV();
                     setShowExportMenu(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[11px] cursor-pointer"
+                  className="w-full text-left px-3 py-1.5 hover:bg-gray-50 rounded-lg flex items-center justify-between font-medium text-gray-600 text-[12.5px] cursor-pointer"
                 >
                   <span>Audit Quotas Summary Only</span>
-                  <span className="text-[10px] text-gray-400 font-mono">.csv</span>
+                  <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
                 </button>
               </div>
             )}
@@ -271,11 +271,11 @@ export default function AdminAuditReportClient() {
       <div className="p-4 md:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 shrink-0">
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Total Calls Logged</div>
+            <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">Total Calls Logged</div>
             <div className="text-2xl md:text-3xl font-black text-indigo-600 mt-1">
               {loading ? "..." : reportData?.totals?.totalCalls || 0}
             </div>
-            <div className="text-[10px] text-gray-400 font-semibold mt-0.5">{period.toLowerCase()} period</div>
+            <div className="text-[11.5px] text-gray-400 font-semibold mt-0.5">{period.toLowerCase()} period</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
             <PhoneCall className="w-5 h-5" />
@@ -284,11 +284,11 @@ export default function AdminAuditReportClient() {
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Notes & Insights</div>
+            <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">Notes & Insights</div>
             <div className="text-2xl md:text-3xl font-black text-purple-600 mt-1">
               {loading ? "..." : reportData?.totals?.totalNotes || 0}
             </div>
-            <div className="text-[10px] text-gray-400 font-semibold mt-0.5">client interactions</div>
+            <div className="text-[11.5px] text-gray-400 font-semibold mt-0.5">client interactions</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5" />
@@ -297,11 +297,11 @@ export default function AdminAuditReportClient() {
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Site Visits Set</div>
+            <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">Site Visits Set</div>
             <div className="text-2xl md:text-3xl font-black text-orange-600 mt-1">
               {loading ? "..." : reportData?.totals?.totalSiteVisitsScheduled || 0}
             </div>
-            <div className="text-[10px] text-gray-400 font-semibold mt-0.5">field appointments</div>
+            <div className="text-[11.5px] text-gray-400 font-semibold mt-0.5">field appointments</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
             <MapPin className="w-5 h-5" />
@@ -310,11 +310,11 @@ export default function AdminAuditReportClient() {
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Deals Won / Closed</div>
+            <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">Deals Won / Closed</div>
             <div className="text-2xl md:text-3xl font-black text-emerald-600 mt-1">
               {loading ? "..." : reportData?.totals?.totalLeadsWon || 0}
             </div>
-            <div className="text-[10px] text-gray-400 font-semibold mt-0.5">converted into projects</div>
+            <div className="text-[11.5px] text-gray-400 font-semibold mt-0.5">converted into projects</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5" />
@@ -327,7 +327,7 @@ export default function AdminAuditReportClient() {
             : "bg-white border-gray-200"
         }`}>
           <div>
-            <div className={`text-[11px] font-bold uppercase tracking-wider ${
+            <div className={`text-[12.5px] font-bold uppercase tracking-wider ${
               (reportData?.totals?.totalEscalationsCount || 0) > 0 ? "text-red-700" : "text-gray-400"
             }`}>
               Live Escalations
@@ -337,7 +337,7 @@ export default function AdminAuditReportClient() {
             }`}>
               {loading ? "..." : reportData?.totals?.totalEscalationsCount || 0}
             </div>
-            <div className="text-[10px] text-red-500 font-semibold mt-0.5">action breaches</div>
+            <div className="text-[11.5px] text-red-500 font-semibold mt-0.5">action breaches</div>
           </div>
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
             (reportData?.totals?.totalEscalationsCount || 0) > 0 ? "bg-red-100 text-red-600 animate-pulse" : "bg-gray-100 text-gray-400"
@@ -371,7 +371,7 @@ export default function AdminAuditReportClient() {
         >
           <Clock className="w-4 h-4" />
           <span>All User Activity Logs Feed</span>
-          <span className="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.2 rounded-full font-bold">
+          <span className="text-[11.5px] bg-gray-100 text-gray-600 px-1.5 py-0.2 rounded-full font-bold">
             {reportData?.allActivityLogs?.length || 0}
           </span>
         </button>
@@ -387,7 +387,7 @@ export default function AdminAuditReportClient() {
           <ShieldAlert className="w-4 h-4 text-red-500" />
           <span>Detailed Escalations Breakdown</span>
           {(reportData?.totals?.totalEscalationsCount || 0) > 0 && (
-            <span className="text-[10px] bg-red-100 text-red-700 px-2 py-0.2 rounded-full font-extrabold animate-pulse">
+            <span className="text-[11.5px] bg-red-100 text-red-700 px-2 py-0.2 rounded-full font-extrabold animate-pulse">
               {reportData?.totals?.totalEscalationsCount} Pending
             </span>
           )}
@@ -426,7 +426,7 @@ export default function AdminAuditReportClient() {
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-gray-50/80 text-gray-500 font-bold border-b border-gray-100 uppercase tracking-wider text-[10px]">
+                      <thead className="bg-gray-50/80 text-gray-500 font-bold border-b border-gray-100 uppercase tracking-wider text-[11.5px]">
                         <tr>
                           <th className="p-4">Employee</th>
                           <th className="p-4">Role</th>
@@ -449,12 +449,12 @@ export default function AdminAuditReportClient() {
                                 </div>
                                 <div>
                                   <div className="font-bold text-gray-900">{user.name}</div>
-                                  <div className="text-[10px] text-gray-400">{user.email}</div>
+                                  <div className="text-[11.5px] text-gray-400">{user.email}</div>
                                 </div>
                               </div>
                             </td>
                             <td className="p-4">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-gray-100 text-gray-700 border border-gray-200">
+                              <span className="px-2 py-0.5 rounded text-[11.5px] font-extrabold uppercase bg-gray-100 text-gray-700 border border-gray-200">
                                 {user.role}
                               </span>
                             </td>
@@ -560,7 +560,7 @@ export default function AdminAuditReportClient() {
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-bold text-xs text-gray-900">{log.userName}</span>
-                              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-gray-100 text-gray-600 border border-gray-200">
+                              <span className="text-[11.5px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-gray-100 text-gray-600 border border-gray-200">
                                 {log.userRole}
                               </span>
                               <span className="font-bold text-xs text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">
@@ -573,7 +573,7 @@ export default function AdminAuditReportClient() {
                           </div>
                         </div>
 
-                        <span className="text-[11px] font-mono text-gray-400 whitespace-nowrap shrink-0">
+                        <span className="text-[12.5px] font-mono text-gray-400 whitespace-nowrap shrink-0">
                           {log.formattedTime}
                         </span>
                       </div>
@@ -634,7 +634,7 @@ export default function AdminAuditReportClient() {
                             <div>
                               <div className="flex items-center gap-2">
                                 <h4 className="font-bold text-sm text-gray-900">{userEsc.userName}</h4>
-                                <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
+                                <span className={`text-[11.5px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
                                   userEsc.totalEscalations > 0 ? "bg-red-100 text-red-700 border border-red-200" : "bg-emerald-100 text-emerald-700"
                                 }`}>
                                   {userEsc.totalEscalations > 0 ? `${userEsc.totalEscalations} Escalations` : "Zero Escalations"}
@@ -690,7 +690,7 @@ export default function AdminAuditReportClient() {
                                 >
                                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-2 mb-2.5">
                                     <div className="flex items-center gap-2">
-                                      <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
+                                      <span className={`text-[11.5px] font-black uppercase px-2 py-0.5 rounded ${
                                         esc.severity === "CRITICAL" ? "bg-red-600 text-white" : "bg-amber-500 text-white"
                                       }`}>
                                         {esc.categoryLabel}

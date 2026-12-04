@@ -704,10 +704,10 @@ export default function WhatsAppHubClient({
             <MessageCircle className="w-4 h-4" strokeWidth={1.7} />
           </div>
           <div>
-            <h1 className="text-[15px] font-bold text-[var(--st-ink)] leading-tight flex items-center gap-2 tracking-[-0.01em]">
+            <h1 className="text-[16px] font-bold text-[var(--st-ink)] leading-tight flex items-center gap-2 tracking-[-0.01em]">
               <span>WhatsApp Business Hub</span>
             </h1>
-            <p className="text-[12px] text-[var(--st-ink-2)] hidden sm:block">
+            <p className="text-[13.5px] text-[var(--st-ink-2)] hidden sm:block">
               Send quotations, site visit photos, and chat directly with clients
             </p>
           </div>
@@ -720,7 +720,7 @@ export default function WhatsAppHubClient({
             <button
               type="button"
               onClick={() => setShowConfigModal(true)}
-              className="ub sec text-[13px] min-h-[38px] gap-1.5"
+              className="ub sec text-[14.5px] min-h-[38px] gap-1.5"
             >
               <Settings className="w-3.5 h-3.5" />
               <span>Connect API</span>
@@ -744,7 +744,7 @@ export default function WhatsAppHubClient({
                 placeholder="Search chats, names, or messages..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-10 pl-9 pr-3 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[13px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                className="w-full h-10 pl-9 pr-3 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14.5px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
               />
               {searchQuery && (
                 <button
@@ -758,7 +758,7 @@ export default function WhatsAppHubClient({
             </div>
 
             {/* Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[12px]">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[13.5px]">
               {(["ALL", "UNREAD", "SITE_VISITS", "QUOTATIONS"] as const).map((filter) => (
                 <button
                   key={filter}
@@ -787,8 +787,8 @@ export default function WhatsAppHubClient({
             {filteredConversations.length === 0 ? (
               <div className="text-center py-12 px-4">
                 <MessageCircle className="w-8 h-8 text-[var(--st-line-strong)] mx-auto mb-2" strokeWidth={1.5} />
-                <div className="text-[13px] font-bold text-[var(--st-ink)]">No conversations found</div>
-                <p className="text-[12px] text-[var(--st-ink-2)] mt-0.5">
+                <div className="text-[14.5px] font-bold text-[var(--st-ink)]">No conversations found</div>
+                <p className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5">
                   {searchQuery ? "Try searching another keyword" : "All your CRM leads will show here"}
                 </p>
               </div>
@@ -812,7 +812,7 @@ export default function WhatsAppHubClient({
                   >
                     {/* Contact Avatar with Status */}
                     <div className="relative shrink-0">
-                      <div className="w-10 h-10 rounded-full bg-[var(--st-walnut)] text-[var(--st-paper)] font-bold text-[12px] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-[var(--st-walnut)] text-[var(--st-paper)] font-bold text-[13.5px] flex items-center justify-center">
                         {initials}
                       </div>
                       <span className="w-2.5 h-2.5 rounded-full bg-[var(--st-success)] border-2 border-[var(--st-field)] absolute bottom-0 right-0" />
@@ -824,12 +824,12 @@ export default function WhatsAppHubClient({
                         <span className="font-bold text-xs text-gray-900 truncate">
                           {c.name}
                         </span>
-                        <span className="text-[10px] text-gray-400 shrink-0 ml-1" suppressHydrationWarning>
+                        <span className="text-[11.5px] text-gray-400 shrink-0 ml-1" suppressHydrationWarning>
                           {formatWhatsAppChatTimestamp(c.lastMessageTime, (c.messageCount || c.messages?.length || 0) > 0)}
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-gray-500 truncate flex items-center gap-1">
+                      <div className="text-[12.5px] text-gray-500 truncate flex items-center gap-1">
                         {c.lastMessageDirection === "OUTBOUND" && (() => {
                           const lastMsg = c.messages?.[c.messages.length - 1];
                           const s = (lastMsg?.status || "").toUpperCase();
@@ -858,7 +858,7 @@ export default function WhatsAppHubClient({
                       {/* Lead Status Badge */}
                       <div className="flex items-center gap-1.5 mt-1.5">
                         {c.status && (
-                          <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                          <span className={`px-1.5 py-0.2 rounded text-[10.5px] font-bold ${
                             c.status.toLowerCase().includes("done")
                               ? "bg-emerald-100 text-emerald-800"
                               : c.status.toLowerCase().includes("quotation")
@@ -870,13 +870,13 @@ export default function WhatsAppHubClient({
                         )}
 
                         {c.siteVisitOtp && (
-                          <span className="text-[9px] text-indigo-700 font-bold bg-indigo-50 px-1 py-0.2 rounded flex items-center">
+                          <span className="text-[10.5px] text-indigo-700 font-bold bg-indigo-50 px-1 py-0.2 rounded flex items-center">
                             <KeyRound className="w-2.5 h-2.5 mr-0.5" /> OTP: {c.siteVisitOtp}
                           </span>
                         )}
 
                         {c.unreadCount > 0 && (
-                          <span className="ml-auto w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-bold flex items-center justify-center">
+                          <span className="ml-auto w-4 h-4 rounded-full bg-emerald-600 text-white text-[10.5px] font-bold flex items-center justify-center">
                             {c.unreadCount}
                           </span>
                         )}
@@ -905,12 +905,12 @@ export default function WhatsAppHubClient({
                       {activeConversation.name}
                     </h2>
                     {activeConversation.status && (
-                      <span className="hidden sm:inline-block px-2 py-0.2 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                      <span className="hidden sm:inline-block px-2 py-0.2 rounded-full text-[11.5px] font-bold bg-emerald-100 text-emerald-800">
                         {activeConversation.status}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-gray-500 flex items-center gap-2">
+                  <div className="text-[12.5px] text-gray-500 flex items-center gap-2">
                     <span>{activeConversation.phone || "No phone"}</span>
                     {activeConversation.siteVisitOtp && (
                       <span className="text-indigo-600 font-semibold flex items-center">
@@ -954,7 +954,7 @@ export default function WhatsAppHubClient({
             >
               {/* Date Header Divider */}
               <div className="flex justify-center my-2">
-                <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/80 shadow-2xs text-gray-500 border border-gray-200/50">
+                <span className="px-3 py-1 rounded-full text-[11.5px] font-bold uppercase tracking-wider bg-white/80 shadow-2xs text-gray-500 border border-gray-200/50">
                   Conversation History
                 </span>
               </div>
@@ -965,7 +965,7 @@ export default function WhatsAppHubClient({
                     <MessageCircle className="w-6 h-6" />
                   </div>
                   <h3 className="font-bold text-xs text-gray-800">No Messages Yet</h3>
-                  <p className="text-[11px] text-gray-500 mt-1">
+                  <p className="text-[12.5px] text-gray-500 mt-1">
                     Send a quotation, site visit confirmation, or greeting to start chatting.
                   </p>
                 </div>
@@ -988,7 +988,7 @@ export default function WhatsAppHubClient({
                         }`}
                       >
                         {/* Sender Label */}
-                        <div className="text-[10px] font-bold mb-1 opacity-60">
+                        <div className="text-[11.5px] font-bold mb-1 opacity-60">
                           {isInbound ? `${activeConversation.name} (Client)` : "Stelar Team"}
                         </div>
 
@@ -1000,7 +1000,7 @@ export default function WhatsAppHubClient({
                                 <FileText className="w-5 h-5" />
                               </div>
                               <div className="min-w-0">
-                                <span className="text-[9px] uppercase font-bold text-red-600 block">
+                                <span className="text-[10.5px] uppercase font-bold text-red-600 block">
                                   PDF Document
                                 </span>
                                 <span className="font-semibold text-xs text-gray-800 truncate block">
@@ -1060,7 +1060,7 @@ export default function WhatsAppHubClient({
                                 ) : (
                                   <div className="text-center p-3 text-indigo-600">
                                     <ImageIcon className="w-8 h-8 mx-auto mb-1" />
-                                    <span className="text-[10px] font-bold">Photo Attachment</span>
+                                    <span className="text-[11.5px] font-bold">Photo Attachment</span>
                                   </div>
                                 )}
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2.5 text-white">
@@ -1082,7 +1082,7 @@ export default function WhatsAppHubClient({
                                   )}
                                 </div>
                               </div>
-                              <div className="p-2 text-[11px] text-gray-700 font-medium flex items-center justify-between gap-2">
+                              <div className="p-2 text-[12.5px] text-gray-700 font-medium flex items-center justify-between gap-2">
                                 <span className="truncate">{msg.message.replace(/^📷 Photo:?\s*/, "").split("|")[0].trim() || "Photo Attachment"}</span>
                                 {resolvedPhotoSrc && (
                                   <button
@@ -1108,7 +1108,7 @@ export default function WhatsAppHubClient({
                         )}
 
                         {/* Timestamp & Status Checkmarks */}
-                        <div className="flex items-center justify-end gap-1 text-[9px] text-gray-400 mt-1 select-none">
+                        <div className="flex items-center justify-end gap-1 text-[10.5px] text-gray-400 mt-1 select-none">
                           <span>{formatDeterministicDateTime(msg.createdAt)}</span>
                           {!isInbound && (
                             (() => {
@@ -1235,7 +1235,7 @@ export default function WhatsAppHubClient({
                     className="w-full min-w-0 min-h-[38px] max-h-36 py-2 px-3 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all resize-none overflow-y-auto leading-relaxed"
                   />
                   {compressing && (
-                    <span className="absolute right-3 top-2 text-[10px] text-indigo-600 font-semibold flex items-center bg-white/90 px-1 rounded">
+                    <span className="absolute right-3 top-2 text-[11.5px] text-indigo-600 font-semibold flex items-center bg-white/90 px-1 rounded">
                       <Sparkles className="w-3 h-3 animate-spin mr-1" /> Compressing...
                     </span>
                   )}
@@ -1279,7 +1279,7 @@ export default function WhatsAppHubClient({
                 </div>
                 <div>
                   <h2 className="text-sm font-bold">Connect Meta WhatsApp API</h2>
-                  <p className="text-[11px] text-gray-300">Official Cloud API for sending & receiving messages</p>
+                  <p className="text-[12.5px] text-gray-300">Official Cloud API for sending & receiving messages</p>
                 </div>
               </div>
               <button
@@ -1306,7 +1306,7 @@ export default function WhatsAppHubClient({
                   ) : (
                     <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   )}
-                  <span className="font-medium text-[11px]">{testResult.message}</span>
+                  <span className="font-medium text-[12.5px]">{testResult.message}</span>
                 </div>
               )}
 
@@ -1322,7 +1322,7 @@ export default function WhatsAppHubClient({
                   onChange={(e) => setConfig({ ...config, phoneNumberId: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-200 rounded-xl focus:border-emerald-500 outline-none"
                 />
-                <span className="text-[10px] text-gray-400 mt-0.5 block">
+                <span className="text-[11.5px] text-gray-400 mt-0.5 block">
                   Found in Meta Developer Dashboard &gt; WhatsApp &gt; API Setup
                 </span>
               </div>
@@ -1353,7 +1353,7 @@ export default function WhatsAppHubClient({
                   onChange={(e) => setConfig({ ...config, accessToken: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-200 rounded-xl focus:border-emerald-500 outline-none font-mono"
                 />
-                <span className="text-[10px] text-gray-400 mt-0.5 block">
+                <span className="text-[11.5px] text-gray-400 mt-0.5 block">
                   Generated under Meta Business Manager &gt; System Users &gt; Tokens
                 </span>
               </div>
@@ -1365,14 +1365,14 @@ export default function WhatsAppHubClient({
                   Webhook Receiver for Incoming Messages
                 </div>
                 <div>
-                  <span className="text-[10px] text-gray-400 block">Callback URL to paste in Meta:</span>
-                  <code className="text-[11px] text-indigo-700 bg-white px-2 py-1 rounded border border-gray-200 block truncate">
+                  <span className="text-[11.5px] text-gray-400 block">Callback URL to paste in Meta:</span>
+                  <code className="text-[12.5px] text-indigo-700 bg-white px-2 py-1 rounded border border-gray-200 block truncate">
                     {typeof window !== "undefined" ? `${window.location.origin}/api/webhooks/whatsapp` : "/api/webhooks/whatsapp"}
                   </code>
                 </div>
                 <div>
-                  <span className="text-[10px] text-gray-400 block">Verify Token:</span>
-                  <code className="text-[11px] text-gray-800 bg-white px-2 py-1 rounded border border-gray-200 block">
+                  <span className="text-[11.5px] text-gray-400 block">Verify Token:</span>
+                  <code className="text-[12.5px] text-gray-800 bg-white px-2 py-1 rounded border border-gray-200 block">
                     {config.verifyToken || "stelar_whatsapp_secure_2026"}
                   </code>
                 </div>
@@ -1432,7 +1432,7 @@ export default function WhatsAppHubClient({
             </div>
 
             <div className="p-5 space-y-3 text-xs">
-              <p className="text-gray-500 text-[11px]">
+              <p className="text-gray-500 text-[12.5px]">
                 Simulates an incoming message or document sent by <strong>{activeConversation.name}</strong> to test live reception in local mode.
               </p>
 
@@ -1444,7 +1444,7 @@ export default function WhatsAppHubClient({
                       key={t}
                       type="button"
                       onClick={() => setSimType(t)}
-                      className={`py-1.5 px-2 rounded-lg font-bold text-[11px] border capitalize ${
+                      className={`py-1.5 px-2 rounded-lg font-bold text-[12.5px] border capitalize ${
                         simType === t
                           ? "bg-purple-600 text-white border-purple-600"
                           : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"

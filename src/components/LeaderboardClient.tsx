@@ -76,7 +76,7 @@ export default function LeaderboardClient({ team }: Props) {
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
-                className={`px-4 py-3 text-[13px] font-bold transition-colors ${
+                className={`px-4 py-3 text-[14.5px] font-bold transition-colors ${
                   period === p
                     ? "text-[#3D2616] border-b-2 border-[#3D2616]"
                     : "text-gray-400 hover:text-gray-600"
@@ -109,7 +109,7 @@ export default function LeaderboardClient({ team }: Props) {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Search by teammember name"
-                className="w-full pl-8 pr-3 py-2 border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#3D2616]"
+                className="w-full pl-8 pr-3 py-2 border border-gray-200 rounded-lg text-[14.5px] focus:outline-none focus:border-[#3D2616]"
               />
             </div>
           </div>
@@ -117,25 +117,25 @@ export default function LeaderboardClient({ team }: Props) {
           {/* Total Stats */}
           <div className="px-4 py-3 border-b border-gray-100 bg-white shrink-0">
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center text-[11px] font-bold text-gray-500">
+              <div className="flex items-center text-[12.5px] font-bold text-gray-500">
                 <TrendingUp className="w-3 h-3 mr-1 text-[#3D2616]" /> Total Stats
               </div>
-              <span className="text-[11px] text-[#3D2616] font-bold bg-purple-50 px-2 py-0.5 rounded-full">
+              <span className="text-[12.5px] text-[#3D2616] font-bold bg-purple-50 px-2 py-0.5 rounded-full">
                 Team size: {team.length}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div className="text-center">
                 <div className="text-[22px] font-bold text-[#3D2616]">{totalCalls}</div>
-                <div className="text-[11px] text-gray-400">Calls</div>
+                <div className="text-[12.5px] text-gray-400">Calls</div>
               </div>
               <div className="text-center border-x border-gray-100">
                 <div className="text-[22px] font-bold text-[#3D2616]">{formatSecs(totalDuration)}</div>
-                <div className="text-[11px] text-gray-400">Duration</div>
+                <div className="text-[12.5px] text-gray-400">Duration</div>
               </div>
               <div className="text-center">
                 <div className="text-[22px] font-bold text-[#3D2616]">{totalSales}</div>
-                <div className="text-[11px] text-gray-400">Sales</div>
+                <div className="text-[12.5px] text-gray-400">Sales</div>
               </div>
             </div>
           </div>
@@ -153,22 +153,22 @@ export default function LeaderboardClient({ team }: Props) {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center">
                     <div className="relative mr-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-[#3D2616] bg-[#EFECE6]`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[12.5px] font-bold text-[#3D2616] bg-[#EFECE6]`}>
                         {member.initials}
                       </div>
                       <div
-                        className="absolute -bottom-1 -left-1 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black text-white"
+                        className="absolute -bottom-1 -left-1 w-4 h-4 rounded-full flex items-center justify-center text-[10.5px] font-black text-white"
                         style={{ backgroundColor: rankColors[index] ?? "#888" }}
                       >
                         #{index + 1}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[13px] font-semibold text-gray-800">{member.name}</div>
-                      <div className="text-[11px] text-gray-400">{member.role}</div>
+                      <div className="text-[14.5px] font-semibold text-gray-800">{member.name}</div>
+                      <div className="text-[12.5px] text-gray-400">{member.role}</div>
                     </div>
                   </div>
-                  <div className="text-right text-[10px] text-gray-400">
+                  <div className="text-right text-[11.5px] text-gray-400">
                     <div>First Call: <span className="font-medium text-gray-600">{member.firstCall}</span></div>
                     <div>Last Call: <span className="font-medium text-gray-600">{member.lastCall}</span></div>
                   </div>
@@ -176,15 +176,15 @@ export default function LeaderboardClient({ team }: Props) {
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div>
                     <div className={`text-[20px] font-bold ${member.calls > 0 ? "text-[#3D2616]" : "text-gray-300"}`}>{member.calls}</div>
-                    <div className="text-[10px] text-[#3D2616] font-semibold">Calls</div>
+                    <div className="text-[11.5px] text-[#3D2616] font-semibold">Calls</div>
                   </div>
                   <div>
                     <div className={`text-[20px] font-bold ${member.duration !== "0s" ? "text-gray-700" : "text-gray-300"}`}>{member.duration}</div>
-                    <div className="text-[10px] text-gray-400">Duration</div>
+                    <div className="text-[11.5px] text-gray-400">Duration</div>
                   </div>
                   <div>
                     <div className={`text-[20px] font-bold ${member.sales > 0 ? "text-green-600" : "text-gray-300"}`}>{member.sales}</div>
-                    <div className="text-[10px] text-gray-400">Sales</div>
+                    <div className="text-[11.5px] text-gray-400">Sales</div>
                   </div>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function LeaderboardClient({ team }: Props) {
               </div>
 
               <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <div className="text-[14px] font-bold text-gray-700 mb-4">Call Activity</div>
+                <div className="text-[15.5px] font-bold text-gray-700 mb-4">Call Activity</div>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="flex justify-between py-3 border-b border-gray-100">
                     <span className="text-gray-500">First Call</span>

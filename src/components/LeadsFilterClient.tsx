@@ -76,25 +76,25 @@ export default function LeadsFilterClient() {
           className="flex items-center px-3 h-full border-r border-[var(--st-line)] cursor-pointer relative"
         >
           <Search className="w-4 h-4 text-[var(--st-ink-2)] mr-2" />
-          <span className="text-[13px] font-medium text-[var(--st-ink)] w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
+          <span className="text-[14.5px] font-medium text-[var(--st-ink)] w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
           <ChevronDown className="w-4 h-4 ml-1 text-[var(--st-ink-2)]" />
           
           {showSearchFieldMenu && (
             <div className="absolute top-full left-0 mt-1 w-32 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] rounded-card shadow-dialog z-50 overflow-hidden">
               <div 
-                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'all')}
               >All</div>
               <div 
-                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'name')}
               >Name</div>
               <div 
-                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'phone')}
               >Phone</div>
               <div 
-                className="px-4 py-2 text-[13px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
                 onClick={() => updateUrl('searchField', 'email')}
               >Email</div>
             </div>
@@ -105,11 +105,11 @@ export default function LeadsFilterClient() {
           placeholder={currentSearchField === 'phone' ? "Search lead by phone" : currentSearchField === 'name' ? "Search lead by name" : "Search lead by name, phone, or email"} 
           defaultValue={currentQuery}
           onChange={(e) => handleSearch(e.target.value)}
-          className="flex-1 px-3 py-1.5 outline-none text-[14px] text-[var(--st-ink)] bg-transparent placeholder-[var(--st-ink-2)]/65" 
+          className="flex-1 px-3 py-1.5 outline-none text-[15.5px] text-[var(--st-ink)] bg-transparent placeholder-[var(--st-ink-2)]/65" 
         />
       </div>
 
-      <div className="flex space-x-3 text-[13px] text-[var(--st-ink)]">
+      <div className="flex space-x-3 text-[14.5px] text-[var(--st-ink)]">
         <div className="relative" ref={assigneeRef}>
           <button 
             onClick={() => setShowAssigneeMenu(!showAssigneeMenu)}

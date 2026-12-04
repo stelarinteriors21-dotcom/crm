@@ -32,14 +32,14 @@ export default function CallsView({ leads }: { leads: any[] }) {
                 window.dispatchEvent(new CustomEvent("crm_manual_sync_calls"));
               }
             }}
-            className="flex items-center space-x-1.5 px-3 h-9 text-[12px] font-semibold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors cursor-pointer"
+            className="flex items-center space-x-1.5 px-3 h-9 text-[13.5px] font-semibold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors cursor-pointer"
             title="Scan and sync recent calls and recordings from phone storage (past 48 hours)"
           >
             <RefreshCw className="w-3.5 h-3.5 text-[var(--st-walnut)]" />
             <span>Sync from phone</span>
           </button>
           <div className="flex items-center space-x-2 sm:hidden">
-            <button className="flex items-center px-2.5 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[12px] hover:border-[var(--st-walnut)] transition-colors">
+            <button className="flex items-center px-2.5 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[13.5px] hover:border-[var(--st-walnut)] transition-colors">
               <Filter className="w-3.5 h-3.5 mr-1" /> Filters
             </button>
           </div>
@@ -50,7 +50,7 @@ export default function CallsView({ leads }: { leads: any[] }) {
         </div>
 
         <div className="hidden sm:flex items-center space-x-2">
-          <button className="flex items-center px-3 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[13px] font-medium hover:border-[var(--st-walnut)] transition-colors">
+          <button className="flex items-center px-3 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[14.5px] font-medium hover:border-[var(--st-walnut)] transition-colors">
             <Filter className="w-3.5 h-3.5 mr-1.5" /> Filters
           </button>
         </div>
@@ -69,7 +69,7 @@ export default function CallsView({ leads }: { leads: any[] }) {
               className={`p-4 border-b border-[var(--st-line)] cursor-pointer transition-colors ${isSelected ? 'bg-[var(--st-stone)] border-l-[3px] border-l-[var(--st-walnut)]' : 'hover:bg-[var(--st-paper)]'}`}
             >
               <div className="flex justify-between items-start mb-1">
-                <div className={`text-[15px] font-bold truncate pr-2 ${isSelected ? 'text-[var(--st-walnut)]' : 'text-[var(--st-ink)]'}`}>
+                <div className={`text-[16px] font-bold truncate pr-2 ${isSelected ? 'text-[var(--st-walnut)]' : 'text-[var(--st-ink)]'}`}>
                   {lead.name}
                 </div>
                 <div className="flex items-center shrink-0 space-x-2">
@@ -86,8 +86,8 @@ export default function CallsView({ leads }: { leads: any[] }) {
                       <Phone className="w-3.5 h-3.5" />
                     </button>
                   )}
-                  <div className="flex items-center text-[var(--st-ink-2)] text-[11px] font-medium shrink-0 ml-1">
-                    <div className="w-6 h-6 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center text-[10px] font-bold mr-1">
+                  <div className="flex items-center text-[var(--st-ink-2)] text-[12.5px] font-medium shrink-0 ml-1">
+                    <div className="w-6 h-6 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center text-[11.5px] font-bold mr-1">
                       {lead.assignedTo?.name ? lead.assignedTo.name.substring(0,2).toUpperCase() : 'UN'}
                     </div>
                     <ChevronRight className="w-4 h-4 hidden md:block" />
@@ -95,15 +95,15 @@ export default function CallsView({ leads }: { leads: any[] }) {
                 </div>
               </div>
               
-              <div className="text-[12px] text-[var(--st-ink-2)] font-medium mb-2 tabular-nums">{lead.phone}</div>
+              <div className="text-[13.5px] text-[var(--st-ink-2)] font-medium mb-2 tabular-nums">{lead.phone}</div>
               
               <div className="flex items-center space-x-2 mb-2">
-                <span className="px-2 py-0.5 rounded-chip text-[11px] font-semibold bg-[var(--st-paper)] border border-[var(--st-line)] text-[var(--st-ink)]">
+                <span className="px-2 py-0.5 rounded-chip text-[12.5px] font-semibold bg-[var(--st-paper)] border border-[var(--st-line)] text-[var(--st-ink)]">
                   {lead.status || "Fresh"}
                 </span>
               </div>
               
-              <div className="flex items-center text-[11px] tabular-nums">
+              <div className="flex items-center text-[12.5px] tabular-nums">
                 <PhoneCall className={`w-3 h-3 mr-1 ${lead.calls?.length > 0 ? 'text-[var(--st-success)]' : 'text-[var(--st-ink-2)]'}`} />
                 <span className={`font-semibold mr-1 ${lead.calls?.length > 0 ? 'text-[var(--st-success)]' : 'text-[var(--st-ink-2)]'}`}>
                   {lead.calls?.length || 0} calls
@@ -116,7 +116,7 @@ export default function CallsView({ leads }: { leads: any[] }) {
           );
         })}
         {leads.length === 0 && (
-          <div className="p-8 text-center text-[var(--st-ink-2)] text-[14px]">No leads found.</div>
+          <div className="p-8 text-center text-[var(--st-ink-2)] text-[15.5px]">No leads found.</div>
         )}
       </div>
 
@@ -134,7 +134,7 @@ export default function CallsView({ leads }: { leads: any[] }) {
               <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-4 mb-6">
                 <div>
                   <h2 className="text-[22px] font-bold text-[var(--st-ink)] mb-1.5 tracking-[-0.01em]">{selectedLead.name}</h2>
-                  <div className="text-[12px] font-semibold text-[var(--st-paper)] bg-[var(--st-walnut)] inline-flex px-2.5 py-0.5 rounded-chip">
+                  <div className="text-[13.5px] font-semibold text-[var(--st-paper)] bg-[var(--st-walnut)] inline-flex px-2.5 py-0.5 rounded-chip">
                     {selectedLead.status || "Fresh"}
                   </div>
                 </div>
@@ -248,7 +248,7 @@ function CallLogItem({ call }: { call: any }) {
         </span>
         <div className="flex items-center space-x-2">
           {call.recordingUrl && (
-            <span className="text-[11px] font-bold px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded flex items-center">
+            <span className="text-[12.5px] font-bold px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded flex items-center">
               🎙️ Recording
             </span>
           )}

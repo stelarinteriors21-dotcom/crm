@@ -102,13 +102,13 @@ export default function PermissionTemplatesClientPage({ templates }: { templates
               
               <h2 className="text-xl font-bold text-gray-900 mb-4">Enable permission template</h2>
               
-              <div className="text-[13px] text-gray-700 leading-relaxed mb-6">
+              <div className="text-[14.5px] text-gray-700 leading-relaxed mb-6">
                 <p className="mb-1">Permission template will help you manage your teams permission granularly.</p>
                 <p>To enable permission template feature for your workspace, contact your respective account manager.</p>
               </div>
 
               <div className="mb-6">
-                <label className="block text-[13px] text-gray-700 mb-2">Enter the <strong>key</strong> given by your account manager</label>
+                <label className="block text-[14.5px] text-gray-700 mb-2">Enter the <strong>key</strong> given by your account manager</label>
                 <input 
                   type="text" 
                   placeholder="Enter your key here" 

@@ -108,13 +108,13 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-[#3D2616] hover:underline flex items-center mr-1"
+              className="text-[11.5px] text-[#3D2616] hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
             </button>
           )}
-          <div className="text-[10px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
+          <div className="text-[11.5px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
             {proofLink ? "Has Proof" : (amount ? amount : "No Proof")}
           </div>
           {isExpanded ? (
@@ -128,22 +128,22 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
       {/* History Drawer */}
       {showHistory && (
         <div className="p-2 border-t border-gray-100 bg-white max-h-40 overflow-y-auto">
-          <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">Conversion History</div>
+          <div className="text-[11.5px] font-bold text-gray-500 uppercase mb-1">Conversion History</div>
           {history.map((h: any, idx: number) => (
-            <div key={idx} className="text-[11px] border-b border-gray-100 last:border-0 py-1">
+            <div key={idx} className="text-[12.5px] border-b border-gray-100 last:border-0 py-1">
               <div className="font-semibold text-gray-800 flex justify-between">
                 <span>{h.status === "Advance recieved" ? "Advance Received" : h.status}</span>
-                <span className="text-gray-400 font-normal text-[10px]">
+                <span className="text-gray-400 font-normal text-[11.5px]">
                   {h.timestamp ? new Date(h.timestamp).toLocaleDateString() : ''}
                 </span>
               </div>
-              {h.amount && <div className="text-gray-500 text-[10px]">Amount: {h.amount}</div>}
+              {h.amount && <div className="text-gray-500 text-[11.5px]">Amount: {h.amount}</div>}
               {h.proofLink && (
                 <a 
                   href={normalizeDocumentHref(h.proofLink)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] text-blue-500 hover:underline truncate block"
+                  className="text-[11.5px] text-blue-500 hover:underline truncate block"
                 >
                   Proof: {h.proofName || h.proofLink}
                 </a>
@@ -157,7 +157,7 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
       {isExpanded && (
         <div className="p-3 border-t border-gray-100 bg-gray-50 rounded-b-lg space-y-3">
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1 flex items-center">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1 flex items-center">
               <Trophy className="w-3.5 h-3.5 mr-1 text-amber-500" /> Conversion Stage
             </label>
             <select
@@ -175,7 +175,7 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1 flex items-center">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1 flex items-center">
               <IndianRupee className="w-3 h-3 mr-1 text-gray-400" /> Payment / Deal Amount (Optional)
             </label>
             <input
@@ -188,15 +188,15 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1.5 flex items-center justify-between">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1.5 flex items-center justify-between">
               <span className="flex items-center">
                 <Upload className="w-3 h-3 mr-1" /> Proof of Payment / Won File
                 {isProofMandatory ? (
-                  <span className="text-red-600 font-bold ml-1.5 text-[10px] bg-red-50 border border-red-200 px-1.5 py-0.5 rounded">
+                  <span className="text-red-600 font-bold ml-1.5 text-[11.5px] bg-red-50 border border-red-200 px-1.5 py-0.5 rounded">
                     * Mandatory
                   </span>
                 ) : (
-                  <span className="text-gray-400 font-normal ml-1.5 text-[10px]">
+                  <span className="text-gray-400 font-normal ml-1.5 text-[11.5px]">
                     (Optional)
                   </span>
                 )}
@@ -222,14 +222,14 @@ export default function ConvertedDropdown({ lead }: { lead: any }) {
               }}
             />
             {hasError && (
-              <p className="text-[11px] text-red-600 mt-1 font-semibold flex items-center">
+              <p className="text-[12.5px] text-red-600 mt-1 font-semibold flex items-center">
                 ⚠️ A proof file upload is required to advance to this stage.
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1">
               Notes (Optional)
             </label>
             <input

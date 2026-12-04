@@ -113,12 +113,12 @@ export default function MobileBottomNav({
                   strokeWidth={isActive ? 2.2 : 1.5} 
                 />
                 {isWhatsApp && waUnreadCount > 0 && (
-                  <span className="absolute -top-1 -right-2 px-1 text-[9px] font-bold bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip leading-tight tabular-nums">
+                  <span className="absolute -top-1 -right-2 px-1 text-[10.5px] font-bold bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip leading-tight tabular-nums">
                     {waUnreadCount}
                   </span>
                 )}
               </div>
-              <span className={`text-[10px] tracking-tight ${isActive ? "block font-bold text-[var(--st-walnut)]" : "sr-only"}`}>
+              <span className={`text-[11.5px] tracking-tight ${isActive ? "block font-bold text-[var(--st-walnut)]" : "sr-only"}`}>
                 {item.label}
               </span>
             </Link>
@@ -135,7 +135,7 @@ export default function MobileBottomNav({
           aria-label="More navigation options"
         >
           <Menu className={`w-5 h-5 mb-0.5 ${drawerOpen ? "text-[var(--st-walnut)]" : "text-[var(--st-ink-2)]"}`} strokeWidth={drawerOpen ? 2.2 : 1.5} />
-          <span className={drawerOpen ? "text-[10px] tracking-tight font-bold" : "sr-only"}>Menu</span>
+          <span className={drawerOpen ? "text-[11.5px] tracking-tight font-bold" : "sr-only"}>Menu</span>
         </button>
       </nav>
 
@@ -157,8 +157,8 @@ export default function MobileBottomNav({
                   <img src="/logo.png" alt="Logo" width={32} height={32} className="w-full h-full object-contain p-0.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-[13px] text-[var(--st-paper)] truncate leading-tight">{orgName}</div>
-                  <div className="text-[11px] font-medium text-[var(--st-stone-2)]">Workspace menu</div>
+                  <div className="font-bold text-[14.5px] text-[var(--st-paper)] truncate leading-tight">{orgName}</div>
+                  <div className="text-[12.5px] font-medium text-[var(--st-stone-2)]">Workspace menu</div>
                 </div>
               </div>
               <button 
@@ -173,15 +173,15 @@ export default function MobileBottomNav({
 
             {/* User Pill */}
             <div className="px-4 py-3 border-b border-[var(--st-line)] bg-[var(--st-field)] flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center font-bold text-[13px] shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center font-bold text-[14.5px] shrink-0">
                 {initials}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-bold text-[var(--st-ink)] truncate">{userName}</div>
-                <div className="text-[11px] text-[var(--st-ink-2)] truncate">{userEmail}</div>
+                <div className="text-[14.5px] font-bold text-[var(--st-ink)] truncate">{userName}</div>
+                <div className="text-[12.5px] text-[var(--st-ink-2)] truncate">{userEmail}</div>
               </div>
               {isAdmin && (
-                <span className="text-[10px] font-bold px-2 py-0.5 bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip shrink-0">
+                <span className="text-[11.5px] font-bold px-2 py-0.5 bg-[var(--st-walnut)] text-[var(--st-paper)] rounded-chip shrink-0">
                   Admin
                 </span>
               )}
@@ -191,7 +191,7 @@ export default function MobileBottomNav({
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
               {/* Workspace */}
               <div>
-                <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                   Workspace
                 </div>
                 <div className="space-y-0.5">
@@ -236,7 +236,7 @@ export default function MobileBottomNav({
                       <MessageCircle className="w-4 h-4 text-emerald-600" />
                       <span>WhatsApp Hub</span>
                     </span>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
+                    <span className="text-[11.5px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
                       Live
                     </span>
                   </Link>
@@ -290,7 +290,7 @@ export default function MobileBottomNav({
                       <RefreshCw className="w-4 h-4 text-indigo-600" />
                       <span>Sync Calls & Audio from Phone</span>
                     </span>
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white px-2 py-0.5 rounded-full shadow-xs">
+                    <span className="text-[11.5px] font-black uppercase tracking-wider bg-indigo-600 text-white px-2 py-0.5 rounded-full shadow-xs">
                       48h Backfill
                     </span>
                   </button>
@@ -300,7 +300,7 @@ export default function MobileBottomNav({
               {/* Operations (Admin Only) */}
               {isAdmin && (
                 <div>
-                  <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                     Operations
                   </div>
                   <div className="space-y-0.5">
@@ -366,7 +366,7 @@ export default function MobileBottomNav({
               {/* Configuration (Admin Only) */}
               {isAdmin && (
                 <div>
-                  <div className="px-2.5 pb-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 pb-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
                     Configuration
                   </div>
                   <div className="space-y-0.5">

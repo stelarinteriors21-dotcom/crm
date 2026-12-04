@@ -36,12 +36,12 @@ export default async function UserManagementPage() {
             <h1 className="text-[26px] sm:text-[30px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em]">
               User management
             </h1>
-            <p className="text-[14px] text-[var(--st-ink-2)] mt-1 tabular-nums">
+            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1 tabular-nums">
               {users.length} team member{users.length !== 1 ? "s" : ""} in your organization
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button className="inline-flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-field)] text-[var(--st-ink)] rounded-smctl text-[13px] font-semibold hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer">
+            <button className="inline-flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] bg-[var(--st-field)] text-[var(--st-ink)] rounded-smctl text-[14.5px] font-semibold hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer">
               <Download className="w-4 h-4 mr-2" strokeWidth={1.6} /> Export
             </button>
             <ManageLeavesButton />
@@ -56,10 +56,10 @@ export default async function UserManagementPage() {
             <input
               type="text"
               placeholder="Search by name or email"
-              className="w-full px-3 py-1.5 bg-transparent border-none text-[14px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none"
+              className="w-full px-3 py-1.5 bg-transparent border-none text-[15.5px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 focus:outline-none"
             />
           </div>
-          <div className="flex items-center space-x-4 text-[13px] text-[var(--st-ink-2)] font-medium tabular-nums">
+          <div className="flex items-center space-x-4 text-[14.5px] text-[var(--st-ink-2)] font-medium tabular-nums">
             <span>1–{users.length} of {users.length}</span>
           </div>
         </div>
@@ -73,11 +73,11 @@ export default async function UserManagementPage() {
                   <th className="px-4 md:px-6 py-3.5 w-12 text-left">
                     <input type="checkbox" className="rounded-checkbox border-[var(--st-line-strong)] w-4 h-4 text-[var(--st-walnut)]" />
                   </th>
-                  <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Name</th>
-                  <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Role</th>
-                  <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Permission template</th>
-                  <th className="px-4 md:px-6 py-3.5 text-center text-[12px] font-semibold text-[var(--st-ink-2)]">2FA</th>
-                  <th className="px-4 md:px-6 py-3.5 text-left text-[12px] font-semibold text-[var(--st-ink-2)]">Actions</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Name</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Role</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Permission template</th>
+                  <th className="px-4 md:px-6 py-3.5 text-center text-[13.5px] font-semibold text-[var(--st-ink-2)]">2FA</th>
+                  <th className="px-4 md:px-6 py-3.5 text-left text-[13.5px] font-semibold text-[var(--st-ink-2)]">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--st-line)] bg-[var(--st-field)]">
@@ -96,21 +96,21 @@ export default async function UserManagementPage() {
                       </td>
                       <td className="px-4 md:px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <div className="w-9 h-9 rounded-full bg-[var(--st-walnut)] flex items-center justify-center text-[var(--st-paper)] font-bold text-[12px] mr-3 flex-shrink-0">
+                          <div className="w-9 h-9 rounded-full bg-[var(--st-walnut)] flex items-center justify-center text-[var(--st-paper)] font-bold text-[13.5px] mr-3 flex-shrink-0">
                             {initials}
                           </div>
                           <div>
-                            <div className="text-[14px] font-bold text-[var(--st-ink)]">{u.name}</div>
-                            <div className="text-[12px] text-[var(--st-ink-2)]">{u.email}</div>
+                            <div className="text-[15.5px] font-bold text-[var(--st-ink)]">{u.name}</div>
+                            <div className="text-[13.5px] text-[var(--st-ink-2)]">{u.email}</div>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 md:px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-chip text-[11px] font-semibold ${roleColor}`}>
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-chip text-[12.5px] font-semibold ${roleColor}`}>
                           {roleLabel}
                         </span>
                       </td>
-                      <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[13px] text-[var(--st-ink-2)]">
+                      <td className="px-4 md:px-6 py-4 whitespace-nowrap text-[14.5px] text-[var(--st-ink-2)]">
                         {u.permissionTemplate?.name ?? `Default ${roleLabel} permissions`}
                       </td>
                       <td className="px-4 md:px-6 py-4 whitespace-nowrap text-center">
@@ -120,7 +120,7 @@ export default async function UserManagementPage() {
                         <div className="flex items-center space-x-3 opacity-80 group-hover:opacity-100 transition-opacity">
                           <Link
                             href={`/team/permissions/${u.id}`}
-                            className="ub sec text-[12px] min-h-[34px]"
+                            className="ub sec text-[13.5px] min-h-[34px]"
                           >
                             Permissions
                           </Link>
@@ -140,8 +140,8 @@ export default async function UserManagementPage() {
               <div className="w-12 h-12 bg-[var(--st-stone)] rounded-full flex items-center justify-center mx-auto mb-3 border border-[var(--st-line)]">
                 <User className="w-6 h-6 text-[var(--st-walnut)]" strokeWidth={1.6} />
               </div>
-              <div className="text-[15px] font-bold text-[var(--st-ink)]">No team members yet</div>
-              <div className="text-[13px] text-[var(--st-ink-2)] mt-1">Select Add employee to get started</div>
+              <div className="text-[16px] font-bold text-[var(--st-ink)]">No team members yet</div>
+              <div className="text-[14.5px] text-[var(--st-ink-2)] mt-1">Select Add employee to get started</div>
             </div>
           )}
         </div>

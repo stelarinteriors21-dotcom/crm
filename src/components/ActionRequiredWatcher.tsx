@@ -132,7 +132,7 @@ export default function ActionRequiredWatcher() {
         </div>
 
         <h2 className="text-[22px] sm:text-[26px] font-bold text-[var(--st-ink)] tracking-[-0.01em] mb-1">Action required</h2>
-        <p className="text-[var(--st-danger)] font-semibold mb-4 text-[13px] sm:text-[14px] tabular-nums">
+        <p className="text-[var(--st-danger)] font-semibold mb-4 text-[14.5px] sm:text-[15.5px] tabular-nums">
           You have {alerts.length} urgent workflow violation(s) that must be resolved.
         </p>
 
@@ -155,7 +155,7 @@ export default function ActionRequiredWatcher() {
             <div key={idx} className="bg-red-50/70 border border-red-200 rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row justify-between items-start sm:items-center text-left gap-2 sm:gap-3 shadow-2xs">
               <div className="flex-1 min-w-0 pr-1">
                 <div className="font-black text-red-900 text-xs sm:text-sm mb-0.5 truncate">{alert.lead.name}</div>
-                <div className="text-[11px] sm:text-xs text-red-700 font-medium leading-snug">{alert.message}</div>
+                <div className="text-[12.5px] sm:text-xs text-red-700 font-medium leading-snug">{alert.message}</div>
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto justify-end pt-1 sm:pt-0 border-t sm:border-t-0 border-red-100">
                 {alert.type === "QUOTATION_FOLLOWUP_DUE" && (
@@ -166,7 +166,7 @@ export default function ActionRequiredWatcher() {
                       await recordQuotationFollowUpDone(alert.lead.id);
                       removeSingleAlert(alert.lead.id);
                     }}
-                    className="flex items-center text-[11px] sm:text-xs font-bold text-white bg-green-600 hover:bg-green-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
+                    className="flex items-center text-[12.5px] sm:text-xs font-bold text-white bg-green-600 hover:bg-green-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
                     title="Mark Follow-up as Done (Next in 24h)"
                   >
                     <CheckCircle className="w-3.5 h-3.5 mr-1" /> Done
@@ -180,7 +180,7 @@ export default function ActionRequiredWatcher() {
                       await dismissInactivity48hAlert(alert.lead.id);
                       removeSingleAlert(alert.lead.id);
                     }}
-                    className="flex items-center text-[11px] sm:text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
+                    className="flex items-center text-[12.5px] sm:text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1.5 sm:py-2 rounded-xl transition-colors shadow-xs"
                     title="Acknowledge 48h Inactivity Alert"
                   >
                     <CheckCircle className="w-3.5 h-3.5 mr-1" /> Ack
@@ -214,7 +214,7 @@ export default function ActionRequiredWatcher() {
                     removeSingleAlert(alert.lead.id);
                     window.location.href = `/leads/${alert.lead.id}`;
                   }}
-                  className="flex items-center text-[11px] sm:text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
+                  className="flex items-center text-[12.5px] sm:text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
                   title="Open Lead"
                 >
                   Open <ExternalLink className="w-3 h-3 ml-1" />

@@ -90,7 +90,7 @@
   --st-dur-slow: 450ms;
 
   /* Buttons · Underline */
-  --st-action-font: 700 15px/1.2 var(--st-font);
+  --st-action-font: 700 16px/1.25 var(--st-font);
   --st-underline: 2px;
   --st-underline-hover: 3px;
   --st-underline-color: var(--st-saffron);
@@ -112,6 +112,8 @@ body {
   color: var(--st-ink);
   background: var(--st-paper);
   font-family: var(--st-font);
+  font-size: 16px;
+  line-height: 1.5;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 

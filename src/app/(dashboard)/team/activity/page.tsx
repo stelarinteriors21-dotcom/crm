@@ -55,7 +55,7 @@ export default async function ActivityLogPage() {
                   <span className="font-semibold text-gray-900">{stat.activeMinutes} min</span>
                   <span className="text-xs text-gray-400 ml-1"> active</span>
                 </div>
-                <div className="text-[10px] text-gray-400 font-medium">
+                <div className="text-[11.5px] text-gray-400 font-medium">
                   Last seen: {stat.lastActivity.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
               </div>

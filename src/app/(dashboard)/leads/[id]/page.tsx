@@ -151,7 +151,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
         <div className="flex items-center min-w-0 mr-2">
           <BackToLeadsButton />
           <span className="text-[var(--st-line-strong)] mx-2 shrink-0">/</span>
-          <span className="text-[14px] font-bold text-[var(--st-ink)] truncate">{lead.name}</span>
+          <span className="text-[15.5px] font-bold text-[var(--st-ink)] truncate">{lead.name}</span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <LeadTagSelector leadId={lead.id} initialTag={lead.tag} customTags={customTags} isAdmin={isAdmin} />
@@ -161,7 +161,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
           <Link
             href={`/leads/${lead.id}/edit`}
-            className="flex items-center px-3 py-1.5 text-[12px] font-semibold text-[var(--st-ink)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors"
+            className="flex items-center px-3 py-1.5 text-[13.5px] font-semibold text-[var(--st-ink)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors"
           >
             <Edit3 className="w-3.5 h-3.5 mr-1.5" /> Edit
           </Link>
@@ -174,7 +174,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
               leadName={`${lead.name} (Alt)`} 
               phone={altPhone} 
               label="Call Alt" 
-              className="flex items-center px-3 py-1.5 text-[12px] font-bold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors"
+              className="flex items-center px-3 py-1.5 text-[13.5px] font-bold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors"
             />
           )}
         </div>
@@ -210,12 +210,12 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
             {/* Conversion Completion Bar · 4 Stage Segments (Sheet J-01) */}
             <div className="mb-4 p-3.5 bg-[var(--st-paper)] rounded-lgctl border border-[var(--st-line)]">
-              <div className="flex items-center justify-between text-[12px] mb-2.5">
+              <div className="flex items-center justify-between text-[13.5px] mb-2.5">
                 <span className="font-semibold text-[var(--st-ink)] flex items-center gap-1.5">
                   <span className={`w-2 h-2 rounded-full ${conversionPercent === 100 ? "bg-[var(--st-success)]" : "bg-[var(--st-saffron)]"}`} />
                   Conversion progress
                 </span>
-                <span className={`font-bold px-2 py-0.5 rounded-chip text-[11px] tabular-nums ${
+                <span className={`font-bold px-2 py-0.5 rounded-chip text-[12.5px] tabular-nums ${
                   conversionPercent === 100 
                     ? "bg-[var(--st-success-bg)] text-[var(--st-success)]" 
                     : "bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)]"
@@ -241,7 +241,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
               </div>
 
               {/* Milestone Steps */}
-              <div className="grid grid-cols-4 gap-1 text-[11px] text-center font-medium">
+              <div className="grid grid-cols-4 gap-1 text-[12.5px] text-center font-medium">
                 <div className={isContacted ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)]"}>
                   Contact
                 </div>
@@ -268,7 +268,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
             <div className="space-y-3">
               {fields.map(f => (
                 f.value ? (
-                  <div key={f.label} className="flex items-center text-[13px]">
+                  <div key={f.label} className="flex items-center text-[14.5px]">
                     <f.icon className="w-3.5 h-3.5 text-gray-400 mr-2.5 flex-shrink-0" />
                     <span className="text-gray-500 w-20 flex-shrink-0">{f.label}</span>
                     {f.isPhone && f.rawPhone ? (
@@ -321,12 +321,12 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
             return (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
-                <h3 className="text-[13px] font-bold text-gray-700 mb-3 flex items-center">
+                <h3 className="text-[14.5px] font-bold text-gray-700 mb-3 flex items-center">
                   <FileText className="w-4 h-4 mr-2 text-[#3D2616]" /> Additional Information
                 </h3>
                 <div className="space-y-3">
                   {metaFormName && (
-                    <div className="flex flex-col text-[13px]">
+                    <div className="flex flex-col text-[14.5px]">
                       <span className="text-gray-500 mb-0.5">Meta Lead Form</span>
                       <span className="text-indigo-700 font-semibold break-words">{String(metaFormName)}</span>
                     </div>
@@ -335,7 +335,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                     const labels = (lead.organization?.customFieldLabels as Record<string, string>) || {};
                     const displayName = labels[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
                     return (
-                      <div key={key} className="flex flex-col text-[13px]">
+                      <div key={key} className="flex flex-col text-[14.5px]">
                         <span className="text-gray-500 mb-0.5">{displayName}</span>
                         <span className="text-gray-800 font-medium break-words">{String(value)}</span>
                       </div>
@@ -357,11 +357,11 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
             return (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 mb-4 space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-                  <h3 className="text-[13px] font-bold text-gray-800 flex items-center">
+                  <h3 className="text-[14.5px] font-bold text-gray-800 flex items-center">
                     <Calendar className="w-4 h-4 mr-2 text-[#3D2616]" /> Site Visit History & Confirmation
                   </h3>
                   {currentSv.type === "Done" && (
-                    <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black px-2 py-0.5 rounded-full flex items-center">
+                    <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11.5px] font-black px-2 py-0.5 rounded-full flex items-center">
                       <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-600" /> Visit Done
                     </span>
                   )}
@@ -369,22 +369,22 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                 <div className="space-y-4">
                   {(hasHistory ? history : [currentSv]).map((log: any, idx: number) => (
-                    <div key={idx} className="flex flex-col text-[13px] border-l-2 border-[#3D2616] pl-3 py-1 space-y-1.5 bg-slate-50/50 p-2.5 rounded-r-lg">
+                    <div key={idx} className="flex flex-col text-[14.5px] border-l-2 border-[#3D2616] pl-3 py-1 space-y-1.5 bg-slate-50/50 p-2.5 rounded-r-lg">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-gray-800 flex items-center gap-1.5">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
                             log.type === "Done" ? "bg-emerald-100 text-emerald-800" :
                             log.type === "Rescheduled" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-800"
                           }`}>
                             {log.type || "Visit Log"}
                           </span>
                           {log.verifiedOtp && (
-                            <span className="text-emerald-700 font-bold text-[11px] flex items-center">
+                            <span className="text-emerald-700 font-bold text-[12.5px] flex items-center">
                               ✓ OTP: {log.verifiedOtp}
                             </span>
                           )}
                         </span>
-                        <span className="text-gray-400 text-[10px]">
+                        <span className="text-gray-400 text-[11.5px]">
                           <span suppressHydrationWarning>{formatDeterministicDateTime(log.timestamp || log.verifiedAt)}</span>
                         </span>
                       </div>
@@ -411,7 +411,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                       {log.measurements && (
                         <div className="text-xs text-gray-700 bg-white p-2 rounded border border-gray-200/80">
-                          <div className="font-bold text-[10px] text-gray-400 uppercase tracking-wider mb-0.5 flex items-center">
+                          <div className="font-bold text-[11.5px] text-gray-400 uppercase tracking-wider mb-0.5 flex items-center">
                             <Ruler className="w-3 h-3 mr-1 text-purple-600" /> Measurements
                           </div>
                           <div className="whitespace-pre-wrap font-medium text-gray-800">{log.measurements}</div>
@@ -420,11 +420,11 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                       {log.photos && Array.isArray(log.photos) && log.photos.length > 0 && (
                         <div className="pt-1">
-                          <div className="font-bold text-[10px] text-gray-500 uppercase tracking-wider mb-1 flex items-center justify-between">
+                          <div className="font-bold text-[11.5px] text-gray-500 uppercase tracking-wider mb-1 flex items-center justify-between">
                             <span className="flex items-center">
                               <Camera className="w-3 h-3 mr-1 text-pink-600" /> Site Photos ({log.photos.length})
                             </span>
-                            <span className="text-[9px] text-gray-400 font-normal">Click to zoom</span>
+                            <span className="text-[10.5px] text-gray-400 font-normal">Click to zoom</span>
                           </div>
                           <SiteVisitPhotoGallery
                             photos={log.photos}
@@ -453,17 +453,17 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
             {lead.tasks && lead.tasks.length > 0 && (
               <div className="mt-4 pt-4 border-t border-gray-100">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <h4 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">
                     Upcoming Follow-ups ({lead.tasks.length})
                   </h4>
-                  <span className="text-[10px] text-gray-400 font-medium">Latest on top</span>
+                  <span className="text-[11.5px] text-gray-400 font-medium">Latest on top</span>
                 </div>
                 <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
                   {lead.tasks.map((task: any) => (
                     <div key={task.id} className="flex items-center justify-between bg-purple-50/50 hover:bg-purple-50 p-2.5 rounded-lg border border-purple-100 transition-colors">
                       <div className="flex flex-col min-w-0 pr-2">
-                        <span className="text-[12px] font-bold text-gray-800 truncate">{task.title}</span>
-                        <span suppressHydrationWarning className="text-[10px] text-[#3D2616] font-semibold mt-0.5">
+                        <span className="text-[13.5px] font-bold text-gray-800 truncate">{task.title}</span>
+                        <span suppressHydrationWarning className="text-[11.5px] text-[#3D2616] font-semibold mt-0.5">
                           {formatDeterministicDateTime(task.dueDate)}
                         </span>
                       </div>
@@ -494,19 +494,19 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
               <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-walnut)] truncate tabular-nums">{lead.calls.length}</div>
-              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Total calls</div>
+              <div className="text-[12.5px] sm:text-[13.5px] text-[var(--st-ink-2)] mt-1 truncate">Total calls</div>
             </div>
             <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
               <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-ink)] truncate tabular-nums">
                 {formatDuration(lead.calls.reduce((s: number, c: any) => s + (c.duration ?? 0), 0))}
               </div>
-              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Total duration</div>
+              <div className="text-[12.5px] sm:text-[13.5px] text-[var(--st-ink-2)] mt-1 truncate">Total duration</div>
             </div>
             <div className="bg-[var(--st-field)] rounded-lgctl border-[1.5px] border-[var(--st-line)] p-3.5 sm:p-4 text-center min-w-0">
               <div className="text-[20px] sm:text-[26px] font-bold text-[var(--st-ink)] truncate tabular-nums">
                 <span suppressHydrationWarning>{lead.calls[0] ? timeAgo(lead.calls[0].createdAt) : "NA"}</span>
               </div>
-              <div className="text-[11px] sm:text-[12px] text-[var(--st-ink-2)] mt-1 truncate">Last call</div>
+              <div className="text-[12.5px] sm:text-[13.5px] text-[var(--st-ink-2)] mt-1 truncate">Last call</div>
             </div>
           </div>
 
@@ -520,10 +520,10 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
           {/* 4. Call History (Call Logs) */}
           <div className="st-card overflow-hidden">
             <div className="px-5 py-4 border-b border-[var(--st-line)] flex items-center justify-between">
-              <h2 className="text-[15px] font-bold text-[var(--st-ink)] flex items-center">
+              <h2 className="text-[16px] font-bold text-[var(--st-ink)] flex items-center">
                 <PhoneCall className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} /> Call history
               </h2>
-              <span className="text-[12px] text-[var(--st-ink-2)] tabular-nums">{lead.calls.length} call{lead.calls.length !== 1 ? "s" : ""}</span>
+              <span className="text-[13.5px] text-[var(--st-ink-2)] tabular-nums">{lead.calls.length} call{lead.calls.length !== 1 ? "s" : ""}</span>
             </div>
 
             <div className="divide-y divide-[var(--st-line)] max-h-[400px] overflow-y-auto">
@@ -532,8 +532,8 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                   <div className="w-10 h-10 bg-[var(--st-stone)] rounded-full flex items-center justify-center mx-auto mb-2 text-[var(--st-walnut)]">
                     <PhoneCall className="w-5 h-5" strokeWidth={1.6} />
                   </div>
-                  <div className="text-[13px] font-semibold text-[var(--st-ink)]">No calls logged yet</div>
-                  <div className="text-[12px] text-[var(--st-ink-2)] mt-0.5">Use the mobile app to make a call.</div>
+                  <div className="text-[14.5px] font-semibold text-[var(--st-ink)]">No calls logged yet</div>
+                  <div className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5">Use the mobile app to make a call.</div>
                 </div>
               ) : (
                 lead.calls.map((log: any) => (
@@ -573,10 +573,10 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                       <Camera className="w-4 h-4" />
                     </div>
                     <div>
-                      <h2 className="text-[14px] font-bold text-gray-800 leading-tight">
+                      <h2 className="text-[15.5px] font-bold text-gray-800 leading-tight">
                         Site Visit Inspection Photos ({photoList.length})
                       </h2>
-                      <p className="text-[11px] text-gray-400">
+                      <p className="text-[12.5px] text-gray-400">
                         High-definition photos captured on site • Click any image to open full viewer & download
                       </p>
                     </div>
@@ -584,12 +584,12 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                   <div className="flex items-center gap-2">
                     {sv.roomsToRenovate && (
-                      <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 flex items-center">
+                      <span className="text-[12.5px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 flex items-center">
                         <Home className="w-3 h-3 mr-1 text-indigo-500" /> {sv.roomsToRenovate}
                       </span>
                     )}
                     {sv.verifiedAt && (
-                      <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 font-bold flex items-center">
+                      <span className="text-[11.5px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 font-bold flex items-center">
                         <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-600" /> Verified
                       </span>
                     )}
@@ -745,10 +745,10 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
             return (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                  <h2 className="text-[14px] font-bold text-gray-800 flex items-center">
+                  <h2 className="text-[15.5px] font-bold text-gray-800 flex items-center">
                     <FileText className="w-4 h-4 mr-2 text-[#F59E0B]" /> Document Attachments
                   </h2>
-                  <span className="text-[11px] text-gray-400">{allDocuments.length} document{allDocuments.length !== 1 ? "s" : ""}</span>
+                  <span className="text-[12.5px] text-gray-400">{allDocuments.length} document{allDocuments.length !== 1 ? "s" : ""}</span>
                 </div>
 
                 <div className="p-4 bg-gray-50 border-b border-gray-100">
@@ -761,7 +761,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                       <div className="w-10 h-10 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-2">
                         <FileText className="w-5 h-5 text-[#F59E0B]" />
                       </div>
-                      <div className="text-[12px] font-semibold text-gray-600">No documents attached</div>
+                      <div className="text-[13.5px] font-semibold text-gray-600">No documents attached</div>
                     </div>
                   ) : (
                     allDocuments.map((doc: any) => (
@@ -778,12 +778,12 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                                 href={doc.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[13px] font-semibold text-gray-800 hover:text-blue-600 hover:underline flex items-center gap-1"
+                                className="text-[14.5px] font-semibold text-gray-800 hover:text-blue-600 hover:underline flex items-center gap-1"
                               >
                                 <span>{doc.name}</span>
                                 <ExternalLink className="w-3 h-3 text-gray-400 shrink-0" />
                               </a>
-                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full ${
                                 doc.category === "Current Quotation" 
                                   ? "bg-blue-50 text-blue-700 border border-blue-200"
                                   : doc.category === "Quotation History"
@@ -797,7 +797,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                                 {doc.category}
                               </span>
                             </div>
-                            <div suppressHydrationWarning className="text-[10px] text-gray-400 mt-0.5">
+                            <div suppressHydrationWarning className="text-[11.5px] text-gray-400 mt-0.5">
                               {doc.createdAt ? timeAgo(doc.createdAt) : "Attached"}
                               {doc.sizeLabel ? ` · ${doc.sizeLabel}` : ""}
                             </div>
@@ -807,7 +807,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors shrink-0 ml-3"
+                          className="inline-flex items-center gap-1 text-[12.5px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors shrink-0 ml-3"
                         >
                           <span>{doc.type === "upload" ? "View File" : "Open Link"}</span>
                           <ExternalLink className="w-3 h-3" />

@@ -63,7 +63,7 @@ export default function GlobalTutorialModal() {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-gray-900">App Academy</h3>
-                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Interactive Guides</p>
+                    <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">Interactive Guides</p>
                   </div>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function GlobalTutorialModal() {
                         <div className="truncate">
                           <div className="truncate">{guide.title.split(" & ")[0]}</div>
                           {isCurrentPage && (
-                            <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded font-extrabold ${
+                            <span className={`text-[10.5px] uppercase px-1.5 py-0.2 rounded font-extrabold ${
                               isActive ? "bg-white/20 text-white" : "bg-indigo-100 text-indigo-700"
                             }`}>
                               Current Page
@@ -104,7 +104,7 @@ export default function GlobalTutorialModal() {
                 })}
               </div>
 
-              <div className="p-3 bg-white border-t border-gray-200 text-[11px] text-gray-400 text-center font-medium">
+              <div className="p-3 bg-white border-t border-gray-200 text-[12.5px] text-gray-400 text-center font-medium">
                 Click any section above to review its rules & workflow.
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function GlobalTutorialModal() {
                       <h2 className="text-base md:text-lg font-black text-gray-900 truncate">
                         {activeGuide.title}
                       </h2>
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 uppercase">
+                      <span className="text-[11.5px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 uppercase">
                         {activeGuide.roleBadge}
                       </span>
                     </div>
@@ -198,7 +198,7 @@ export default function GlobalTutorialModal() {
                             <p className="text-xs text-gray-600 mt-1 leading-relaxed">{step.description}</p>
                             
                             {step.proTip && (
-                              <div className="mt-2.5 bg-amber-50 border border-amber-200/60 rounded-lg p-2 text-[11px] text-amber-900 font-medium flex items-start gap-1.5">
+                              <div className="mt-2.5 bg-amber-50 border border-amber-200/60 rounded-lg p-2 text-[12.5px] text-amber-900 font-medium flex items-start gap-1.5">
                                 <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                                 <div><strong className="font-bold text-amber-800">Pro-Tip:</strong> {step.proTip}</div>
                               </div>

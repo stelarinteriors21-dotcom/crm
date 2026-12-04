@@ -46,11 +46,11 @@ export default function InboxPage() {
           <div className="flex flex-col space-y-4">
             <div className="self-end bg-purple-100 text-purple-900 p-3 rounded-xl max-w-md rounded-br-none border border-purple-200">
               <p className="text-sm">Hi! Are you still looking for CRM software?</p>
-              <span className="text-[10px] text-purple-400 mt-1 block text-right flex items-center justify-end">09:30 AM <Check className="w-3 h-3 ml-1" /></span>
+              <span className="text-[11.5px] text-purple-400 mt-1 block text-right flex items-center justify-end">09:30 AM <Check className="w-3 h-3 ml-1" /></span>
             </div>
             <div className="self-start bg-white border border-gray-200 text-gray-800 p-3 rounded-xl max-w-md rounded-bl-none shadow-sm">
               <p className="text-sm">Yes, I am interested in the pricing plan you sent yesterday. Can we jump on a call?</p>
-              <span className="text-[10px] text-gray-400 mt-1 block">10:41 AM</span>
+              <span className="text-[11.5px] text-gray-400 mt-1 block">10:41 AM</span>
             </div>
           </div>
         </div>

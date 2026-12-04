@@ -142,13 +142,13 @@ ${reqStr || "No specific requirements logged."}
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-[#3D2616] hover:underline flex items-center mr-1"
+              className="text-[11.5px] text-[#3D2616] hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
             </button>
           )}
-          <div className="text-[10px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
+          <div className="text-[11.5px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
             {date ? date : (type || "None")}
           </div>
           {isExpanded ? (
@@ -162,45 +162,45 @@ ${reqStr || "No specific requirements logged."}
       {/* History Drawer */}
       {showHistory && (
         <div className="p-2.5 border-t border-gray-100 bg-white max-h-56 overflow-y-auto space-y-2">
-          <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1 flex items-center">
+          <div className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-1 flex items-center">
             <History className="w-3 h-3 mr-1 text-[#3D2616]" /> Site Visit History & Confirmation
           </div>
           {history.map((h: any, idx: number) => (
-            <div key={idx} className="text-[11px] border border-gray-100 rounded-lg p-2 bg-gray-50/60 space-y-1">
+            <div key={idx} className="text-[12.5px] border border-gray-100 rounded-lg p-2 bg-gray-50/60 space-y-1">
               <div className="font-bold text-gray-700 flex justify-between items-center">
-                <span className={`px-1.5 py-0.2 rounded text-[10px] ${
+                <span className={`px-1.5 py-0.2 rounded text-[11.5px] ${
                   h.type === "Done" ? "bg-emerald-100 text-emerald-800" :
                   h.type === "Rescheduled" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-800"
                 }`}>
                   {h.type}
                 </span>
-                <span className="text-gray-400 font-normal text-[10px]">
+                <span className="text-gray-400 font-normal text-[11.5px]">
                   {new Date(h.timestamp).toLocaleDateString()}
                 </span>
               </div>
-              {h.date && <div className="text-gray-500 text-[10px]">Date: {h.date} {h.time ? `| Time: ${h.time}` : ""}</div>}
+              {h.date && <div className="text-gray-500 text-[11.5px]">Date: {h.date} {h.time ? `| Time: ${h.time}` : ""}</div>}
               {h.verifiedOtp && (
-                <div className="text-emerald-700 font-bold text-[10px] flex items-center">
+                <div className="text-emerald-700 font-bold text-[11.5px] flex items-center">
                   <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-600" /> OTP Verified: {h.verifiedOtp}
                 </div>
               )}
               {h.roomsToRenovate && (
-                <div className="text-gray-600 text-[10px] flex items-center">
+                <div className="text-gray-600 text-[11.5px] flex items-center">
                   <Home className="w-3 h-3 mr-1 text-indigo-500 shrink-0" /> Rooms: {h.roomsToRenovate}
                 </div>
               )}
               {h.nextMeetingDate && (
-                <div className="text-gray-600 text-[10px] flex items-center">
+                <div className="text-gray-600 text-[11.5px] flex items-center">
                   <Calendar className="w-3 h-3 mr-1 text-emerald-500 shrink-0" /> Next: {new Date(h.nextMeetingDate).toLocaleDateString()}
                 </div>
               )}
               {h.measurements && (
-                <div className="text-gray-600 text-[10px] truncate" title={h.measurements}>
+                <div className="text-gray-600 text-[11.5px] truncate" title={h.measurements}>
                   📏 {h.measurements}
                 </div>
               )}
               {h.photos && h.photos.length > 0 && (
-                <div className="text-purple-700 text-[10px] font-medium flex items-center">
+                <div className="text-purple-700 text-[11.5px] font-medium flex items-center">
                   <Camera className="w-3 h-3 mr-1 text-purple-600" /> {h.photos.length} Photos Captured
                 </div>
               )}
@@ -213,7 +213,7 @@ ${reqStr || "No specific requirements logged."}
       {isExpanded && (
         <div className="p-3 border-t border-gray-100 bg-gray-50 rounded-b-lg space-y-3">
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1 flex items-center">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1 flex items-center">
               <MapPin className="w-3 h-3 mr-1" /> Site Visit Status
             </label>
             <select
@@ -327,7 +327,7 @@ ${reqStr || "No specific requirements logged."}
                 </span>
               </div>
 
-              <div className="space-y-1 text-[11px] text-emerald-800">
+              <div className="space-y-1 text-[12.5px] text-emerald-800">
                 {currentSiteVisit.roomsToRenovate && (
                   <div className="flex items-center">
                     <Home className="w-3.5 h-3.5 mr-1.5 text-emerald-600 shrink-0" />
@@ -347,8 +347,8 @@ ${reqStr || "No specific requirements logged."}
                   </div>
                 )}
                 {currentSiteVisit.measurements && (
-                  <div className="bg-white/80 p-2 rounded border border-emerald-200 text-gray-800 text-[11px] whitespace-pre-wrap">
-                    <div className="font-bold text-[10px] text-emerald-700 uppercase mb-0.5">Measurements:</div>
+                  <div className="bg-white/80 p-2 rounded border border-emerald-200 text-gray-800 text-[12.5px] whitespace-pre-wrap">
+                    <div className="font-bold text-[11.5px] text-emerald-700 uppercase mb-0.5">Measurements:</div>
                     {currentSiteVisit.measurements}
                   </div>
                 )}
@@ -357,7 +357,7 @@ ${reqStr || "No specific requirements logged."}
               <button
                 type="button"
                 onClick={() => setShowChecklistModal(true)}
-                className="w-full mt-1 py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer shadow-2xs"
+                className="w-full mt-1 py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[12.5px] font-bold transition-all flex items-center justify-center cursor-pointer shadow-2xs"
               >
                 <ClipboardCheck className="w-3.5 h-3.5 mr-1" /> View / Update Checklist Details
               </button>

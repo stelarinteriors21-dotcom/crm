@@ -27,7 +27,7 @@ export default function AddLeadButton({ isAdmin = false }: AddLeadButtonProps) {
     return (
       <Link 
         href="/add/single" 
-        className="ub on-dark text-[14px] px-2 cursor-pointer"
+        className="ub on-dark text-[15.5px] px-2 cursor-pointer"
         title="Add New Lead"
       >
         <span className="sm:hidden">+ Add</span>
@@ -42,7 +42,7 @@ export default function AddLeadButton({ isAdmin = false }: AddLeadButtonProps) {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="ub on-dark text-[14px] px-2 gap-1 cursor-pointer select-none"
+        className="ub on-dark text-[15.5px] px-2 gap-1 cursor-pointer select-none"
         title="Add Leads (Single or Bulk)"
         aria-expanded={isOpen}
       >
@@ -57,7 +57,7 @@ export default function AddLeadButton({ isAdmin = false }: AddLeadButtonProps) {
 
       {isOpen && (
         <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--st-field)] text-[var(--st-ink)] border-[1.5px] border-[var(--st-line)] rounded-card shadow-dialog z-[150] p-2 animate-in fade-in zoom-in-95 duration-150">
-          <div className="px-3 py-1.5 text-[11px] font-semibold text-[var(--st-ink-2)] border-b border-[var(--st-line)] mb-1">
+          <div className="px-3 py-1.5 text-[12.5px] font-semibold text-[var(--st-ink-2)] border-b border-[var(--st-line)] mb-1">
             Create &amp; ingest leads
           </div>
 
@@ -70,11 +70,11 @@ export default function AddLeadButton({ isAdmin = false }: AddLeadButtonProps) {
               <UserPlus className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[13px] font-bold text-[var(--st-ink)] flex items-center justify-between">
+              <div className="text-[14.5px] font-bold text-[var(--st-ink)] flex items-center justify-between">
                 <span>Single lead</span>
-                <span className="text-[11px] font-medium text-[var(--st-ink-2)]">Manual</span>
+                <span className="text-[12.5px] font-medium text-[var(--st-ink-2)]">Manual</span>
               </div>
-              <p className="text-[12px] text-[var(--st-ink-2)] mt-0.5 leading-snug">
+              <p className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5 leading-snug">
                 Add an individual lead with details &amp; stage
               </p>
             </div>
@@ -89,15 +89,15 @@ export default function AddLeadButton({ isAdmin = false }: AddLeadButtonProps) {
               <UploadCloud className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[13px] font-bold text-[var(--st-ink)] flex items-center justify-between">
+              <div className="text-[14.5px] font-bold text-[var(--st-ink)] flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   Bulk upload
                 </span>
-                <span className="text-[10px] font-semibold bg-[var(--st-stone)] text-[var(--st-ink)] border border-[var(--st-line)] px-1.5 py-0.5 rounded-chip">
+                <span className="text-[11.5px] font-semibold bg-[var(--st-stone)] text-[var(--st-ink)] border border-[var(--st-line)] px-1.5 py-0.5 rounded-chip">
                   Excel / PDF
                 </span>
               </div>
-              <p className="text-[12px] text-[var(--st-ink-2)] mt-0.5 leading-snug">
+              <p className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5 leading-snug">
                 Import contacts from Excel, CSV, or PDF
               </p>
             </div>

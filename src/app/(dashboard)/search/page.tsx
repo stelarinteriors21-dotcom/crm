@@ -80,7 +80,7 @@ export default async function SearchPage({
                     <h3 className="text-sm font-bold text-gray-900">{lead.name}</h3>
                     <p className="text-xs text-gray-500 mt-1">{lead.phone} • {lead.email || 'No email'}</p>
                   </div>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-800">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[11.5px] font-medium bg-gray-100 text-gray-800">
                     {lead.status}
                   </span>
                 </div>

@@ -161,20 +161,20 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
             <button 
               type="button"
               onClick={(e) => { e.stopPropagation(); setShowHistory(!showHistory); }}
-              className="text-[10px] text-[#3D2616] hover:underline flex items-center mr-1"
+              className="text-[11.5px] text-[#3D2616] hover:underline flex items-center mr-1"
               title="View History"
             >
               <History className="w-3 h-3 mr-0.5" /> History
             </button>
           )}
-          <div className="text-[10px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
+          <div className="text-[11.5px] text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded">
             {docLink ? "Has Docs" : "No Docs"}
           </div>
         </div>
       </div>
 
       {((lead.customFields as any)?.quotationFollowUpActive && !(lead.customFields as any)?.quotationApproved) && (
-        <div className="px-3 py-1.5 bg-blue-50/80 border-t border-blue-100 flex items-center justify-between text-[11px] text-blue-800">
+        <div className="px-3 py-1.5 bg-blue-50/80 border-t border-blue-100 flex items-center justify-between text-[12.5px] text-blue-800">
           <div className="flex items-center space-x-1.5">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
             <span className="font-bold">Follow-up:</span>
@@ -187,7 +187,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
               await recordQuotationFollowUpDone(lead.id);
               alert("Quotation follow-up logged! Next 1-day follow-up alert scheduled in 24 hours.");
             }}
-            className="text-[10px] bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-0.5 rounded shadow-sm transition-colors"
+            className="text-[11.5px] bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-0.5 rounded shadow-sm transition-colors"
             title="Record follow-up as completed for today"
           >
             Log Done
@@ -196,7 +196,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
       )}
 
       {((lead.customFields as any)?.revisionAlertActive && !(lead.customFields as any)?.quotationApproved) && (
-        <div className="px-3 py-1.5 bg-purple-50/80 border-t border-purple-100 flex items-center space-x-1.5 text-[11px] text-purple-800 font-semibold">
+        <div className="px-3 py-1.5 bg-purple-50/80 border-t border-purple-100 flex items-center space-x-1.5 text-[12.5px] text-purple-800 font-semibold">
           <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
           <span>Revision Requested: Prepare & send revised quote</span>
         </div>
@@ -204,12 +204,12 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
 
       {showHistory && (
         <div className="p-2 border-t border-gray-100 bg-white max-h-40 overflow-y-auto">
-          <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">Quotation History</div>
+          <div className="text-[11.5px] font-bold text-gray-500 uppercase mb-1">Quotation History</div>
           {history.map((h: any, idx: number) => (
-            <div key={idx} className="text-[11px] border-b border-gray-100 last:border-0 py-1">
+            <div key={idx} className="text-[12.5px] border-b border-gray-100 last:border-0 py-1">
               <div className="font-semibold text-gray-800 flex justify-between">
                 <span>{h.stage || h.status} {h.subStage ? `- ${h.subStage}` : ''}</span>
-                <span className="text-gray-400 font-normal text-[10px]">
+                <span className="text-gray-400 font-normal text-[11.5px]">
                   {h.timestamp ? new Date(h.timestamp).toLocaleDateString() : ''}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
                   href={normalizeDocumentHref(h.docLink)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] text-blue-500 hover:underline truncate block"
+                  className="text-[11.5px] text-blue-500 hover:underline truncate block"
                 >
                   {h.docName || h.docLink}
                 </a>
@@ -231,7 +231,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
       {isEditing && (
         <div className="p-3 border-t border-gray-100 bg-gray-50 rounded-b-lg space-y-3">
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1 flex items-center">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1 flex items-center">
               <FileText className="w-3 h-3 mr-1" /> Quotation Stage
             </label>
             <select
@@ -250,7 +250,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
               ))}
             </select>
             {!isSiteVisitCompleted && (
-              <p className="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 mt-1 font-medium">
+              <p className="text-[11.5px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 mt-1 font-medium">
                 🔒 Estimate, Revised, and Final options unlock once a Site Visit is marked as Done.
               </p>
             )}
@@ -259,7 +259,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
           {stage === "Estimate" && (
             <div className="p-2.5 bg-blue-50/70 border border-blue-100 rounded-lg space-y-2">
               <div>
-                <label className="block text-[11px] font-bold text-blue-800 uppercase flex items-center mb-1">
+                <label className="block text-[12.5px] font-bold text-blue-800 uppercase flex items-center mb-1">
                   <Layers className="w-3.5 h-3.5 mr-1 text-blue-600" /> Estimate Stage
                 </label>
                 <select
@@ -304,15 +304,15 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
           )}
 
           <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1.5 flex items-center justify-between">
+            <label className="block text-[12.5px] font-bold text-gray-500 uppercase mb-1.5 flex items-center justify-between">
               <span className="flex items-center">
                 <Upload className="w-3 h-3 mr-1" /> Quotation / Document File
                 {isDocMandatory ? (
-                  <span className="text-red-600 font-bold ml-1.5 text-[10px] bg-red-50 border border-red-200 px-1.5 py-0.5 rounded">
+                  <span className="text-red-600 font-bold ml-1.5 text-[11.5px] bg-red-50 border border-red-200 px-1.5 py-0.5 rounded">
                     * Mandatory
                   </span>
                 ) : (
-                  <span className="text-gray-400 font-normal ml-1.5 text-[10px]">
+                  <span className="text-gray-400 font-normal ml-1.5 text-[11.5px]">
                     (Optional)
                   </span>
                 )}
@@ -338,7 +338,7 @@ export default function QuotationDropdown({ lead }: { lead: any }) {
               }}
             />
             {hasError && (
-              <p className="text-[11px] text-red-600 mt-1 font-semibold flex items-center">
+              <p className="text-[12.5px] text-red-600 mt-1 font-semibold flex items-center">
                 ⚠️ A document file upload is required for this phase.
               </p>
             )}

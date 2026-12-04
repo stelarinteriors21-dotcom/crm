@@ -56,36 +56,36 @@ export default async function ReportsPage({ searchParams }: { searchParams: { ta
           {tab === "overview" ? (
             <>
               <div className="flex border-b border-gray-200 mb-6">
-                <button className="flex-1 py-3 text-[13px] font-bold text-[#3D2616] border-b-[3px] border-[#3D2616]">DAY</button>
-                <button className="flex-1 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">WEEK</button>
-                <button className="flex-1 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">MONTH</button>
-                <button className="flex-1 py-3 text-[13px] font-bold text-gray-500 hover:text-gray-700">YEAR</button>
+                <button className="flex-1 py-3 text-[14.5px] font-bold text-[#3D2616] border-b-[3px] border-[#3D2616]">DAY</button>
+                <button className="flex-1 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">WEEK</button>
+                <button className="flex-1 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">MONTH</button>
+                <button className="flex-1 py-3 text-[14.5px] font-bold text-gray-500 hover:text-gray-700">YEAR</button>
               </div>
 
               <div className="flex justify-end mb-6">
                 <button className="border border-[#3D2616] text-[#3D2616] px-3 py-1 rounded-full text-xs font-bold flex items-center shadow-sm">
-                  Today <span className="ml-1 text-[10px]">▼</span>
+                  Today <span className="ml-1 text-[11.5px]">▼</span>
                 </button>
               </div>
 
               <div className="flex justify-center space-x-4 mb-12">
                 <div className="bg-[#4d3691] text-white rounded-xl p-4 w-24 h-24 flex flex-col items-center justify-center shadow-md">
-                  <span className="text-[11px] font-bold tracking-wider mb-1">CALLS</span>
+                  <span className="text-[12.5px] font-bold tracking-wider mb-1">CALLS</span>
                   <span className="text-3xl font-bold">0</span>
                 </div>
                 <div className="bg-white border-2 border-gray-200 text-gray-700 rounded-xl p-4 w-24 h-24 flex flex-col items-center justify-center shadow-sm">
-                  <span className="text-[11px] font-bold tracking-wider mb-1">TIME</span>
+                  <span className="text-[12.5px] font-bold tracking-wider mb-1">TIME</span>
                   <span className="text-2xl font-bold">0s</span>
                 </div>
                 <div className="bg-white border-2 border-gray-200 text-gray-700 rounded-xl p-4 w-24 h-24 flex flex-col items-center justify-center shadow-sm">
-                  <span className="text-[11px] font-bold tracking-wider mb-1">SALES</span>
+                  <span className="text-[12.5px] font-bold tracking-wider mb-1">SALES</span>
                   <span className="text-2xl font-bold">₹0</span>
                 </div>
               </div>
 
               <div className="relative h-64 w-full pl-8 pb-8">
                 {/* Graph Y Axis */}
-                <div className="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-[10px] text-gray-400 font-medium">
+                <div className="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-[11.5px] text-gray-400 font-medium">
                   <span>1</span><span>0.9</span><span>0.8</span><span>0.7</span><span>0.6</span>
                   <span>0.5</span><span>0.4</span><span>0.3</span><span>0.2</span><span>0.1</span><span>0</span>
                 </div>
@@ -96,14 +96,14 @@ export default async function ReportsPage({ searchParams }: { searchParams: { ta
                   ))}
                 </div>
                 {/* Graph X Axis */}
-                <div className="absolute bottom-0 left-8 right-0 flex justify-between text-[9px] text-gray-400 font-medium transform -rotate-45 origin-top-left pt-2">
+                <div className="absolute bottom-0 left-8 right-0 flex justify-between text-[10.5px] text-gray-400 font-medium transform -rotate-45 origin-top-left pt-2">
                   <span>12 AM</span><span>02 AM</span><span>04 AM</span><span>06 AM</span><span>08 AM</span>
                   <span>10 AM</span><span>12 PM</span><span>02 PM</span><span>04 PM</span><span>06 PM</span>
                   <span>08 PM</span><span>10 PM</span>
                 </div>
               </div>
 
-              <div className="text-center mt-10 text-[13px] font-bold text-gray-600">
+              <div className="text-center mt-10 text-[14.5px] font-bold text-gray-600">
                 Calls Reports
               </div>
             </>

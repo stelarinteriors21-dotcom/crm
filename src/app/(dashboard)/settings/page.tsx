@@ -24,7 +24,7 @@ export default async function SettingsPage() {
         <h1 className="text-[26px] sm:text-[30px] leading-[1.15] font-bold text-[var(--st-ink)] tracking-[-0.01em]">
           Organization settings
         </h1>
-        <p className="text-[14px] text-[var(--st-ink-2)] mt-1">
+        <p className="text-[15.5px] text-[var(--st-ink-2)] mt-1">
           Configure Meta lead forms, sound overrides, field verification, escalations, and tags.
         </p>
       </div>

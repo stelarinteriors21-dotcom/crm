@@ -116,7 +116,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
                 <h2 className="text-base sm:text-lg font-bold text-gray-900 leading-tight">
                   Team Leave Management
                 </h2>
-                <span className="text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full flex items-center">
+                <span className="text-[11.5px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full flex items-center">
                   <ShieldCheck className="w-3 h-3 mr-0.5" /> Admin Only
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
             <div className="space-y-3">
               {/* Member Selector */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 uppercase mb-1">
+                <label className="block text-[12.5px] font-bold text-gray-600 uppercase mb-1">
                   Select Team Member
                 </label>
                 <select
@@ -179,7 +179,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
               {/* Date pickers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-600 uppercase mb-1">
+                  <label className="block text-[12.5px] font-bold text-gray-600 uppercase mb-1">
                     Start Date
                   </label>
                   <input 
@@ -191,7 +191,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-600 uppercase mb-1">
+                  <label className="block text-[12.5px] font-bold text-gray-600 uppercase mb-1">
                     End Date
                   </label>
                   <input 
@@ -281,7 +281,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
                             <span className="text-xs font-bold text-gray-900 truncate">
                               {memberName}
                             </span>
-                            <span className="text-[10px] font-semibold px-1.5 py-0.2 bg-gray-100 text-gray-600 rounded">
+                            <span className="text-[11.5px] font-semibold px-1.5 py-0.2 bg-gray-100 text-gray-600 rounded">
                               {memberRole}
                             </span>
                           </div>
@@ -292,7 +292,7 @@ export default function ManageLeavesModal({ onClose }: { onClose: () => void }) 
                       </div>
 
                       <div className="flex items-center space-x-2 shrink-0">
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${status.color}`}>
+                        <span className={`text-[11.5px] font-black px-2 py-0.5 rounded-full border ${status.color}`}>
                           {status.label}
                         </span>
                         <button 

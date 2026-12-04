@@ -112,7 +112,7 @@ export default async function DashboardLayout({
                   <path d="M78,50 C62,51 51,62 50,78 C49,62 38,51 22,50 C38,49 49,38 50,22 C51,38 62,49 78,50 Z" stroke="#F8F7F4" strokeWidth="2.5" />
                 </svg>
               </div>
-              <span className="font-bold text-[15px] md:text-[16px] truncate max-w-[140px] xs:max-w-[170px] sm:max-w-xs md:max-w-none text-[var(--st-paper)] tracking-[-0.01em]">
+              <span className="font-bold text-[16px] md:text-[16px] truncate max-w-[140px] xs:max-w-[170px] sm:max-w-xs md:max-w-none text-[var(--st-paper)] tracking-[-0.01em]">
                 {user?.organization?.name || "Stelar Interiors"}
               </span>
             </div>

@@ -70,7 +70,7 @@ export default function AnalyticsDateFilter({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] rounded-smctl bg-[var(--st-field)] text-[13px] font-semibold text-[var(--st-ink)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer"
+        className="flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] rounded-smctl bg-[var(--st-field)] text-[14.5px] font-semibold text-[var(--st-ink)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer"
         title={rangeLabel}
       >
         <Calendar className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} />
@@ -89,7 +89,7 @@ export default function AnalyticsDateFilter({
                     key={opt.value}
                     type="button"
                     onClick={() => selectPeriod(opt.value)}
-                    className={`w-full px-4 py-2 text-left text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full px-4 py-2 text-left text-[14.5px] flex items-center justify-between transition-colors cursor-pointer ${
                       active
                         ? "bg-[var(--st-stone)] text-[var(--st-walnut)] font-bold"
                         : "text-[var(--st-ink)] hover:bg-[var(--st-paper)]"
@@ -103,7 +103,7 @@ export default function AnalyticsDateFilter({
             </div>
 
             <form onSubmit={applyCustom} className="p-3.5 bg-[var(--st-paper)] space-y-2.5">
-              <div className="text-[11px] font-semibold text-[var(--st-ink-2)]">
+              <div className="text-[12.5px] font-semibold text-[var(--st-ink-2)]">
                 Custom date range
               </div>
               <div className="space-y-2">
@@ -111,21 +111,21 @@ export default function AnalyticsDateFilter({
                   type="date"
                   value={start}
                   onChange={(e) => setStart(e.target.value)}
-                  className="w-full h-10 px-2.5 text-[13px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
+                  className="w-full h-10 px-2.5 text-[14.5px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
                   required
                 />
                 <input
                   type="date"
                   value={end}
                   onChange={(e) => setEnd(e.target.value)}
-                  className="w-full h-10 px-2.5 text-[13px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
+                  className="w-full h-10 px-2.5 text-[14.5px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={!start || !end}
-                className="ub text-[13px] min-h-[36px] w-full justify-center"
+                className="ub text-[14.5px] min-h-[36px] w-full justify-center"
               >
                 Apply range
               </button>

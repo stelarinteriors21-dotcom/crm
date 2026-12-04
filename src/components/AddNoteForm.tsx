@@ -23,14 +23,14 @@ export default function AddNoteForm({ leadId }: { leadId: string }) {
         placeholder="Add a general note about this lead..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        className="w-full text-[14px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl px-3.5 py-2.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 resize-none bg-[var(--st-field)] transition-colors"
+        className="w-full text-[15.5px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl px-3.5 py-2.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 resize-none bg-[var(--st-field)] transition-colors"
         rows={3}
       />
       <div className="flex justify-end">
         <button
           type="submit"
           disabled={loading || !content.trim()}
-          className="ub text-[14px] min-h-[38px]"
+          className="ub text-[15.5px] min-h-[38px]"
         >
           {loading ? (
             <span className="inline-flex items-center gap-1.5">

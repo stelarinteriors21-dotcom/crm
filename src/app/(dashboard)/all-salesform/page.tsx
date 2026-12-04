@@ -22,10 +22,10 @@ export default function SalesformsPage() {
 
         {/* Tabs */}
         <div className="flex space-x-6 border-b border-gray-200 mb-6">
-          <button className="py-2 text-[15px] font-bold border-b-2 border-[#3D2616] text-gray-900">
+          <button className="py-2 text-[16px] font-bold border-b-2 border-[#3D2616] text-gray-900">
             Published
           </button>
-          <button className="py-2 text-[15px] font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+          <button className="py-2 text-[16px] font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700">
             Draft
           </button>
         </div>
@@ -56,7 +56,7 @@ export default function SalesformsPage() {
                 <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500 w-1/4">Name</th>
                 <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500 w-1/5">Events</th>
                 <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500 w-1/6">Status</th>
-                <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500 flex items-center">Status Updated On <span className="ml-1 text-[10px]">▼</span></th>
+                <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500 flex items-center">Status Updated On <span className="ml-1 text-[11.5px]">▼</span></th>
                 <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold text-gray-500">Status Updated by</th>
                 <th className="px-4 md:px-6 py-3 text-center text-xs font-semibold text-gray-500">Actions</th>
               </tr>

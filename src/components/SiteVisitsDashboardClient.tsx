@@ -57,7 +57,7 @@ export default function SiteVisitsDashboardClient({
             <h1 className="text-[18px] sm:text-[20px] font-bold text-[var(--st-ink)] leading-tight tracking-[-0.01em]">
               Site visits schedule
             </h1>
-            <p className="text-[12px] text-[var(--st-ink-2)]">
+            <p className="text-[13.5px] text-[var(--st-ink-2)]">
               Interactive calendar schedule with on-site remarks &amp; client notes
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function SiteVisitsDashboardClient({
             <button
               type="button"
               onClick={() => setViewMode("CALENDAR")}
-              className={`flex items-center gap-1.5 px-1 pb-3 text-[13px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-1 pb-3 text-[14.5px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
                 viewMode === "CALENDAR"
                   ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
                   : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
@@ -81,7 +81,7 @@ export default function SiteVisitsDashboardClient({
             <button
               type="button"
               onClick={() => setViewMode("LIST")}
-              className={`flex items-center gap-1.5 px-1 pb-3 text-[13px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-1 pb-3 text-[14.5px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
                 viewMode === "LIST"
                   ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
                   : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"

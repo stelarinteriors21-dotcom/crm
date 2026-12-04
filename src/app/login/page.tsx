@@ -80,7 +80,7 @@ export default function LoginPage() {
           <div className="w-16 h-16 rounded-card flex items-center justify-center bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] p-2.5 mb-3">
             <img src="/logo.png" alt="Stelar Interiors" className="w-full h-full object-contain" />
           </div>
-          <span className="text-[13px] font-semibold text-[var(--st-ink-2)]">Restoring session...</span>
+          <span className="text-[14.5px] font-semibold text-[var(--st-ink-2)]">Restoring session...</span>
         </div>
       </div>
     );
@@ -102,7 +102,7 @@ export default function LoginPage() {
               Stelar Interiors
             </span>
           </div>
-          <span className="text-[12px] font-semibold text-[var(--st-stone-2)]">
+          <span className="text-[13.5px] font-semibold text-[var(--st-stone-2)]">
             Client &amp; Sales Workspace
           </span>
         </div>
@@ -114,7 +114,7 @@ export default function LoginPage() {
             <div className="w-20 h-20 rounded-card overflow-hidden flex items-center justify-center bg-[var(--st-paper)] border-[1.5px] border-[var(--st-line)] p-2 mb-3">
               <img src="/logo.png" alt="Stelar Interiors" className="w-full h-full object-contain" />
             </div>
-            <span className="text-[11px] font-semibold text-[var(--st-ink-2)] bg-[var(--st-stone)] border border-[var(--st-line)] px-2.5 py-0.5 rounded-chip tracking-wide">
+            <span className="text-[12.5px] font-semibold text-[var(--st-ink-2)] bg-[var(--st-stone)] border border-[var(--st-line)] px-2.5 py-0.5 rounded-chip tracking-wide">
               Official CRM
             </span>
           </div>
@@ -124,12 +124,12 @@ export default function LoginPage() {
             as="h1"
             className="text-[28px] leading-[1.2] font-bold text-center text-[var(--st-ink)] mb-1"
           />
-          <p className="text-center text-[14px] text-[var(--st-ink-2)] mb-6">
+          <p className="text-center text-[15.5px] text-[var(--st-ink-2)] mb-6">
             Precision crafted, elegantly efficient.
           </p>
 
           {error && (
-            <div className="bg-[var(--st-danger-bg)] text-[var(--st-ink)] border border-[var(--st-danger)]/25 p-3 rounded-mdctl text-[14px] mb-5 flex items-start gap-2.5">
+            <div className="bg-[var(--st-danger-bg)] text-[var(--st-ink)] border border-[var(--st-danger)]/25 p-3 rounded-mdctl text-[15.5px] mb-5 flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-[var(--st-danger)] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -137,7 +137,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
             <div>
-              <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">
+              <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">
                 Email address
               </label>
               <input
@@ -146,13 +146,13 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="off"
-                className="w-full h-12 px-3.5 text-[15px] text-[var(--st-ink)] bg-[var(--st-field)] placeholder-[var(--st-ink-2)]/60 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                className="w-full h-12 px-3.5 text-[16px] text-[var(--st-ink)] bg-[var(--st-field)] placeholder-[var(--st-ink-2)]/60 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
                 placeholder="name@stelar.in"
               />
             </div>
 
             <div>
-              <label className="block text-[13px] font-semibold text-[var(--st-ink)] mb-1.5">
+              <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">
                 Password
               </label>
               <input
@@ -161,7 +161,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="new-password"
-                className="w-full h-12 px-3.5 text-[15px] text-[var(--st-ink)] bg-[var(--st-field)] placeholder-[var(--st-ink-2)]/60 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                className="w-full h-12 px-3.5 text-[16px] text-[var(--st-ink)] bg-[var(--st-field)] placeholder-[var(--st-ink-2)]/60 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
                 placeholder="••••••••"
               />
             </div>
@@ -175,7 +175,7 @@ export default function LoginPage() {
               >
                 {loading ? "Signing in..." : "Sign in to workspace"}
               </button>
-              <span className="text-[12px] text-[var(--st-ink-2)]">
+              <span className="text-[13.5px] text-[var(--st-ink-2)]">
                 Trivandrum Studio
               </span>
             </div>
@@ -183,7 +183,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <footer className="relative z-10 py-4 px-6 text-center text-[12px] text-[var(--st-ink-2)]">
+      <footer className="relative z-10 py-4 px-6 text-center text-[13.5px] text-[var(--st-ink-2)]">
         Stelar Interiors Pvt. Ltd. · Internal CRM System
       </footer>
     </div>

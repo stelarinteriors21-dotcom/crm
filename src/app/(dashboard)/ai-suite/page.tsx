@@ -82,7 +82,7 @@ export default function AISuitePage() {
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="font-bold text-gray-900">{tool.title}</h3>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${tool.statusColor}`}>
+                    <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-full ${tool.statusColor}`}>
                       • {tool.status}
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export default function AISuitePage() {
               </div>
               
               <div className="flex-1 mt-4">
-                <p className="text-[13px] text-gray-600 leading-relaxed">
+                <p className="text-[14.5px] text-gray-600 leading-relaxed">
                   {tool.details}
                 </p>
               </div>
@@ -120,7 +120,7 @@ export default function AISuitePage() {
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-gray-900">Request access to Lead-IQ</h2>
-                  <p className="text-[13px] text-gray-500 mt-1">We've prepared an email for your account manager. Send it automatically through your mail app, or copy it and send manually.</p>
+                  <p className="text-[14.5px] text-gray-500 mt-1">We've prepared an email for your account manager. Send it automatically through your mail app, or copy it and send manually.</p>
                 </div>
               </div>
               <button onClick={() => setShowLeadIQModal(false)} className="text-gray-400 hover:text-gray-700">
@@ -147,7 +147,7 @@ export default function AISuitePage() {
                 <button className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity">
                   <Copy className="w-4 h-4" />
                 </button>
-                <div className="text-[13px] text-gray-700 font-medium whitespace-pre-wrap leading-relaxed font-mono">
+                <div className="text-[14.5px] text-gray-700 font-medium whitespace-pre-wrap leading-relaxed font-mono">
                   Hi Team,{"\n\n"}
                   I'd like to request access to Lead-IQ for my workspace. Please enable it for us.{"\n\n"}
                   Here are my workspace details:{"\n\n"}
@@ -158,7 +158,7 @@ export default function AISuitePage() {
                 </div>
               </div>
               
-              <div className="mt-4 flex items-center text-[11px] text-gray-500">
+              <div className="mt-4 flex items-center text-[12.5px] text-gray-500">
                 <Info className="w-3.5 h-3.5 mr-1.5" />
                 Your workspace ID is included automatically so we can fast-track the approval.
               </div>

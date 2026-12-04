@@ -251,14 +251,14 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
               <button
                 type="button"
                 onClick={() => setActiveTab("PENDING")}
-                className={`py-3 text-[13px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
+                className={`py-3 text-[14.5px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
                   currentTab === "PENDING"
                     ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
                     : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
                 <span>New leads</span>
-                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                <span className={`text-[12.5px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
                   currentTab === "PENDING" ? "bg-[var(--st-walnut)] text-[var(--st-paper)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
                 }`}>
                   {pendingLeads.length}
@@ -269,14 +269,14 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
               <button
                 type="button"
                 onClick={() => setActiveTab("RNR")}
-                className={`py-3 text-[13px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
+                className={`py-3 text-[14.5px] border-b-2 -mb-[1px] transition-colors flex items-center gap-2 cursor-pointer ${
                   currentTab === "RNR"
                     ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
                     : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
                 }`}
               >
                 <span>RNR redials</span>
-                <span className={`text-[11px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
+                <span className={`text-[12.5px] px-2 py-0.5 rounded-chip font-bold tabular-nums ${
                   currentTab === "RNR" ? "bg-[var(--st-warning-bg)] text-[var(--st-warning)]" : "bg-[var(--st-stone)] text-[var(--st-ink-2)]"
                 }`}>
                   {rnrLeads.length}
@@ -300,27 +300,27 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
         <div className="px-5 sm:px-6 pt-5 pb-3 text-left border-b border-[var(--st-line)] bg-[var(--st-paper)]">
           {isRnrTab ? (
             <>
-              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[11px] font-semibold bg-[var(--st-warning-bg)] text-[var(--st-ink)] border border-[#8A5A00]/25 mb-2">
+              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[12.5px] font-semibold bg-[var(--st-warning-bg)] text-[var(--st-ink)] border border-[#8A5A00]/25 mb-2">
                 <Clock className="w-3 h-3 mr-1.5 text-[var(--st-warning)]" />
                 {slotLabel}
               </div>
               <h2 className="text-[20px] sm:text-[22px] font-bold text-[var(--st-ink)] tracking-[-0.01em] tabular-nums">
                 RNR redial queue ({rnrLeads.length})
               </h2>
-              <p className="text-[13px] text-[var(--st-ink-2)] mt-1">
+              <p className="text-[14.5px] text-[var(--st-ink-2)] mt-1">
                 All due unanswered leads in one scrollable list — call, snooze, or pass.
               </p>
             </>
           ) : (
             <>
-              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[11px] font-semibold bg-[var(--st-walnut)] text-[var(--st-paper)] mb-2">
+              <div className="inline-flex items-center px-2.5 py-1 rounded-chip text-[12.5px] font-semibold bg-[var(--st-walnut)] text-[var(--st-paper)] mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--st-saffron)] mr-1.5" />
                 New assignment
               </div>
               <h2 className="text-[20px] sm:text-[22px] font-bold text-[var(--st-ink)] tracking-[-0.01em] tabular-nums">
                 New leads assigned ({pendingLeads.length})
               </h2>
-              <p className="text-[13px] text-[var(--st-ink-2)] mt-1">
+              <p className="text-[14.5px] text-[var(--st-ink-2)] mt-1">
                 Incoming leads awaiting first response — call, snooze, or accept all below.
               </p>
             </>
@@ -338,11 +338,11 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
               >
                 <div className="flex items-start justify-between gap-2 mb-2.5">
                   <div className="min-w-0 flex-1">
-                    <div className="font-bold text-[15px] text-[var(--st-ink)] flex items-center gap-2 truncate">
+                    <div className="font-bold text-[16px] text-[var(--st-ink)] flex items-center gap-2 truncate">
                       <User className="w-4 h-4 text-[var(--st-walnut)] shrink-0" strokeWidth={1.6} />
                       <span className="truncate">{lead.name}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-[12px] text-[var(--st-ink-2)] font-medium mt-1 flex-wrap">
+                    <div className="flex items-center gap-3 text-[13.5px] text-[var(--st-ink-2)] font-medium mt-1 flex-wrap">
                       <span className="flex items-center gap-1 font-semibold text-[var(--st-ink)] tabular-nums">
                         <Phone className="w-3.5 h-3.5 text-[var(--st-ink-2)]" strokeWidth={1.6} />
                         {lead.phone || "--"}
@@ -361,16 +361,16 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                     {isRnrTab ? (
                       <>
                         {lead.status && (
-                          <span className="bg-[var(--st-stone)] text-[var(--st-ink)] text-[11px] font-semibold px-2 py-0.5 rounded-chip border border-[var(--st-line)]">
+                          <span className="bg-[var(--st-stone)] text-[var(--st-ink)] text-[12.5px] font-semibold px-2 py-0.5 rounded-chip border border-[var(--st-line)]">
                             {lead.status}
                           </span>
                         )}
-                        <span className="bg-[var(--st-warning-bg)] text-[var(--st-ink)] text-[11px] font-semibold px-2 py-0.5 rounded-chip border border-[#8A5A00]/25">
+                        <span className="bg-[var(--st-warning-bg)] text-[var(--st-ink)] text-[12.5px] font-semibold px-2 py-0.5 rounded-chip border border-[#8A5A00]/25">
                           RNR
                         </span>
                       </>
                     ) : (
-                      <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[11px] font-semibold px-2 py-0.5 rounded-chip">
+                      <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[12.5px] font-semibold px-2 py-0.5 rounded-chip">
                         {lead.source || "New"}
                       </span>
                     )}
@@ -382,7 +382,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                   <Link
                     href={`/leads/${lead.id}`}
                     onClick={() => handleCloseSnooze15()}
-                    className="ub sec text-[12px] min-h-[36px]"
+                    className="ub sec text-[13.5px] min-h-[36px]"
                   >
                     Open details
                   </Link>
@@ -394,7 +394,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                       onClick={() =>
                         isRnrTab ? handlePassRnr(lead) : handlePassPending(lead)
                       }
-                      className="px-2.5 h-9 rounded-chip bg-[var(--st-danger-bg)] hover:bg-[#f6d3d0] text-[var(--st-danger)] text-[12px] font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                      className="px-2.5 h-9 rounded-chip bg-[var(--st-danger-bg)] hover:bg-[#f6d3d0] text-[var(--st-danger)] text-[13.5px] font-bold transition-colors disabled:opacity-50 cursor-pointer"
                     >
                       {isBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : "Pass"}
                     </button>
@@ -405,7 +405,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                       onClick={() =>
                         isRnrTab ? handleSnoozeRnr(lead) : handleSnoozePending(lead)
                       }
-                      className="px-2.5 h-9 rounded-chip bg-[var(--st-stone)] hover:bg-[#e5dfd6] text-[var(--st-walnut)] border border-[var(--st-line-strong)] text-[12px] font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                      className="px-2.5 h-9 rounded-chip bg-[var(--st-stone)] hover:bg-[#e5dfd6] text-[var(--st-walnut)] border border-[var(--st-line-strong)] text-[13.5px] font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                     >
                       Snooze 15m
                     </button>
@@ -417,7 +417,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                         onClick={() =>
                           isRnrTab ? handleCallRnr(lead) : handleCallPending(lead)
                         }
-                        className="ub text-[13px] min-h-[36px] px-2"
+                        className="ub text-[14.5px] min-h-[36px] px-2"
                       >
                         Call now
                       </button>
@@ -436,7 +436,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
               <Link
                 href="/leads?callStatus=RNR"
                 onClick={() => handleCloseSnooze15()}
-                className="ub sec text-[13px]"
+                className="ub sec text-[14.5px]"
               >
                 View all RNR
               </Link>
@@ -445,7 +445,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                   type="button"
                   disabled={bulkBusy}
                   onClick={handleBulkPassRnr}
-                  className="ub danger text-[13px]"
+                  className="ub danger text-[14.5px]"
                 >
                   Pass all slot
                 </button>
@@ -453,7 +453,7 @@ export default function PendingLeadWatcher({ userId }: { userId?: string }) {
                   type="button"
                   disabled={bulkBusy}
                   onClick={handleBulkSnoozeRnr}
-                  className="ub text-[14px]"
+                  className="ub text-[15.5px]"
                 >
                   Snooze all 15m
                 </button>

@@ -437,7 +437,7 @@ export default function SiteVisitsCalendarView({
             <span className="font-black text-rose-700">{monthStats.overdueMonth}</span>
           </div>
         )}
-        <div className="ml-auto text-gray-400 text-[11px] font-medium hidden sm:block">
+        <div className="ml-auto text-gray-400 text-[12.5px] font-medium hidden sm:block">
           Click any site visit to view full details and add on-site notes
         </div>
       </div>
@@ -486,7 +486,7 @@ export default function SiteVisitsCalendarView({
                 </span>
 
                 {hasVisits && (
-                  <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                  <span className="text-[11.5px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
                     {visits.length} {visits.length === 1 ? "visit" : "visits"}
                   </span>
                 )}
@@ -513,14 +513,14 @@ export default function SiteVisitsCalendarView({
                         setIsNotesOpen(false);
                         setSelectedVisit(visit);
                       }}
-                      className={`w-full text-left p-1 sm:p-1.5 rounded-lg border text-[11px] leading-tight transition-all shadow-2xs truncate flex flex-col gap-0.5 cursor-pointer ${badgeStyle}`}
+                      className={`w-full text-left p-1 sm:p-1.5 rounded-lg border text-[12.5px] leading-tight transition-all shadow-2xs truncate flex flex-col gap-0.5 cursor-pointer ${badgeStyle}`}
                       title={`${visit.leadName} (${visit.time}) - Click to view notes`}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-extrabold truncate">{visit.leadName}</span>
-                        <span className="text-[10px] font-mono shrink-0 opacity-80">{visit.time}</span>
+                        <span className="text-[11.5px] font-mono shrink-0 opacity-80">{visit.time}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[10px] opacity-90 truncate">
+                      <div className="flex items-center gap-1.5 text-[11.5px] opacity-90 truncate">
                         {visit.gmapLink && visit.gmapLink !== "undefined" && visit.gmapLink.trim() !== "" ? (
                           <a
                             href={visit.gmapLink.startsWith("http") ? visit.gmapLink : `https://${visit.gmapLink}`}
@@ -544,7 +544,7 @@ export default function SiteVisitsCalendarView({
                             <ExternalLink className="w-2.5 h-2.5 shrink-0 opacity-80" />
                           </a>
                         ) : (
-                          <span className="text-gray-400 italic truncate text-[10px]">
+                          <span className="text-gray-400 italic truncate text-[11.5px]">
                             📍 No link
                           </span>
                         )}
@@ -559,7 +559,7 @@ export default function SiteVisitsCalendarView({
                 })}
 
                 {visits.length > 3 && (
-                  <div className="text-[10px] text-center font-bold text-indigo-600 hover:underline">
+                  <div className="text-[11.5px] text-center font-bold text-indigo-600 hover:underline">
                     +{visits.length - 3} more
                   </div>
                 )}
@@ -581,7 +581,7 @@ export default function SiteVisitsCalendarView({
                     {selectedVisit.leadName}
                   </h3>
                   <span
-                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                    className={`text-[11.5px] font-extrabold px-2 py-0.5 rounded-full border ${
                       selectedVisit.isDone
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : selectedVisit.isOverdue
@@ -623,9 +623,9 @@ export default function SiteVisitsCalendarView({
               {/* Client & Visit Quick Info Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="bg-gray-50 border border-gray-200/80 rounded-xl p-3 flex flex-col justify-between min-h-[72px]">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                  <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center justify-between">
                     <span>Documents Attached</span>
-                    <span className="text-[10px] font-semibold text-gray-400">
+                    <span className="text-[11.5px] font-semibold text-gray-400">
                       ({selectedVisit.fileAttachments?.length || 0})
                     </span>
                   </div>
@@ -659,7 +659,7 @@ export default function SiteVisitsCalendarView({
                 </div>
 
                 <div className="bg-gray-50 border border-gray-200/80 rounded-xl p-3 flex flex-col justify-between">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  <div className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                     Scheduled Location Link
                   </div>
                   <div className="flex items-center justify-between">
@@ -700,7 +700,7 @@ export default function SiteVisitsCalendarView({
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-600 mb-1">New Date</label>
+                      <label className="block text-[12.5px] font-bold text-gray-600 mb-1">New Date</label>
                       <input
                         type="date"
                         value={rescheduleDate}
@@ -709,7 +709,7 @@ export default function SiteVisitsCalendarView({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-600 mb-1">New Time</label>
+                      <label className="block text-[12.5px] font-bold text-gray-600 mb-1">New Time</label>
                       <input
                         type="time"
                         value={rescheduleTime}
@@ -741,7 +741,7 @@ export default function SiteVisitsCalendarView({
               {/* ── PREVIOUS NOTES DROPDOWN ACCORDION ── */}
               <div className="border-t border-gray-100 pt-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <span className="text-[12.5px] font-bold text-gray-400 uppercase tracking-wider">
                     Site Visit Notes
                   </span>
                   <Link
@@ -780,15 +780,15 @@ export default function SiteVisitsCalendarView({
                             key={nIdx}
                             className={`p-2.5 rounded-xl border text-xs leading-relaxed ${
                               isSystemNote
-                                ? "bg-gray-50/70 border-gray-200/80 text-gray-600 font-mono text-[11px]"
+                                ? "bg-gray-50/70 border-gray-200/80 text-gray-600 font-mono text-[12.5px]"
                                 : "bg-white border-gray-200 text-gray-800"
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1 pb-1 border-b border-gray-100/80">
-                              <span className="font-bold text-[11px] text-indigo-700">
+                              <span className="font-bold text-[12.5px] text-indigo-700">
                                 {note.user?.name || "Team Member"}
                               </span>
-                              <span className="text-[10px] text-gray-400">
+                              <span className="text-[11.5px] text-gray-400">
                                 {new Date(note.createdAt).toLocaleDateString()} at{" "}
                                 {new Date(note.createdAt).toLocaleTimeString([], {
                                   hour: "2-digit",
@@ -901,7 +901,7 @@ export default function SiteVisitsCalendarView({
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                    className={`text-[11.5px] font-extrabold px-2 py-0.5 rounded-full border ${
                       visit.isDone
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : visit.isOverdue

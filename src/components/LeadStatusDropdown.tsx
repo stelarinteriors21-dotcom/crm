@@ -70,7 +70,7 @@ export default function LeadStatusDropdown({
       {/* 1. PIPELINE STAGE BADGE (Automated Milestone) */}
       <span
         title={`Pipeline Stage: ${stageDisplayName}`}
-        className={`inline-flex items-center px-2.5 py-1 rounded-chip text-[12px] font-semibold tracking-wide ${stageClass}`}
+        className={`inline-flex items-center px-2.5 py-1 rounded-chip text-[13.5px] font-semibold tracking-wide ${stageClass}`}
       >
         <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${stageDotClass}`} />
         <span>Stage: {stageDisplayName}</span>
@@ -79,7 +79,7 @@ export default function LeadStatusDropdown({
       {/* 2. CALL STATUS BADGE (Reachability) */}
       <span
         title={`Call Status: ${effectiveCall}`}
-        className={`inline-flex items-center text-[12px] px-2.5 py-1 rounded-chip font-semibold ${callClass}`}
+        className={`inline-flex items-center text-[13.5px] px-2.5 py-1 rounded-chip font-semibold ${callClass}`}
       >
         <PhoneCall className="w-3 h-3 mr-1.5 opacity-80" />
         <span>Call: {effectiveCall}</span>
@@ -90,7 +90,7 @@ export default function LeadStatusDropdown({
         <button
           type="button"
           onClick={() => setShowHistoryModal(true)}
-          className="inline-flex items-center text-[11px] font-semibold text-[var(--st-walnut)] hover:text-[var(--st-ink)] bg-[var(--st-stone)] hover:bg-[#e5dfd6] border border-[var(--st-line)] px-2.5 py-1 rounded-chip transition-colors"
+          className="inline-flex items-center text-[12.5px] font-semibold text-[var(--st-walnut)] hover:text-[var(--st-ink)] bg-[var(--st-stone)] hover:bg-[#e5dfd6] border border-[var(--st-line)] px-2.5 py-1 rounded-chip transition-colors"
           title="View full status transition history"
         >
           <Clock className="w-3 h-3 mr-1" />
@@ -108,8 +108,8 @@ export default function LeadStatusDropdown({
                   <History className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-bold text-[var(--st-ink)] leading-none">Status audit trail</h3>
-                  <p className="text-[12px] text-[var(--st-ink-2)] mt-1">Timeline of past and current statuses</p>
+                  <h3 className="text-[16px] font-bold text-[var(--st-ink)] leading-none">Status audit trail</h3>
+                  <p className="text-[13.5px] text-[var(--st-ink-2)] mt-1">Timeline of past and current statuses</p>
                 </div>
               </div>
               <button
@@ -135,7 +135,7 @@ export default function LeadStatusDropdown({
                       Call: {effectiveCall}
                     </span>
                   </div>
-                  <span className="text-[10px] text-gray-400">Active Now</span>
+                  <span className="text-[11.5px] text-gray-400">Active Now</span>
                 </div>
               </div>
 
@@ -150,7 +150,7 @@ export default function LeadStatusDropdown({
                         <ArrowRight className="w-3 h-3 text-gray-400" />
                         <span className="text-gray-900">{DISPLAY_NAMES[item.to] || item.to}</span>
                       </div>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-gray-400">
+                      <div className="flex items-center gap-2 mt-1 text-[12.5px] text-gray-400">
                         <span>{formatDeterministicDateTime(item.changedAt)}</span>
                         {item.changedBy && (
                           <span className="flex items-center gap-1">

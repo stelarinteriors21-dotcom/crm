@@ -51,7 +51,7 @@ export default function BackToLeadsButton({ label = "Back to Leads" }: { label?:
     <a
       href={targetHref}
       onClick={handleClick}
-      className="flex items-center text-[13px] font-medium text-gray-500 hover:text-[#3D2616] mr-2 sm:mr-3 shrink-0 transition-colors cursor-pointer group select-none"
+      className="flex items-center text-[14.5px] font-medium text-gray-500 hover:text-[#3D2616] mr-2 sm:mr-3 shrink-0 transition-colors cursor-pointer group select-none"
       title="Back to filtered leads list"
     >
       <ArrowLeft className="w-4 h-4 mr-1 sm:mr-1.5 group-hover:-translate-x-0.5 transition-transform" />

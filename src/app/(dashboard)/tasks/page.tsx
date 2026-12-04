@@ -14,21 +14,21 @@ export default async function TasksPage() {
           <h1 className="text-[17px] font-bold text-gray-800 flex items-center">
             Tasks <RefreshCw className="w-4 h-4 ml-2 text-[#3D2616] cursor-pointer" />
           </h1>
-          <div className="text-[11px] text-gray-400 mt-0.5">
+          <div className="text-[12.5px] text-gray-400 mt-0.5">
             Never miss a followup by creating task <span className="text-[#3D2616] underline cursor-pointer">Learn More</span>
           </div>
         </div>
-        <button className="flex items-center text-[#3D2616] border border-purple-200 bg-purple-50 px-4 py-2 rounded text-[13px] font-bold hover:bg-purple-100 transition-colors">
+        <button className="flex items-center text-[#3D2616] border border-purple-200 bg-purple-50 px-4 py-2 rounded text-[14.5px] font-bold hover:bg-purple-100 transition-colors">
           <Upload className="w-4 h-4 mr-2" /> Upload tasks
         </button>
       </div>
 
       {/* Tabs */}
       <div className="px-4 md:px-6 pt-2 border-b border-gray-100 flex items-center space-x-6 shrink-0 bg-white">
-        <button className="text-[#3D2616] text-[13px] font-bold border-b-[3px] border-[#3D2616] pb-3 -mb-[2px]">
+        <button className="text-[#3D2616] text-[14.5px] font-bold border-b-[3px] border-[#3D2616] pb-3 -mb-[2px]">
           Call Followups <SettingsIcon className="w-3.5 h-3.5 ml-1 inline text-gray-400" />
         </button>
-        <button className="text-gray-500 text-[13px] font-bold hover:text-gray-700 pb-3 -mb-[2px]">
+        <button className="text-gray-500 text-[14.5px] font-bold hover:text-gray-700 pb-3 -mb-[2px]">
           Todo
         </button>
       </div>
@@ -46,10 +46,10 @@ export default async function TasksPage() {
         </div>
 
         <div className="flex border border-gray-200 rounded overflow-hidden">
-          <button className="bg-purple-50 text-[#3D2616] border-r border-purple-200 px-3 py-1.5 text-[11px] font-bold flex items-center">
+          <button className="bg-purple-50 text-[#3D2616] border-r border-purple-200 px-3 py-1.5 text-[12.5px] font-bold flex items-center">
             <User className="w-3.5 h-3.5 mr-1.5" /> Me
           </button>
-          <button className="bg-white text-gray-500 px-3 py-1.5 text-[11px] font-bold flex items-center hover:bg-gray-50">
+          <button className="bg-white text-gray-500 px-3 py-1.5 text-[12.5px] font-bold flex items-center hover:bg-gray-50">
             Te... <ChevronDown className="w-3.5 h-3.5 ml-1" />
           </button>
         </div>
@@ -64,12 +64,12 @@ export default async function TasksPage() {
 
       {/* Table Toolbar */}
       <div className="px-4 md:px-6 py-2 border-b border-gray-100 flex items-center justify-between shrink-0 bg-white">
-        <div className="text-[11px] font-bold text-gray-800">{dbTasks.length} matching tasks</div>
+        <div className="text-[12.5px] font-bold text-gray-800">{dbTasks.length} matching tasks</div>
         <div className="flex items-center space-x-4">
-          <button className="flex items-center text-gray-500 hover:text-gray-700 text-[11px] font-bold">
+          <button className="flex items-center text-gray-500 hover:text-gray-700 text-[12.5px] font-bold">
             <Download className="w-3.5 h-3.5 mr-1" /> Download
           </button>
-          <div className="text-[11px] text-gray-500 flex items-center">
+          <div className="text-[12.5px] text-gray-500 flex items-center">
             Sorted by Due date <MenuIcon className="w-3.5 h-3.5 ml-1" />
           </div>
         </div>
@@ -82,13 +82,13 @@ export default async function TasksPage() {
             <thead className="bg-[#F4F5F7] border-b border-gray-200">
               <tr>
                 <th className="px-4 py-3 text-left w-10"><input type="checkbox" className="rounded border-gray-300" /></th>
-                <th className="px-4 py-3 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider">Task Name</th>
-                <th className="px-4 py-3 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider">Description</th>
-                <th className="px-4 py-3 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider">Assignee</th>
-                <th className="px-4 py-3 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center justify-center">Due Date <span className="ml-1 text-[8px]">▼</span></th>
-                <th className="px-4 py-3 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider">Priority</th>
-                <th className="px-4 py-3 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-4 py-3 text-left text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Task Name</th>
+                <th className="px-4 py-3 text-left text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Description</th>
+                <th className="px-4 py-3 text-center text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Assignee</th>
+                <th className="px-4 py-3 text-center text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-4 py-3 text-center text-[12.5px] font-bold text-gray-500 uppercase tracking-wider flex items-center justify-center">Due Date <span className="ml-1 text-[8px]">▼</span></th>
+                <th className="px-4 py-3 text-center text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Priority</th>
+                <th className="px-4 py-3 text-center text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -102,17 +102,17 @@ export default async function TasksPage() {
                 return (
                   <tr key={task.id} className="hover:bg-gray-50 transition-colors group">
                     <td className="px-4 py-3"><input type="checkbox" className="rounded border-gray-300" /></td>
-                    <td className="px-4 py-3 text-[13px] font-bold text-[#3D2616] hover:underline cursor-pointer flex items-center">
+                    <td className="px-4 py-3 text-[14.5px] font-bold text-[#3D2616] hover:underline cursor-pointer flex items-center">
                       {task.lead?.name || "Unknown Lead"} <ExternalLinkIcon className="w-3 h-3 ml-1 text-gray-400" />
                     </td>
-                    <td className="px-4 py-3 text-[13px] text-gray-400 italic">{task.title || "No description"}</td>
+                    <td className="px-4 py-3 text-[14.5px] text-gray-400 italic">{task.title || "No description"}</td>
                     <td className="px-4 py-3 text-center">
-                      <div className="w-6 h-6 rounded-full bg-[#EFECE6] text-[#3D2616] flex items-center justify-center text-[9px] font-bold mx-auto border border-white shadow-sm">SI</div>
+                      <div className="w-6 h-6 rounded-full bg-[#EFECE6] text-[#3D2616] flex items-center justify-center text-[10.5px] font-bold mx-auto border border-white shadow-sm">SI</div>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`text-[11px] font-bold tracking-wider ${isLate ? "text-red-600" : "text-green-600"}`}>{isLate ? "LATE" : "PENDING"}</span>
+                      <span className={`text-[12.5px] font-bold tracking-wider ${isLate ? "text-red-600" : "text-green-600"}`}>{isLate ? "LATE" : "PENDING"}</span>
                     </td>
-                    <td className={`px-4 py-3 text-center text-[13px] flex items-center justify-center ${isLate ? "text-red-500" : "text-gray-600"}`}>
+                    <td className={`px-4 py-3 text-center text-[14.5px] flex items-center justify-center ${isLate ? "text-red-500" : "text-gray-600"}`}>
                       {formatDistanceToNow(new Date(task.dueDate), { addSuffix: true })} <ChevronDown className="w-3 h-3 ml-1" />
                     </td>
                     <td className="px-4 py-3 text-center">
@@ -135,7 +135,7 @@ export default async function TasksPage() {
       
       {/* Footer */}
       <div className="h-12 border-t border-gray-100 flex items-center justify-end px-4 md:px-6 bg-white shrink-0 absolute bottom-0 w-full space-x-2">
-        <div className="text-[11px] text-gray-500 mr-2">1-1 of 1</div>
+        <div className="text-[12.5px] text-gray-500 mr-2">1-1 of 1</div>
         <button className="w-6 h-6 rounded border border-gray-200 bg-white text-gray-400 flex items-center justify-center hover:bg-gray-50">&lt;</button>
         <button className="w-6 h-6 rounded border border-gray-200 bg-white text-gray-400 flex items-center justify-center hover:bg-gray-50">&gt;</button>
       </div>
@@ -147,7 +147,7 @@ export default async function TasksPage() {
 function FilterDropdown({ label, value, icon }: any) {
   return (
     <div className="relative flex-1 max-w-[140px]">
-      <button className="w-full flex items-center justify-between border border-gray-200 bg-white rounded px-2.5 py-1.5 text-[11px] hover:border-gray-300">
+      <button className="w-full flex items-center justify-between border border-gray-200 bg-white rounded px-2.5 py-1.5 text-[12.5px] hover:border-gray-300">
         <div className="flex items-center text-gray-400">
           {icon && <span className="mr-1.5">{icon}</span>}
           {label}

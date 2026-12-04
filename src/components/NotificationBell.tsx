@@ -99,18 +99,18 @@ export default function NotificationBell({ tasks = [] }: { tasks: any[] }) {
       {isOpen && (
         <div className="origin-top-right absolute -right-16 sm:right-0 mt-2 w-[320px] sm:w-96 rounded-card shadow-dialog bg-[var(--st-field)] text-[var(--st-ink)] border-[1.5px] border-[var(--st-line)] z-[70] flex flex-col overflow-hidden">
           <div className="p-3.5 border-b border-[var(--st-line)] bg-[var(--st-paper)] flex justify-between items-center">
-            <h3 className="text-[14px] font-bold text-[var(--st-ink)] flex items-center">
+            <h3 className="text-[15.5px] font-bold text-[var(--st-ink)] flex items-center">
               <Calendar className="w-4 h-4 mr-2 text-[var(--st-walnut)]" />
               Follow-ups &amp; site visits
             </h3>
-            <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[11px] font-bold px-2 py-0.5 rounded-chip tabular-nums">
+            <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[12.5px] font-bold px-2 py-0.5 rounded-chip tabular-nums">
               {taskList.length}
             </span>
           </div>
           
           <div className="max-h-[350px] overflow-y-auto p-2 space-y-1">
             {taskList.length === 0 ? (
-              <div className="p-6 text-center text-[var(--st-ink-2)] text-[13px] font-medium">
+              <div className="p-6 text-center text-[var(--st-ink-2)] text-[14.5px] font-medium">
                 No active follow-ups or site visit notifications.
               </div>
             ) : (
@@ -126,21 +126,21 @@ export default function NotificationBell({ tasks = [] }: { tasks: any[] }) {
                     className="block p-3 rounded-lgctl hover:bg-[var(--st-stone)] transition-colors border border-transparent hover:border-[var(--st-line)] relative group text-left"
                   >
                     <div className="flex justify-between items-start mb-1">
-                      <span className="font-bold text-[var(--st-ink)] text-[14px] truncate pr-2">{task.lead?.name || "Lead"}</span>
-                      <span className="text-[11px] font-semibold text-[var(--st-walnut)] whitespace-nowrap bg-[var(--st-stone)] border border-[var(--st-line)] px-2 py-0.5 rounded-chip tabular-nums">
+                      <span className="font-bold text-[var(--st-ink)] text-[15.5px] truncate pr-2">{task.lead?.name || "Lead"}</span>
+                      <span className="text-[12.5px] font-semibold text-[var(--st-walnut)] whitespace-nowrap bg-[var(--st-stone)] border border-[var(--st-line)] px-2 py-0.5 rounded-chip tabular-nums">
                         {new Date(task.dueDate).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
-                    <p className="text-[12px] text-[var(--st-ink-2)] line-clamp-2">{task.title}</p>
+                    <p className="text-[13.5px] text-[var(--st-ink-2)] line-clamp-2">{task.title}</p>
                     
                     <div className="mt-2 flex items-center justify-between pt-2 border-t border-[var(--st-line)]">
-                      <span className="text-[11px] font-medium text-[var(--st-ink-2)]">
+                      <span className="text-[12.5px] font-medium text-[var(--st-ink-2)]">
                         {isSiteVisit ? "Field visit" : "Call task"}
                       </span>
                       <button
                         onClick={(e) => handleCompleteTask(e, task)}
                         disabled={loadingTasks.includes(task.id)}
-                        className="inline-flex items-center text-[12px] font-bold bg-[var(--st-success-bg)] text-[var(--st-success)] hover:bg-[#d7eadf] px-2.5 py-1 rounded-chip transition-colors cursor-pointer"
+                        className="inline-flex items-center text-[13.5px] font-bold bg-[var(--st-success-bg)] text-[var(--st-success)] hover:bg-[#d7eadf] px-2.5 py-1 rounded-chip transition-colors cursor-pointer"
                         title="Mark Task Complete & Clear Notification"
                       >
                         <Check className="w-3.5 h-3.5 mr-1 text-[var(--st-success)]" />

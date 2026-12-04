@@ -43,7 +43,7 @@ export default function DuplicatesPage() {
               <input type="checkbox" className="w-4 h-4 mr-3 border-gray-300 rounded text-[#4d3691] focus:ring-[#4d3691]" />
               <div>
                 <div>Select all</div>
-                <div className="text-[10px] text-gray-400 font-normal -mt-0.5">(0 / 9) Selected</div>
+                <div className="text-[11.5px] text-gray-400 font-normal -mt-0.5">(0 / 9) Selected</div>
               </div>
             </label>
             <button className="bg-[#b8a6eb] text-white px-4 py-1.5 rounded text-sm font-medium opacity-80 cursor-not-allowed shadow-sm">
@@ -58,7 +58,7 @@ export default function DuplicatesPage() {
                 <div className="flex items-center">
                   <input type="checkbox" className="w-4 h-4 mr-4 border-gray-300 rounded text-[#4d3691] focus:ring-[#4d3691]" />
                   <div>
-                    <div className="text-[15px] font-bold text-[#4d3691]">{dup.phone}</div>
+                    <div className="text-[16px] font-bold text-[#4d3691]">{dup.phone}</div>
                     <div className="text-xs text-gray-400 mt-0.5">{dup.count} Leads</div>
                   </div>
                 </div>

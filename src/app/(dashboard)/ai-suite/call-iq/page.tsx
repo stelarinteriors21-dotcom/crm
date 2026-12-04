@@ -10,7 +10,7 @@ export default function CallIQPage() {
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center">
               <Sparkles className="w-6 h-6 mr-3 text-[#4d3691] fill-current" />
-              Call-IQ <span className="ml-2 text-[10px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded border border-purple-200">BETA</span> <RefreshCw className="w-4 h-4 ml-2 text-gray-400 cursor-pointer hover:text-gray-600" />
+              Call-IQ <span className="ml-2 text-[11.5px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded border border-purple-200">BETA</span> <RefreshCw className="w-4 h-4 ml-2 text-gray-400 cursor-pointer hover:text-gray-600" />
             </h1>
             <p className="text-sm text-gray-500 mt-1 pl-9">
               Your intelligent assistants <span className="text-[#3D2616] border-b border-purple-200 cursor-pointer ml-1">Learn More</span>

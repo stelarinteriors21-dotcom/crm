@@ -28,7 +28,7 @@ export default function LeadsHeaderActions({
         {isAdmin && (
           <Link
             href="/settings#meta-forms"
-            className="hidden sm:inline-flex items-center px-3 h-9 text-[12px] font-semibold text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] rounded-smctl transition-colors mb-2"
+            className="hidden sm:inline-flex items-center px-3 h-9 text-[13.5px] font-semibold text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] rounded-smctl transition-colors mb-2"
             title="Choose which Meta Lead Forms are shown in Leads"
           >
             <Layers className="w-3.5 h-3.5 mr-1.5 text-[var(--st-walnut)]" />
@@ -43,7 +43,7 @@ export default function LeadsHeaderActions({
               url.searchParams.delete('view');
               router.push(url.pathname + url.search);
             }}
-            className={`flex items-center px-1 pb-2.5 text-[13px] border-b-2 -mb-[1px] transition-colors ${!isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
+            className={`flex items-center px-1 pb-2.5 text-[14.5px] border-b-2 -mb-[1px] transition-colors ${!isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
           >
             <List className="w-3.5 h-3.5 mr-1.5" /> Table
           </button>
@@ -53,7 +53,7 @@ export default function LeadsHeaderActions({
               url.searchParams.set('view', 'kanban');
               router.push(url.pathname + url.search);
             }}
-            className={`flex items-center px-1 pb-2.5 text-[13px] border-b-2 -mb-[1px] transition-colors ${isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
+            className={`flex items-center px-1 pb-2.5 text-[14.5px] border-b-2 -mb-[1px] transition-colors ${isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
           >
             <LayoutGrid className="w-3.5 h-3.5 mr-1.5" /> Board
           </button>
