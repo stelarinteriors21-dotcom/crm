@@ -16,7 +16,7 @@ export default function SmartCallButton({
   leadId,
   leadName,
   phone,
-  className = "flex items-center px-3 py-1.5 text-[12px] font-bold text-white bg-[#4f46e5] rounded-lg hover:bg-purple-800 transition-colors shadow-sm",
+  className = "flex items-center px-3.5 py-1.5 text-[12px] font-bold text-[#F8F7F4] bg-[#3D2616] rounded-smctl hover:bg-[#52341F] transition-colors",
   label = "Call Now",
   showIcon = true,
 }: SmartCallButtonProps) {

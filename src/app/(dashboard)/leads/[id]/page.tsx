@@ -144,14 +144,14 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
   if (isConverted) conversionPercent = 100;
 
   return (
-    <div className="min-h-full bg-[#f8fafc] -m-3 md:-m-6 flex flex-col">
+    <div className="min-h-full bg-[var(--st-paper)] -m-3 md:-m-6 flex flex-col">
       
       {/* Top Bar */}
-      <div className="bg-white border-b border-gray-200 px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sticky -top-3 md:-top-6 z-10 shadow-2xs">
+      <div className="bg-[var(--st-field)] border-b-[1.5px] border-[var(--st-line)] px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sticky -top-3 md:-top-6 z-10">
         <div className="flex items-center min-w-0 mr-2">
           <BackToLeadsButton />
-          <span className="text-gray-300 mr-2 shrink-0">/</span>
-          <span className="text-[14px] font-bold text-gray-800 truncate">{lead.name}</span>
+          <span className="text-[var(--st-line-strong)] mx-2 shrink-0">/</span>
+          <span className="text-[14px] font-bold text-[var(--st-ink)] truncate">{lead.name}</span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <LeadTagSelector leadId={lead.id} initialTag={lead.tag} customTags={customTags} isAdmin={isAdmin} />
@@ -161,7 +161,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
           <Link
             href={`/leads/${lead.id}/edit`}
-            className="flex items-center px-3 py-1.5 text-[12px] font-bold text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            className="flex items-center px-3 py-1.5 text-[12px] font-semibold text-[var(--st-ink)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors"
           >
             <Edit3 className="w-3.5 h-3.5 mr-1.5" /> Edit
           </Link>
@@ -174,25 +174,25 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
               leadName={`${lead.name} (Alt)`} 
               phone={altPhone} 
               label="Call Alt" 
-              className="flex items-center px-3 py-1.5 text-[12px] font-bold text-[#4f46e5] bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 transition-colors shadow-xs"
+              className="flex items-center px-3 py-1.5 text-[12px] font-bold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors"
             />
           )}
         </div>
       </div>
 
-      <div className="w-full max-w-7xl mx-auto p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row gap-6 items-start">
+      <div className="w-full max-w-[1240px] mx-auto p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row gap-6 items-start">
 
         {/* Left Column */}
         <div className="w-full lg:w-80 lg:shrink-0 space-y-4">
 
           {/* Profile Card */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div className="st-card p-4 sm:p-5">
             <div className="flex items-center mb-3">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E8E2F7] text-[#4f46e5] flex items-center justify-center text-lg sm:text-xl font-black mr-3 sm:mr-4 flex-shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--st-walnut)] text-[var(--st-paper)] flex items-center justify-center text-lg sm:text-xl font-bold mr-3 sm:mr-4 flex-shrink-0">
                 {initials}
               </div>
               <div className="flex-1 min-w-0">
-                <h1 className="text-[15px] sm:text-[16px] font-bold text-gray-900 truncate">{lead.name}</h1>
+                <h1 className="text-[16px] sm:text-[17px] font-bold text-[var(--st-ink)] truncate tracking-[-0.01em]">{lead.name}</h1>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   <LeadStatusDropdown 
                     leadId={lead.id} 
@@ -208,61 +208,51 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
               </div>
             </div>
 
-            {/* Conversion Completion Bar */}
-            <div className="mb-3.5 p-3 bg-slate-50/80 rounded-xl border border-gray-100">
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-bold text-gray-700 flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${conversionPercent === 100 ? "bg-emerald-500" : "bg-[#4f46e5] animate-pulse"}`} />
-                  Conversion Progress
+            {/* Conversion Completion Bar · 4 Stage Segments (Sheet J-01) */}
+            <div className="mb-4 p-3.5 bg-[var(--st-paper)] rounded-lgctl border border-[var(--st-line)]">
+              <div className="flex items-center justify-between text-[12px] mb-2.5">
+                <span className="font-semibold text-[var(--st-ink)] flex items-center gap-1.5">
+                  <span className={`w-2 h-2 rounded-full ${conversionPercent === 100 ? "bg-[var(--st-success)]" : "bg-[var(--st-saffron)]"}`} />
+                  Conversion progress
                 </span>
-                <span className={`font-bold px-2 py-0.5 rounded-full text-[11px] ${
+                <span className={`font-bold px-2 py-0.5 rounded-chip text-[11px] tabular-nums ${
                   conversionPercent === 100 
-                    ? "bg-emerald-100 text-emerald-800 border border-emerald-200" 
-                    : conversionPercent >= 50
-                    ? "bg-purple-100 text-purple-800 border border-purple-200"
-                    : "bg-blue-100 text-blue-800 border border-blue-200"
+                    ? "bg-[var(--st-success-bg)] text-[var(--st-success)]" 
+                    : "bg-[var(--st-stone)] text-[var(--st-walnut)] border border-[var(--st-line)]"
                 }`}>
                   {conversionPercent}%
                 </span>
               </div>
 
-              {/* Progress Track */}
-              <div className="w-full bg-gray-200/90 rounded-full h-2 overflow-hidden mb-2.5">
-                <div 
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    conversionPercent === 100 
-                      ? "bg-emerald-500" 
-                      : "bg-gradient-to-r from-[#4f46e5] to-[#7c3aed]"
-                  }`}
-                  style={{ width: `${conversionPercent}%` }}
-                />
+              {/* 4 Stage Segments */}
+              <div className="grid grid-cols-4 gap-1 mb-2.5">
+                {[isContacted, isSiteVisitDone, isQuotationDone, isConverted].map((done, idx) => (
+                  <div
+                    key={idx}
+                    className={`h-1 rounded-full transition-colors ${
+                      done
+                        ? idx === 3
+                          ? "bg-[var(--st-success)]"
+                          : "bg-[var(--st-walnut)]"
+                        : "bg-[var(--st-line)]"
+                    }`}
+                  />
+                ))}
               </div>
 
               {/* Milestone Steps */}
-              <div className="grid grid-cols-4 gap-1 text-[10px] text-center font-medium">
-                <div className={`flex flex-col items-center ${isContacted ? "text-[#4f46e5] font-bold" : "text-gray-400"}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] mb-0.5 ${isContacted ? "bg-[#4f46e5] text-white" : "bg-gray-200 text-gray-500"}`}>
-                    {isContacted ? "✓" : "1"}
-                  </span>
-                  <span>Contact</span>
+              <div className="grid grid-cols-4 gap-1 text-[11px] text-center font-medium">
+                <div className={isContacted ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)]"}>
+                  Contact
                 </div>
-                <div className={`flex flex-col items-center ${isSiteVisitDone ? "text-[#4f46e5] font-bold" : "text-gray-400"}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] mb-0.5 ${isSiteVisitDone ? "bg-[#4f46e5] text-white" : "bg-gray-200 text-gray-500"}`}>
-                    {isSiteVisitDone ? "✓" : "2"}
-                  </span>
-                  <span>Visit</span>
+                <div className={isSiteVisitDone ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)]"}>
+                  Visit
                 </div>
-                <div className={`flex flex-col items-center ${isQuotationDone ? "text-[#4f46e5] font-bold" : "text-gray-400"}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] mb-0.5 ${isQuotationDone ? "bg-[#4f46e5] text-white" : "bg-gray-200 text-gray-500"}`}>
-                    {isQuotationDone ? "✓" : "3"}
-                  </span>
-                  <span>Quote</span>
+                <div className={isQuotationDone ? "text-[var(--st-walnut)] font-bold" : "text-[var(--st-ink-2)]"}>
+                  Quote
                 </div>
-                <div className={`flex flex-col items-center ${isConverted ? "text-emerald-600 font-bold" : "text-gray-400"}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] mb-0.5 ${isConverted ? "bg-emerald-600 text-white" : "bg-gray-200 text-gray-500"}`}>
-                    {isConverted ? "✓" : "4"}
-                  </span>
-                  <span>Won</span>
+                <div className={isConverted ? "text-[var(--st-success)] font-bold" : "text-[var(--st-ink-2)]"}>
+                  Won
                 </div>
               </div>
             </div>

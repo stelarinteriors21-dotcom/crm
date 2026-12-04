@@ -582,7 +582,7 @@ export default function DashboardClient({ pendingLeads, allLeads, hotLeads = [],
               Only showing active stages (Follow Up, Negotiation, etc.)
             </div>
           </div>
-          <div className="p-0 max-h-[400px] overflow-y-auto">
+          <div className="p-0 max-h-[400px] overflow-y-auto overflow-x-hidden">
             {(() => {
               const activeTeamTasks = allLeads.filter(l => !['JUNK', 'LOST', 'NOT_INTERESTED', 'WON'].includes(l.status || 'NEW'));
               if (activeTeamTasks.length === 0) return <div className="p-8 text-center text-[var(--st-ink-2)] text-[14px] font-semibold">No active tasks in the pipeline.</div>;
