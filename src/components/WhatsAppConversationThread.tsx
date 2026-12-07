@@ -213,11 +213,11 @@ export default function WhatsAppConversationThread({
           <div>
             <div className="font-bold text-sm flex items-center gap-1.5">
               <span>{leadName}</span>
-              <span className="text-[11.5px] font-medium bg-emerald-700/80 px-2 py-0.5 rounded-full border border-emerald-400/30">
+              <span className="text-[10px] font-medium bg-emerald-700/80 px-2 py-0.5 rounded-full border border-emerald-400/30">
                 WhatsApp
               </span>
             </div>
-            <div className="text-[12.5px] text-emerald-100 flex items-center gap-1">
+            <div className="text-[11px] text-emerald-100 flex items-center gap-1">
               <Smartphone className="w-3 h-3" />
               <span>{phone || "No phone registered"}</span>
             </div>
@@ -227,14 +227,14 @@ export default function WhatsAppConversationThread({
         <div className="flex items-center space-x-2">
           {apiConfig?.isConnected ? (
             <span 
-              className="text-[11.5px] font-semibold bg-emerald-700 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-400/40 flex items-center gap-1 cursor-default"
+              className="text-[10px] font-semibold bg-emerald-700 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-400/40 flex items-center gap-1 cursor-default"
               title="Cloud API Active - messages sent automatically from company API number"
             >
               <Sparkles className="w-2.5 h-2.5 text-amber-300" /> Cloud API
             </span>
           ) : (
             <span 
-              className="text-[11.5px] text-emerald-200 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 flex items-center gap-1 cursor-default"
+              className="text-[10px] text-emerald-200 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 flex items-center gap-1 cursor-default"
               title="Web Mode - messages open via WhatsApp Web or mobile app"
             >
               Web Mode
@@ -278,7 +278,7 @@ export default function WhatsAppConversationThread({
               <MessageCircle className="w-4.5 h-4.5" />
             </div>
             <h4 className="text-xs font-bold text-gray-700">No WhatsApp messages recorded yet</h4>
-            <p className="text-[12.5px] text-gray-500 max-w-sm mx-auto mt-0.5 leading-relaxed">
+            <p className="text-[11px] text-gray-500 max-w-sm mx-auto mt-0.5 leading-relaxed">
               When the client replies on WhatsApp or your executive chats on the company phone, messages sync automatically right here.
             </p>
           </div>
@@ -298,7 +298,7 @@ export default function WhatsAppConversationThread({
                   }`}
                 >
                   {/* Sender Tag */}
-                  <div className="flex items-center gap-1 text-[11.5px] font-bold mb-1 opacity-70">
+                  <div className="flex items-center gap-1 text-[10px] font-bold mb-1 opacity-70">
                     {isInbound ? (
                       <span className="text-emerald-700 flex items-center">
                         <ArrowDownLeft className="w-3 h-3 mr-0.5" /> Client (Incoming)
@@ -317,7 +317,7 @@ export default function WhatsAppConversationThread({
                         <FileText className="w-5 h-5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="text-[10.5px] uppercase font-bold text-red-600 tracking-wider">Document / PDF</div>
+                        <div className="text-[9px] uppercase font-bold text-red-600 tracking-wider">Document / PDF</div>
                         <div className="text-xs font-semibold text-slate-800 break-all">{msg.message.replace("📄 Document:", "").trim()}</div>
                       </div>
                     </div>
@@ -354,8 +354,8 @@ export default function WhatsAppConversationThread({
                             <div className="w-10 h-10 rounded-full bg-white shadow-xs flex items-center justify-center text-indigo-600 mb-1.5">
                               <ImageIcon className="w-5 h-5" />
                             </div>
-                            <span className="text-[12.5px] font-bold text-slate-700 tracking-tight">Photo / Floor Plan</span>
-                            <span className="text-[10.5px] text-slate-400">Image attachment</span>
+                            <span className="text-[11px] font-bold text-slate-700 tracking-tight">Photo / Floor Plan</span>
+                            <span className="text-[9px] text-slate-400">Image attachment</span>
                           </div>
                         )}
                         {msg.message.replace(/^📷 Photo:?\s*/, "").replace("Photo / Drawing Attachment", "").replace("Photo Attachment", "").trim() && (
@@ -382,7 +382,7 @@ export default function WhatsAppConversationThread({
                             />
                           ))}
                         </div>
-                        <div className="flex items-center justify-between text-[11.5px] text-slate-500 font-medium">
+                        <div className="flex items-center justify-between text-[10px] text-slate-500 font-medium">
                           <span className="flex items-center gap-1"><Mic className="w-3 h-3 text-emerald-600" /> Voice Note</span>
                           <span className="font-semibold text-slate-700">{msg.message.match(/\d+:\d{2}/)?.[0] || "0:23"}</span>
                         </div>
@@ -395,7 +395,7 @@ export default function WhatsAppConversationThread({
                   )}
 
                   {/* Timestamp & Status */}
-                  <div className="flex items-center justify-end gap-1 text-[10.5px] text-gray-400 mt-1">
+                  <div className="flex items-center justify-end gap-1 text-[9px] text-gray-400 mt-1">
                     <span>{formatDeterministicDateTime(msg.createdAt)}</span>
                     {!isInbound && <CheckCheck className="w-3 h-3 text-emerald-600" />}
                   </div>
@@ -408,25 +408,25 @@ export default function WhatsAppConversationThread({
 
       {/* Quick Template Chips */}
       <div className="px-4 py-2 bg-gray-50 border-t border-gray-100 flex items-center gap-2 flex-wrap">
-        <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400">Quick Templates:</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Quick Templates:</span>
         <button
           type="button"
           onClick={() => setDraft(`Hello ${leadName},\n\nYour site visit has been scheduled with Stelar Interiors. Our executive will visit your property at the scheduled time.\n\nPlease feel free to let us know if you need to reschedule. Thank you!`)}
-          className="text-[12.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition-colors"
+          className="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition-colors"
         >
           📍 Site Visit Scheduled
         </button>
         <button
           type="button"
           onClick={() => setDraft(`Hello ${leadName},\n\nFollowing up regarding your inquiry with Stelar Interiors. When would be a good time to speak?`)}
-          className="text-[12.5px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
+          className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
         >
           👋 Introduction
         </button>
         <button
           type="button"
           onClick={() => setDraft(`Hello ${leadName},\n\nYour preliminary quotation and project estimate are ready for review. Please let us know if you have any questions!`)}
-          className="text-[12.5px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
+          className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
         >
           📄 Quotation Ready
         </button>
@@ -441,7 +441,7 @@ export default function WhatsAppConversationThread({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={`Type a WhatsApp message to ${leadName}... (Press Enter to send, Shift+Enter for new line)`}
-          className="flex-1 text-[14.5px] bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-[#25D366]/20 focus:border-[#25D366] resize-y overflow-hidden leading-relaxed text-gray-800 transition-[height] duration-75"
+          className="flex-1 text-[13px] bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-[#25D366]/20 focus:border-[#25D366] resize-y overflow-hidden leading-relaxed text-gray-800 transition-[height] duration-75"
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
@@ -465,7 +465,7 @@ export default function WhatsAppConversationThread({
               type="button"
               onClick={() => handleSendDraft(draft, true)}
               disabled={sending || !draft.trim() || !phone}
-              className="text-[10.5px] font-semibold text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 rounded px-1.5 py-0.5 flex items-center justify-center transition-colors cursor-pointer"
+              className="text-[9px] font-semibold text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 rounded px-1.5 py-0.5 flex items-center justify-center transition-colors cursor-pointer"
               title="Send and also open WhatsApp Web"
             >
               <ExternalLink className="w-2.5 h-2.5 mr-0.5" /> Web

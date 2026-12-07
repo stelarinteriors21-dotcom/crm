@@ -420,7 +420,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
   };
 
   return (
-    <div className="h-full bg-[#F8F7F4] flex flex-col -m-3 md:-m-6 relative">
+    <div className="h-full bg-[#F8FAFC] flex flex-col -m-3 md:-m-6 relative">
       
       {/* Top Header & Tab Switcher */}
       <div className="px-4 md:px-8 py-5 border-b border-gray-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0 shadow-xs">
@@ -467,19 +467,19 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
                     <div className="bg-white/80 p-3 rounded-xl border border-emerald-200/60">
-                      <div className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-wider">Total Evaluated</div>
+                      <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Total Evaluated</div>
                       <div className="text-xl font-black text-emerald-950 mt-0.5">{importResult.totalProcessed}</div>
                     </div>
                     <div className="bg-white/80 p-3 rounded-xl border border-emerald-200/60">
-                      <div className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-wider">Imported</div>
+                      <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Imported</div>
                       <div className="text-xl font-black text-emerald-950 mt-0.5">{importResult.importedCount}</div>
                     </div>
                     <div className="bg-white/80 p-3 rounded-xl border border-emerald-200/60">
-                      <div className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-wider">Duplicates Skipped</div>
+                      <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Duplicates Skipped</div>
                       <div className="text-xl font-black text-emerald-950 mt-0.5">{importResult.duplicatesSkipped}</div>
                     </div>
                     <div className="bg-white/80 p-3 rounded-xl border border-emerald-200/60">
-                      <div className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-wider">Invalid Skipped</div>
+                      <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Invalid Skipped</div>
                       <div className="text-xl font-black text-emerald-950 mt-0.5">{importResult.invalidSkipped}</div>
                     </div>
                   </div>
@@ -573,13 +573,13 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                 </p>
 
                 <div className="flex items-center gap-3 mt-6">
-                  <span className="flex items-center text-[12.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                  <span className="flex items-center text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
                     <FileSpreadsheet className="w-3.5 h-3.5 mr-1 text-emerald-600" /> Excel (.xlsx, .xls)
                   </span>
-                  <span className="flex items-center text-[12.5px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">
+                  <span className="flex items-center text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">
                     <FileText className="w-3.5 h-3.5 mr-1 text-blue-600" /> CSV (.csv)
                   </span>
-                  <span className="flex items-center text-[12.5px] font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg">
+                  <span className="flex items-center text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg">
                     <File className="w-3.5 h-3.5 mr-1 text-red-600" /> PDF (.pdf)
                   </span>
                 </div>
@@ -624,7 +624,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                       <span>&bull;</span>
                       <span className="font-bold text-indigo-600">{rawRows.length} total rows detected</span>
                       <span>&bull;</span>
-                      <span className="uppercase text-[11.5px] font-black bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">{fileType}</span>
+                      <span className="uppercase text-[10px] font-black bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">{fileType}</span>
                     </div>
                   </div>
                 </div>
@@ -655,9 +655,9 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {/* PHONE (Required) */}
                     <div className="bg-purple-50/50 p-3.5 rounded-xl border border-purple-200/80">
-                      <label className="text-[12.5px] font-bold text-indigo-950 uppercase tracking-wider block mb-1.5 flex items-center justify-between">
+                      <label className="text-[11px] font-bold text-indigo-950 uppercase tracking-wider block mb-1.5 flex items-center justify-between">
                         <span>Phone Number *</span>
-                        <span className="text-[11.5px] text-red-600 font-black">MANDATORY</span>
+                        <span className="text-[10px] text-red-600 font-black">MANDATORY</span>
                       </label>
                       <select
                         value={mapping.phone}
@@ -673,7 +673,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* ALTERNATE PHONE */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Alternate Phone
                       </label>
                       <select
@@ -690,7 +690,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* NAME */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Lead Name
                       </label>
                       <select
@@ -707,7 +707,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* CITY */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         City / Location
                       </label>
                       <select
@@ -724,7 +724,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* EMAIL */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Email Address
                       </label>
                       <select
@@ -741,7 +741,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* BUDGET */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Approximate Budget
                       </label>
                       <select
@@ -758,7 +758,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                     {/* PROPERTY STATUS */}
                     <div className="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Property Status
                       </label>
                       <select
@@ -796,7 +796,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                   {/* Assignment Strategy */}
                   <div>
-                    <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                    <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                       Assign Leads To
                     </label>
                     <select
@@ -813,7 +813,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                   {/* Specific User Target (if selected) */}
                   {assignmentStrategy === "SPECIFIC_USER" && (
                     <div>
-                      <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                         Target Caller
                       </label>
                       <select
@@ -832,7 +832,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                   {/* Default Status */}
                   <div>
-                    <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                    <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                       Initial Status
                     </label>
                     <select
@@ -853,7 +853,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
 
                   {/* Default Source */}
                   <div>
-                    <label className="text-[12.5px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
+                    <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block mb-1.5">
                       Lead Source Label
                     </label>
                     <input
@@ -879,7 +879,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                       Skip duplicate leads if the phone number already exists in CRM
                     </span>
                   </label>
-                  <p className="text-[12.5px] text-gray-400 ml-6 mt-0.5">
+                  <p className="text-[11px] text-gray-400 ml-6 mt-0.5">
                     Recommended: prevents creating duplicate records for clients already being handled by callers.
                   </p>
                 </div>
@@ -917,7 +917,7 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                 {/* Table */}
                 <div className="overflow-x-auto max-h-[450px]">
                   <table className="w-full text-left border-collapse text-xs">
-                    <thead className="bg-gray-100/70 sticky top-0 z-10 text-gray-600 font-bold uppercase text-[11.5px] tracking-wider border-b border-gray-200">
+                    <thead className="bg-gray-100/70 sticky top-0 z-10 text-gray-600 font-bold uppercase text-[10px] tracking-wider border-b border-gray-200">
                       <tr>
                         <th className="p-3 w-10 text-center">#</th>
                         <th className="p-3">Name</th>
@@ -961,11 +961,11 @@ Deepak Menon,8590601234,deepak@example.com,Kollam,₹1l-₹5l,Fresh,Full home,Re
                             <td className="p-3 text-gray-600">{row.budget || "--"}</td>
                             <td className="p-3 text-right">
                               {isValidPhone ? (
-                                <span className="inline-flex items-center text-[11.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                                   Valid
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center text-[11.5px] font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">
+                                <span className="inline-flex items-center text-[10px] font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">
                                   Invalid Phone
                                 </span>
                               )}

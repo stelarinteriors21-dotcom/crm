@@ -66,22 +66,22 @@ export default function ReportHeaderDownloads() {
 
         {menuOpen && (
           <div className="absolute right-0 top-full mt-1.5 w-56 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-1.5 text-xs animate-in fade-in zoom-in-95 duration-100">
-            <div className="px-2 py-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
+            <div className="px-2 py-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
               Download CSV Format
             </div>
             <button
               onClick={() => handleDownload("weekly", "csv")}
-              className="w-full text-left px-2.5 py-1.5 hover:bg-gray-50 rounded-md text-gray-700 flex items-center justify-between text-[12.5px] cursor-pointer"
+              className="w-full text-left px-2.5 py-1.5 hover:bg-gray-50 rounded-md text-gray-700 flex items-center justify-between text-[11px] cursor-pointer"
             >
               <span>Weekly Report (CSV)</span>
-              <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
+              <span className="text-[10px] text-gray-400 font-mono">.csv</span>
             </button>
             <button
               onClick={() => handleDownload("monthly", "csv")}
-              className="w-full text-left px-2.5 py-1.5 hover:bg-gray-50 rounded-md text-gray-700 flex items-center justify-between text-[12.5px] cursor-pointer"
+              className="w-full text-left px-2.5 py-1.5 hover:bg-gray-50 rounded-md text-gray-700 flex items-center justify-between text-[11px] cursor-pointer"
             >
               <span>Monthly Report (CSV)</span>
-              <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
+              <span className="text-[10px] text-gray-400 font-mono">.csv</span>
             </button>
           </div>
         )}

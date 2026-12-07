@@ -157,7 +157,7 @@ export default function MorningDispatchModal({
                 <h2 className="text-lg md:text-xl font-black text-gray-900 tracking-tight">
                   Morning AI WhatsApp Dispatch
                 </h2>
-                <span className="bg-purple-100 text-purple-700 font-extrabold text-[11.5px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-purple-100 text-purple-700 font-extrabold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
                   AI Context Engine
                 </span>
               </div>
@@ -266,7 +266,7 @@ export default function MorningDispatchModal({
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 Live Employee Click Audit Trail (Today)
               </span>
-              <span className="text-[12.5px] text-slate-500">
+              <span className="text-[11px] text-slate-500">
                 Audited upon each employee WhatsApp button click
               </span>
             </div>
@@ -282,7 +282,7 @@ export default function MorningDispatchModal({
                       <span className="text-emerald-400 font-bold">[{log.userName}]</span>
                       <span className="text-slate-300 truncate">{log.details}</span>
                     </div>
-                    <span className="text-[11.5px] text-slate-400 whitespace-nowrap ml-4">{log.time}</span>
+                    <span className="text-[10px] text-slate-400 whitespace-nowrap ml-4">{log.time}</span>
                   </div>
                 ))}
               </div>
@@ -333,11 +333,11 @@ export default function MorningDispatchModal({
                           <div className="flex items-center gap-2">
                             <h4 className="text-sm font-bold text-gray-900">{lead.name}</h4>
                             <span className="text-xs font-bold text-gray-500">{lead.phone}</span>
-                            <span className="text-[11.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600">
+                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600">
                               {lead.status}
                             </span>
                           </div>
-                          <div className="text-[12.5px] text-gray-500 flex items-center gap-2 mt-0.5">
+                          <div className="text-[11px] text-gray-500 flex items-center gap-2 mt-0.5">
                             <span className="flex items-center gap-1 font-medium">
                               <User className="w-3 h-3 text-gray-400" />
                               Assigned to: <strong className="text-gray-700">{lead.assignedTo}</strong>
@@ -356,7 +356,7 @@ export default function MorningDispatchModal({
                       </div>
 
                       {/* Tone Preset Buttons */}
-                      <div className="mt-3 flex items-center gap-1.5 text-[12.5px]">
+                      <div className="mt-3 flex items-center gap-1.5 text-[11px]">
                         <span className="text-gray-400 font-bold mr-1">Tone:</span>
                         <button
                           type="button"
@@ -401,13 +401,13 @@ export default function MorningDispatchModal({
                             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                             Sent & Logged
                           </div>
-                          <span className="text-[11.5px] text-emerald-600 font-medium">
+                          <span className="text-[10px] text-emerald-600 font-medium">
                             Dispatched at {lead.sentAt || "Today"}
                           </span>
                           <button
                             onClick={() => handleSend(lead)}
                             disabled={isSending}
-                            className="mt-2 text-[12.5px] font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                            className="mt-2 text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1"
                           >
                             Send Again <ChevronRight className="w-3 h-3" />
                           </button>
@@ -422,14 +422,14 @@ export default function MorningDispatchModal({
                             <Send className="w-4 h-4" />
                             {isSending ? "Opening..." : "Send via WhatsApp"}
                           </button>
-                          <div className="text-center text-[11.5px] font-bold text-amber-600 flex items-center justify-center gap-1">
+                          <div className="text-center text-[10px] font-bold text-amber-600 flex items-center justify-center gap-1">
                             <Clock className="w-3 h-3" />
                             Pending Dispatch
                           </div>
                         </div>
                       )}
 
-                      <div className="text-[11.5px] text-gray-400 text-right w-full">
+                      <div className="text-[10px] text-gray-400 text-right w-full">
                         Logged in system audit
                       </div>
                     </div>

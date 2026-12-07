@@ -69,14 +69,14 @@ export default function ConsolidatedNotesSection({ leadId, notes = [], calls = [
       <div className="px-5 py-3.5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gray-50/50">
         <div className="flex items-center">
           <FileText className="w-4 h-4 mr-2 text-indigo-600" />
-          <h2 className="text-[15.5px] font-bold text-gray-800">Consolidated Notes</h2>
-          <span className="ml-2 text-[12.5px] font-medium bg-gray-200/80 text-gray-600 px-2 py-0.5 rounded-full">
+          <h2 className="text-[14px] font-bold text-gray-800">Consolidated Notes</h2>
+          <span className="ml-2 text-[11px] font-medium bg-gray-200/80 text-gray-600 px-2 py-0.5 rounded-full">
             {allNotes.length}
           </span>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center space-x-1 bg-gray-200/60 p-0.5 rounded-lg text-[11.5px] sm:text-[12.5px] font-semibold overflow-x-auto max-w-full shrink-0">
+        <div className="flex items-center space-x-1 bg-gray-200/60 p-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold overflow-x-auto max-w-full shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab("ALL")}
@@ -123,8 +123,8 @@ export default function ConsolidatedNotesSection({ leadId, notes = [], calls = [
         {displayedNotes.length === 0 ? (
           <div className="text-center py-10">
             <Layers className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-            <div className="text-[14.5px] font-medium text-gray-500">No {activeTab.toLowerCase()} notes found</div>
-            <div className="text-[12.5px] text-gray-400 mt-0.5">
+            <div className="text-[13px] font-medium text-gray-500">No {activeTab.toLowerCase()} notes found</div>
+            <div className="text-[11px] text-gray-400 mt-0.5">
               {activeTab === "GENERAL" && "Use the box above to write a note about this lead."}
               {activeTab === "CALLS" && "Caller notes will appear here once calls are logged."}
               {activeTab === "ALL" && "No notes have been logged for this lead yet."}
@@ -159,22 +159,22 @@ export default function ConsolidatedNotesSection({ leadId, notes = [], calls = [
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-[13.5px] font-bold ${
+                        className={`text-[12px] font-bold ${
                           isCall ? "text-indigo-900" : "text-gray-900"
                         }`}
                       >
                         {note.type}
                       </span>
                       {note.user && (
-                        <span className="text-[12.5px] text-gray-500 font-normal">by {note.user}</span>
+                        <span className="text-[11px] text-gray-500 font-normal">by {note.user}</span>
                       )}
                     </div>
-                    <span suppressHydrationWarning className="text-[11.5px] text-gray-400 font-medium">
+                    <span suppressHydrationWarning className="text-[10px] text-gray-400 font-medium">
                       {formatDeterministicTimeAgo(note.date)}
                     </span>
                   </div>
 
-                  <p className="text-[13.5px] text-gray-700 whitespace-pre-wrap leading-relaxed mt-0.5">
+                  <p className="text-[12px] text-gray-700 whitespace-pre-wrap leading-relaxed mt-0.5">
                     {note.content}
                   </p>
                 </div>

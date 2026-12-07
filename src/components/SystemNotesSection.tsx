@@ -52,8 +52,8 @@ export default function SystemNotesSection({ notes = [] }: SystemNotesSectionPro
       >
         <div className="flex items-center">
           <Bot className="w-4 h-4 mr-2 text-blue-600" />
-          <h2 className="text-[15.5px] font-bold text-gray-800">System Notes & Workflow Activity</h2>
-          <span className="ml-2 text-[12.5px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full border border-blue-200">
+          <h2 className="text-[14px] font-bold text-gray-800">System Notes & Workflow Activity</h2>
+          <span className="ml-2 text-[11px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full border border-blue-200">
             {systemNotes.length}
           </span>
         </div>
@@ -82,18 +82,18 @@ export default function SystemNotesSection({ notes = [] }: SystemNotesSectionPro
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[13.5px] font-bold text-blue-950">System Event</span>
-                      <span className="text-[10.5px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
+                      <span className="text-[12px] font-bold text-blue-950">System Event</span>
+                      <span className="text-[9px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
                         Automated
                       </span>
                     </div>
-                    <span suppressHydrationWarning className="text-[11.5px] text-gray-400 font-medium">
+                    <span suppressHydrationWarning className="text-[10px] text-gray-400 font-medium">
                       {formatDeterministicTimeAgo(note.date)}
                     </span>
                   </div>
 
                   <div className="bg-white border border-blue-100/90 rounded-lg p-2.5 shadow-2xs mt-1">
-                    <div className="font-semibold text-slate-800 text-[13.5px] flex items-center gap-1.5 text-blue-950">
+                    <div className="font-semibold text-slate-800 text-[12px] flex items-center gap-1.5 text-blue-950">
                       <Activity className="w-3.5 h-3.5 text-blue-500" />
                       {details.title}
                     </div>

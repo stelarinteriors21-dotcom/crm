@@ -67,7 +67,7 @@ export default function OmniSearch() {
       >
         <Search className="w-4 h-4 mr-2" />
         <span className="text-xs flex-1 text-left">Search...</span>
-        <span className="text-[11.5px] border border-gray-300 rounded px-1.5 py-0.5">Ctrl K</span>
+        <span className="text-[10px] border border-gray-300 rounded px-1.5 py-0.5">Ctrl K</span>
       </div>
 
       {isOpen && (
@@ -99,7 +99,7 @@ export default function OmniSearch() {
 
             {!loading && results.length > 0 && (
               <div className="p-2">
-                <div className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider px-2 mb-1">Leads</div>
+                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-2 mb-1">Leads</div>
                 {results.map(lead => (
                   <button 
                     key={lead.id}
@@ -111,7 +111,7 @@ export default function OmniSearch() {
                     className="w-full text-left px-3 py-2 hover:bg-purple-50 rounded-lg flex flex-col transition-colors"
                   >
                     <span className="text-sm font-semibold text-gray-800">{lead.name}</span>
-                    <span className="text-[12.5px] text-gray-500">{lead.phone || 'No phone'} | {lead.status || 'Fresh'}</span>
+                    <span className="text-[11px] text-gray-500">{lead.phone || 'No phone'} | {lead.status || 'Fresh'}</span>
                   </button>
                 ))}
               </div>

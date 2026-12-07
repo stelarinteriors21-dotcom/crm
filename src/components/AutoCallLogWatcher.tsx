@@ -307,8 +307,8 @@ export default function AutoCallLogWatcher({ userId }: AutoCallLogWatcherProps) 
               <Disc className="w-4 h-4 text-amber-400 animate-spin" />
             </div>
             <div>
-              <p className="font-bold text-white text-[13.5px] leading-tight">Call Recording Sync Restricted</p>
-              <p className="text-[11.5px] text-amber-200/90 leading-tight mt-0.5">Allow &quot;All files access&quot; so Xiaomi recorder audio uploads to CRM.</p>
+              <p className="font-bold text-white text-[12px] leading-tight">Call Recording Sync Restricted</p>
+              <p className="text-[10px] text-amber-200/90 leading-tight mt-0.5">Allow &quot;All files access&quot; so Xiaomi recorder audio uploads to CRM.</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -320,7 +320,7 @@ export default function AutoCallLogWatcher({ userId }: AutoCallLogWatcherProps) 
                   await cap.Plugins.AndroidCallLog.requestAllFilesAccess();
                 }
               }}
-              className="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-[12.5px] transition-colors shadow-xs"
+              className="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-[11px] transition-colors shadow-xs"
             >
               Allow 🎙️
             </button>

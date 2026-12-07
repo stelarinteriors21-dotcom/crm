@@ -137,14 +137,14 @@ export default function SiteVisitPhotoGallery({
                       <Maximize2 className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                  <div className="text-white text-[12.5px] font-semibold flex items-center justify-between">
+                  <div className="text-white text-[11px] font-semibold flex items-center justify-between">
                     <span>Photo #{idx + 1}</span>
-                    <span className="text-[11.5px] text-gray-300">Click to expand</span>
+                    <span className="text-[10px] text-gray-300">Click to expand</span>
                   </div>
                 </div>
 
                 {/* Photo index badge */}
-                <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[11.5px] font-bold group-hover:hidden backdrop-blur-xs">
+                <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-bold group-hover:hidden backdrop-blur-xs">
                   #{idx + 1}
                 </span>
               </div>
@@ -170,12 +170,12 @@ export default function SiteVisitPhotoGallery({
                 <h3 className="text-sm font-bold leading-tight flex items-center gap-2">
                   <span>Site Photo {activeIndex! + 1} of {photos.length}</span>
                   {rooms && (
-                    <span className="px-2 py-0.5 rounded text-[11.5px] font-medium bg-white/15 text-white/90">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-white/15 text-white/90">
                       {rooms}
                     </span>
                   )}
                 </h3>
-                <p className="text-[12.5px] text-gray-400">
+                <p className="text-[11px] text-gray-400">
                   {leadName} {date ? `• ${date}` : ""}
                 </p>
               </div>
@@ -289,7 +289,7 @@ export default function SiteVisitPhotoGallery({
             </div>
 
             {/* Keyboard hint */}
-            <div className="text-[12.5px] text-gray-500 hidden lg:block">
+            <div className="text-[11px] text-gray-500 hidden lg:block">
               Use <kbd className="px-1 py-0.5 bg-white/10 rounded text-gray-300">←</kbd> <kbd className="px-1 py-0.5 bg-white/10 rounded text-gray-300">→</kbd> to navigate, <kbd className="px-1 py-0.5 bg-white/10 rounded text-gray-300">ESC</kbd> to close
             </div>
           </div>

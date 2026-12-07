@@ -107,7 +107,7 @@ export default function LeadTagSelector({
             onClick={() => setIsOpen(false)}
           />
           <div className="absolute left-0 top-full mt-1.5 w-52 bg-white rounded-xl shadow-xl border border-gray-200 z-50 py-1.5 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
-            <div className="px-3 py-1 text-[11.5px] font-black uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">
+            <div className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">
               Select Tag
             </div>
 

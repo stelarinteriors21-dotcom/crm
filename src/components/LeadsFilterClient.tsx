@@ -68,33 +68,33 @@ export default function LeadsFilterClient() {
   };
 
   return (
-    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-[var(--st-line)] bg-[var(--st-paper)]">
-      <div className="flex items-center flex-1 max-w-2xl bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl h-10 focus-within:border-[var(--st-walnut)] focus-within:ring-4 focus-within:ring-[#3D2616]/10 transition-colors relative">
+    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-gray-100 bg-gray-50/30">
+      <div className="flex items-center flex-1 max-w-2xl bg-white border border-gray-200 rounded-md shadow-sm relative">
         <div 
           ref={searchFieldRef}
           onClick={() => setShowSearchFieldMenu(!showSearchFieldMenu)}
-          className="flex items-center px-3 h-full border-r border-[var(--st-line)] cursor-pointer relative"
+          className="flex items-center px-3 py-1.5 border-r border-gray-200 cursor-pointer relative"
         >
-          <Search className="w-4 h-4 text-[var(--st-ink-2)] mr-2" />
-          <span className="text-[14.5px] font-medium text-[var(--st-ink)] w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
-          <ChevronDown className="w-4 h-4 ml-1 text-[var(--st-ink-2)]" />
+          <Search className="w-4 h-4 text-gray-400 mr-2" />
+          <span className="text-sm text-gray-600 w-12 truncate">{currentSearchField === 'all' ? 'All' : currentSearchField === 'name' ? 'Name' : currentSearchField === 'phone' ? 'Phone' : 'Email'}</span>
+          <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
           
           {showSearchFieldMenu && (
-            <div className="absolute top-full left-0 mt-1 w-32 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] rounded-card shadow-dialog z-50 overflow-hidden">
+            <div className="absolute top-full left-0 mt-1 w-32 bg-white border border-gray-200 rounded-md shadow-lg z-50 overflow-hidden">
               <div 
-                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                 onClick={() => updateUrl('searchField', 'all')}
               >All</div>
               <div 
-                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                 onClick={() => updateUrl('searchField', 'name')}
               >Name</div>
               <div 
-                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                 onClick={() => updateUrl('searchField', 'phone')}
               >Phone</div>
               <div 
-                className="px-4 py-2 text-[14.5px] text-[var(--st-ink)] hover:bg-[var(--st-stone)] cursor-pointer"
+                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                 onClick={() => updateUrl('searchField', 'email')}
               >Email</div>
             </div>
@@ -105,17 +105,17 @@ export default function LeadsFilterClient() {
           placeholder={currentSearchField === 'phone' ? "Search lead by phone" : currentSearchField === 'name' ? "Search lead by name" : "Search lead by name, phone, or email"} 
           defaultValue={currentQuery}
           onChange={(e) => handleSearch(e.target.value)}
-          className="flex-1 px-3 py-1.5 outline-none text-[15.5px] text-[var(--st-ink)] bg-transparent placeholder-[var(--st-ink-2)]/65" 
+          className="flex-1 px-3 py-1.5 outline-none text-sm" 
         />
       </div>
 
-      <div className="flex space-x-3 text-[14.5px] text-[var(--st-ink)]">
+      <div className="flex space-x-3 text-sm text-gray-600">
         <div className="relative" ref={assigneeRef}>
           <button 
             onClick={() => setShowAssigneeMenu(!showAssigneeMenu)}
-            className={`flex items-center px-3 h-10 border-[1.5px] rounded-mdctl transition-colors ${currentAssignee ? 'bg-[var(--st-stone)] text-[var(--st-walnut)] font-semibold border-[var(--st-walnut)]' : 'bg-[var(--st-field)] border-[var(--st-line-strong)] hover:border-[var(--st-walnut)]'}`}
+            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentAssignee ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'bg-white'}`}
           >
-            <span className="mr-1.5">Assignee{currentAssignee ? `: ${currentAssignee}` : ''}</span> <ChevronDown className="w-4 h-4 ml-1 text-[var(--st-ink-2)]" />
+            <span className="mr-2">👤</span> {currentAssignee ? `Assignee: ${currentAssignee}` : 'Assignee'} <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
           </button>
           
           {showAssigneeMenu && (
@@ -130,7 +130,7 @@ export default function LeadsFilterClient() {
         <div className="relative" ref={statusRef}>
           <button 
             onClick={() => setShowStatusMenu(!showStatusMenu)}
-            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentStatus ? 'bg-purple-50 text-[#3D2616] border-purple-200' : 'bg-white'}`}
+            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentStatus ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'bg-white'}`}
           >
             {currentStatus ? `Status: ${currentStatus}` : 'Status'} <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
           </button>
@@ -150,7 +150,7 @@ export default function LeadsFilterClient() {
         <div className="relative" ref={dateRef}>
           <button 
             onClick={() => setShowDateMenu(!showDateMenu)}
-            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentDate ? 'bg-purple-50 text-[#3D2616] border-purple-200' : 'bg-white'}`}
+            className={`flex items-center px-3 py-1.5 border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 ${currentDate ? 'bg-purple-50 text-[#4f46e5] border-purple-200' : 'bg-white'}`}
           >
             📅 {currentDate ? `Date: ${currentDate}` : 'Captured Date'} <ChevronDown className="w-4 h-4 ml-1 text-gray-400" />
           </button>
@@ -169,7 +169,7 @@ export default function LeadsFilterClient() {
         {/* Advanced Filters Button */}
         <button 
           onClick={() => setShowAdvancedFilters(true)}
-          className="flex items-center px-3 py-1.5 bg-white border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 text-[#3D2616] font-medium"
+          className="flex items-center px-3 py-1.5 bg-white border border-gray-200 rounded-md shadow-sm hover:bg-gray-50 text-[#4f46e5] font-medium"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
           Filters
@@ -204,9 +204,9 @@ export default function LeadsFilterClient() {
                   <ChevronDown className="w-4 h-4 text-gray-400 group-open:-rotate-180 transition-transform" />
                 </summary>
                 <div className="px-4 pb-4 space-y-2">
-                  <button onClick={() => updateUrl('date', 'Today')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#3D2616] rounded">Today</button>
-                  <button onClick={() => updateUrl('date', 'Yesterday')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#3D2616] rounded">Yesterday</button>
-                  <button onClick={() => updateUrl('date', 'This Month')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#3D2616] rounded">This Month</button>
+                  <button onClick={() => updateUrl('date', 'Today')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#4f46e5] rounded">Today</button>
+                  <button onClick={() => updateUrl('date', 'Yesterday')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#4f46e5] rounded">Yesterday</button>
+                  <button onClick={() => updateUrl('date', 'This Month')} className="block w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-[#4f46e5] rounded">This Month</button>
                   <div className="flex space-x-2 mt-2">
                     <input type="date" className="flex-1 border border-gray-300 rounded px-2 py-1 text-xs" />
                     <span className="text-gray-400 self-center">-</span>
@@ -222,15 +222,15 @@ export default function LeadsFilterClient() {
                 </summary>
                 <div className="px-4 pb-4 space-y-2">
                   <label className="flex items-center space-x-2">
-                    <input type="checkbox" onChange={() => updateUrl('status', 'NEW')} checked={currentStatus === 'NEW'} className="rounded text-[#3D2616] border-gray-300" />
+                    <input type="checkbox" onChange={() => updateUrl('status', 'NEW')} checked={currentStatus === 'NEW'} className="rounded text-[#4f46e5] border-gray-300" />
                     <span className="text-sm text-gray-600">Interested / New</span>
                   </label>
                   <label className="flex items-center space-x-2">
-                    <input type="checkbox" onChange={() => updateUrl('status', 'CONTACTED')} checked={currentStatus === 'CONTACTED'} className="rounded text-[#3D2616] border-gray-300" />
+                    <input type="checkbox" onChange={() => updateUrl('status', 'CONTACTED')} checked={currentStatus === 'CONTACTED'} className="rounded text-[#4f46e5] border-gray-300" />
                     <span className="text-sm text-gray-600">Job Enquiries</span>
                   </label>
                   <label className="flex items-center space-x-2">
-                    <input type="checkbox" onChange={() => updateUrl('status', 'DEAD')} checked={currentStatus === 'DEAD'} className="rounded text-[#3D2616] border-gray-300" />
+                    <input type="checkbox" onChange={() => updateUrl('status', 'DEAD')} checked={currentStatus === 'DEAD'} className="rounded text-[#4f46e5] border-gray-300" />
                     <span className="text-sm text-gray-600">Lost / Dead</span>
                   </label>
                 </div>
@@ -266,7 +266,7 @@ export default function LeadsFilterClient() {
             <div className="p-4 border-t border-gray-200">
               <button 
                 onClick={() => setShowAdvancedFilters(false)}
-                className="w-full bg-[#3D2616] text-white py-2 rounded font-medium shadow hover:bg-purple-700"
+                className="w-full bg-[#4f46e5] text-white py-2 rounded font-medium shadow hover:bg-purple-700"
               >
                 Apply
               </button>

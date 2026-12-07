@@ -38,7 +38,7 @@ export default function FileAttachmentForm({ leadId }: { leadId: string }) {
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="inline-flex rounded-lg bg-gray-200/70 p-0.5 text-[12.5px] font-semibold">
+        <div className="inline-flex rounded-lg bg-gray-200/70 p-0.5 text-[11px] font-semibold">
           <button
             type="button"
             onClick={() => setMode("upload")}
@@ -60,7 +60,7 @@ export default function FileAttachmentForm({ leadId }: { leadId: string }) {
         </div>
 
         {feedback && (
-          <span className="text-[12.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+          <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
             {feedback}
           </span>
         )}
@@ -73,7 +73,7 @@ export default function FileAttachmentForm({ leadId }: { leadId: string }) {
             placeholder="Optional label (e.g. Floor Plan, Quotation v1, WhatsApp PDF)"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-3 py-1.5 text-[13.5px] border border-gray-200 rounded-lg outline-none focus:border-purple-400 bg-white"
+            className="w-full px-3 py-1.5 text-[12px] border border-gray-200 rounded-lg outline-none focus:border-purple-400 bg-white"
           />
           <DirectFileUploader
             leadId={leadId}
@@ -101,7 +101,7 @@ export default function FileAttachmentForm({ leadId }: { leadId: string }) {
             placeholder="Document Name (e.g. Quote v1)"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="flex-1 px-3 py-2 text-[14.5px] border border-gray-200 rounded-lg outline-none focus:border-purple-300 bg-white"
+            className="flex-1 px-3 py-2 text-[13px] border border-gray-200 rounded-lg outline-none focus:border-purple-300 bg-white"
             required
           />
           <input
@@ -109,13 +109,13 @@ export default function FileAttachmentForm({ leadId }: { leadId: string }) {
             placeholder="https://..."
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            className="flex-1 px-3 py-2 text-[14.5px] border border-gray-200 rounded-lg outline-none focus:border-purple-300 bg-white"
+            className="flex-1 px-3 py-2 text-[13px] border border-gray-200 rounded-lg outline-none focus:border-purple-300 bg-white"
             required
           />
           <button
             type="submit"
             disabled={loading || !name || !url}
-            className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg font-semibold text-[13.5px] flex items-center justify-center disabled:opacity-50 transition-colors"
+            className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg font-semibold text-[12px] flex items-center justify-center disabled:opacity-50 transition-colors"
           >
             <Plus className="w-3.5 h-3.5 mr-1" /> Add
           </button>

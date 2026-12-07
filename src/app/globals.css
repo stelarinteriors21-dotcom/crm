@@ -2,279 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Stelar Interiors · Design Tokens v1.2 (2 Dec 2026) */
 :root {
-  --background: #F8F7F4;
-  --foreground: #241A13;
+  --background: #ffffff;
+  --foreground: #171717;
+}
 
-  /* Colour · 60% dominant */
-  --st-paper: #F8F7F4;
-  --st-stone: #EFECE6;
-  --st-field: #FFFFFF;
-
-  /* Colour · 30% secondary */
-  --st-walnut: #3D2616;
-  --st-walnut-hover: #52341F;
-  --st-walnut-press: #2A1A0F;
-  --st-ink: #241A13;
-  --st-ink-2: #5E5249;
-  --st-stone-2: #BDB2A6;
-
-  /* Colour · 1% accent */
-  --st-saffron: #E8891E;
-
-  /* Lines */
-  --st-line: #DDD7CD;
-  --st-line-strong: #8C7E72;
-
-  /* Status */
-  --st-info: #1E5AA0;
-  --st-info-bg: #E6EEF7;
-  --st-success: #1F7A45;
-  --st-success-bg: #E6F1EA;
-  --st-warning: #8A5A00;
-  --st-warning-bg: #FBEFD6;
-  --st-danger: #B3261E;
-  --st-danger-bg: #FBE7E5;
-  --st-danger-press: #8F1E18;
-
-  /* Data series (Spectrum) */
-  --st-data-1: #E8891E;
-  --st-data-2: #1E5AA0;
-  --st-data-3: #1F7A45;
-  --st-data-4: #D9412B;
-  --st-data-5: #3AAFC0;
-  --st-data-6: #C99A2E;
-
-  /* Focus */
-  --st-focus-on-light: #3D2616;
-  --st-focus-on-dark: #F8F7F4;
-
-  /* Type */
-  --st-font: var(--font-urbanist), "Urbanist", "Segoe UI", system-ui, sans-serif;
-  --st-font-ml: var(--font-manjari), "Manjari", "Noto Sans Malayalam", sans-serif;
-  --st-tracking-head: -0.01em;
-
-  /* Spacing (4 px base) */
-  --st-s1: 4px;
-  --st-s2: 8px;
-  --st-s3: 12px;
-  --st-s4: 16px;
-  --st-s5: 24px;
-  --st-s6: 32px;
-  --st-s7: 48px;
-  --st-s8: 64px;
-  --st-s9: 96px;
-
-  /* Shape */
-  --st-r-checkbox: 4px;
-  --st-r-chip: 6px;
-  --st-r-sm: 8px;
-  --st-r-md: 10px;
-  --st-r-lg: 12px;
-  --st-r-card: 16px;
-  --st-r-dialog: 20px;
-  --st-border: 1.5px;
-  --st-shadow-dialog: 0 24px 48px -16px rgba(36, 26, 19, 0.28);
-
-  /* Controls */
-  --st-control-sm: 40px;
-  --st-control-md: 48px;
-  --st-control-lg: 56px;
-  --st-touch-min: 44px;
-
-  /* Motion */
-  --st-ease: cubic-bezier(0.65, 0, 0.35, 1);
-  --st-dur-fast: 150ms;
-  --st-dur-base: 320ms;
-  --st-dur-slow: 450ms;
-
-  /* Buttons · Underline */
-  --st-action-font: 700 16px/1.25 var(--st-font);
-  --st-underline: 2px;
-  --st-underline-hover: 3px;
-  --st-underline-color: var(--st-saffron);
-  --st-underline-press: #C9711A;
-  --st-underline-offset: 7px;
-  --st-underline-secondary: rgba(94, 82, 73, 0.4);
-  --st-row-height: 56px;
-
-  /* Star outlines pattern */
-  --st-pattern-line: #E7E2DA;
-  --st-pattern-on-dark: rgba(248, 247, 244, 0.14);
-
-  /* Navigation & progress */
-  --st-nav-line: 1px;
-  --st-tab-line: 1.5px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
-  color: var(--st-ink);
-  background: var(--st-paper);
-  font-family: var(--st-font);
-  font-size: 16px;
-  line-height: 1.5;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Accessibility focus rings per Sheet M-01 */
-:focus-visible {
-  outline: 2px solid var(--st-focus-on-light);
-  outline-offset: 3px;
-}
-
-.st-dark :focus-visible {
-  outline-color: var(--st-focus-on-dark);
-}
-
-/* Stelar Underline Action System · Sheet F-01 */
-.ub {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  color: var(--st-walnut);
-  font: var(--st-action-font);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--st-underline-color);
-  text-decoration-thickness: var(--st-underline);
-  text-underline-offset: var(--st-underline-offset);
-  transition: text-decoration-thickness var(--st-dur-fast), color var(--st-dur-fast);
-}
-
-.ub:hover:not(:disabled) {
-  text-decoration-thickness: var(--st-underline-hover);
-}
-
-.ub:active:not(:disabled) {
-  color: var(--st-walnut-press);
-  text-decoration-color: var(--st-underline-press);
-}
-
-.ub:focus-visible {
-  outline: 2px solid var(--st-focus-on-light);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-.ub:disabled {
-  color: var(--st-line-strong);
-  text-decoration-style: dashed;
-  text-decoration-color: var(--st-line-strong);
-  cursor: not-allowed;
-}
-
-.ub.sec {
-  color: var(--st-ink-2);
-  font-weight: 500;
-  text-decoration-color: var(--st-underline-secondary);
-  text-decoration-thickness: 1px;
-}
-
-.ub.sec:hover:not(:disabled) {
-  color: var(--st-ink);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-}
-
-.ub.danger {
-  color: var(--st-danger);
-  text-decoration-color: var(--st-danger);
-}
-
-.ub.danger:hover:not(:disabled) {
-  text-decoration-thickness: var(--st-underline-hover);
-}
-
-.ub.danger:active:not(:disabled) {
-  color: var(--st-danger-press);
-}
-
-.ub.on-dark {
-  color: var(--st-paper);
-  text-decoration-color: var(--st-saffron);
-}
-
-.ub.on-dark.sec {
-  color: var(--st-stone-2);
-  font-weight: 500;
-  text-decoration-color: rgba(189, 178, 166, 0.45);
-  text-decoration-thickness: 1px;
-}
-
-.ub.on-dark.sec:hover:not(:disabled) {
-  color: var(--st-paper);
-  text-decoration-color: var(--st-paper);
-}
-
-/* Cards & Dialogs · Sheet K-01 */
-.st-card {
-  background: var(--st-field);
-  border: 1.5px solid var(--st-line);
-  border-radius: var(--st-r-card);
-  box-shadow: none;
-}
-
-.st-tile {
-  background: var(--st-stone);
-  border-radius: var(--st-r-lg);
-  box-shadow: none;
-}
-
-.st-dialog {
-  background: var(--st-paper);
-  border: 1.5px solid var(--st-line);
-  border-radius: var(--st-r-dialog);
-  box-shadow: var(--st-shadow-dialog);
-}
-
-/* Soft focus headline reveal · Sheet D-02 */
-.soft .w {
-  opacity: 0;
-  filter: blur(6px);
-  transform: translateY(4px);
-  display: inline-block;
-}
-
-.soft.play .w {
-  animation: st-soft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--i, 0) * 70ms);
-}
-
-@keyframes st-soft {
-  to {
-    opacity: 1;
-    filter: none;
-    transform: none;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ub {
-    transition: none;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-  .soft .w {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    animation: none;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-}
-
-/* Hide scrollbars cleanly */
-.no-scrollbar::-webkit-scrollbar,
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar,
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }

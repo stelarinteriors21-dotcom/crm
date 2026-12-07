@@ -1,5 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -10,8 +23,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Stelar Interiors CRM",
-  description: "Stelar Interiors Pvt. Ltd. — Precision crafted, elegantly efficient.",
+  title: "Stelar CRM",
+  description: "Stelar CRM - Sales CRM",
 };
 
 export default function RootLayout({
@@ -21,17 +34,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Urbanist:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-sans antialiased bg-[var(--st-paper)] text-[var(--st-ink)]">
+      <body
+        className={`${inter.variable} ${plusJakarta.variable} font-sans antialiased bg-canvas`}
+      >
         {children}
       </body>
     </html>
   );
 }
+
+export const dynamic = 'force-dynamic';

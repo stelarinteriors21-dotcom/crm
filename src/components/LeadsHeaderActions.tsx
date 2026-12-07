@@ -17,47 +17,47 @@ export default function LeadsHeaderActions({
   const isKanban = searchParams.get('view') === 'kanban';
 
   return (
-    <div className="px-3 sm:px-4 md:px-6 pt-3 border-b border-[var(--st-line)] bg-[var(--st-field)] flex items-center justify-between shrink-0 relative z-30 w-full max-w-full gap-2">
-      <div className="flex items-center gap-2.5 min-w-0 pb-2.5">
-        <h1 className="text-[18px] sm:text-[20px] font-bold text-[var(--st-ink)] tracking-[-0.01em] truncate">
-          {includeHiddenForms ? "All leads (incl. hidden forms)" : "All leads"}
+    <div className="px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 border-b border-gray-100 flex items-center justify-between shrink-0 relative z-30 w-full max-w-full gap-2">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <h1 className="text-sm sm:text-base font-bold text-gray-800 truncate">
+          {includeHiddenForms ? "All Leads (incl. Hidden Forms)" : "All Leads"}
         </h1>
       </div>
 
-      <div className="flex items-center gap-4 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         {isAdmin && (
           <Link
             href="/settings#meta-forms"
-            className="hidden sm:inline-flex items-center px-3 h-9 text-[13.5px] font-semibold text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] rounded-smctl transition-colors mb-2"
+            className="hidden sm:inline-flex items-center px-2.5 py-1.5 text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:border-[#4f46e5] hover:text-[#4f46e5] rounded-lg transition-colors"
             title="Choose which Meta Lead Forms are shown in Leads"
           >
-            <Layers className="w-3.5 h-3.5 mr-1.5 text-[var(--st-walnut)]" />
-            Meta forms
+            <Layers className="w-3.5 h-3.5 mr-1.5 text-[#4f46e5]" />
+            Meta Forms
           </Link>
         )}
 
-        <div className="flex items-center gap-4 shrink-0">
-          <button 
-            onClick={() => {
-              const url = new URL(window.location.href);
-              url.searchParams.delete('view');
-              router.push(url.pathname + url.search);
-            }}
-            className={`flex items-center px-1 pb-2.5 text-[14.5px] border-b-2 -mb-[1px] transition-colors ${!isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
-          >
-            <List className="w-3.5 h-3.5 mr-1.5" /> Table
-          </button>
-          <button 
-            onClick={() => {
-              const url = new URL(window.location.href);
-              url.searchParams.set('view', 'kanban');
-              router.push(url.pathname + url.search);
-            }}
-            className={`flex items-center px-1 pb-2.5 text-[14.5px] border-b-2 -mb-[1px] transition-colors ${isKanban ? 'border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold' : 'border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium'}`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5 mr-1.5" /> Board
-          </button>
-        </div>
+      <div className="flex items-center space-x-1 bg-gray-100 p-1 rounded-lg shrink-0">
+        <button 
+          onClick={() => {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('view');
+            router.push(url.pathname + url.search);
+          }}
+          className={`flex items-center px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold rounded-md transition-all ${!isKanban ? 'bg-white text-[#4f46e5] shadow-xs' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'}`}
+        >
+          <List className="w-3.5 h-3.5 mr-1 sm:mr-1.5" /> Table
+        </button>
+        <button 
+          onClick={() => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('view', 'kanban');
+            router.push(url.pathname + url.search);
+          }}
+          className={`flex items-center px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold rounded-md transition-all ${isKanban ? 'bg-white text-[#4f46e5] shadow-xs' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'}`}
+        >
+          <LayoutGrid className="w-3.5 h-3.5 mr-1 sm:mr-1.5" /> Board
+        </button>
+      </div>
       </div>
     </div>
   );

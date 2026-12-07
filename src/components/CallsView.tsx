@@ -18,12 +18,12 @@ export default function CallsView({ leads }: { leads: any[] }) {
   const selectedLead = leads.find(l => l.id === selectedLeadId);
 
   return (
-    <div className="flex flex-col flex-1 overflow-hidden h-full bg-[var(--st-paper)]">
+    <div className="flex flex-col flex-1 overflow-hidden h-full">
       {/* Sub-header Toolbar: Responsive and hides on mobile when drilldown into lead */}
-      <div className={`${showMobileDetail ? "hidden md:flex" : "flex"} flex-col sm:flex-row h-auto sm:h-14 px-3 sm:px-4 md:px-6 py-2.5 sm:py-0 border-b border-[var(--st-line)] sm:items-center shrink-0 justify-between gap-2.5 sm:gap-3 bg-[var(--st-field)]`}>
+      <div className={`${showMobileDetail ? "hidden md:flex" : "flex"} flex-col sm:flex-row h-auto sm:h-14 px-3 sm:px-4 md:px-6 py-2.5 sm:py-0 border-b border-gray-100 sm:items-center shrink-0 justify-between gap-2.5 sm:gap-3 bg-white`}>
         <div className="flex items-center justify-between w-full sm:w-auto space-x-3">
-          <h1 className="text-[17px] sm:text-[18px] font-bold text-[var(--st-ink)] flex items-center whitespace-nowrap tracking-[-0.01em]">
-            My calls <RefreshCw className="w-4 h-4 ml-2.5 text-[var(--st-walnut)] cursor-pointer hover:rotate-180 transition-transform duration-500" onClick={() => window.location.reload()} />
+          <h1 className="text-[16px] sm:text-[17px] font-bold text-gray-800 flex items-center whitespace-nowrap">
+            My Calls <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2.5 text-[#4f46e5] cursor-pointer hover:rotate-180 transition-transform duration-500" onClick={() => window.location.reload()} />
           </h1>
           <button
             type="button"
@@ -32,14 +32,14 @@ export default function CallsView({ leads }: { leads: any[] }) {
                 window.dispatchEvent(new CustomEvent("crm_manual_sync_calls"));
               }
             }}
-            className="flex items-center space-x-1.5 px-3 h-9 text-[13.5px] font-semibold text-[var(--st-walnut)] bg-[var(--st-stone)] border border-[var(--st-line-strong)] rounded-smctl hover:border-[var(--st-walnut)] transition-colors cursor-pointer"
+            className="flex items-center space-x-1.5 px-2.5 py-1 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors cursor-pointer"
             title="Scan and sync recent calls and recordings from phone storage (past 48 hours)"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[var(--st-walnut)]" />
-            <span>Sync from phone</span>
+            <RefreshCw className="w-3.5 h-3.5 text-indigo-600" />
+            <span className="text-[11px] sm:text-xs">Sync from Phone</span>
           </button>
           <div className="flex items-center space-x-2 sm:hidden">
-            <button className="flex items-center px-2.5 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[13.5px] hover:border-[var(--st-walnut)] transition-colors">
+            <button className="flex items-center px-2.5 py-1 text-gray-600 bg-gray-50 border border-gray-200 rounded text-xs hover:bg-gray-100 transition-colors">
               <Filter className="w-3.5 h-3.5 mr-1" /> Filters
             </button>
           </div>
@@ -50,8 +50,8 @@ export default function CallsView({ leads }: { leads: any[] }) {
         </div>
 
         <div className="hidden sm:flex items-center space-x-2">
-          <button className="flex items-center px-3 h-9 text-[var(--st-ink)] bg-[var(--st-paper)] border border-[var(--st-line-strong)] rounded-smctl text-[14.5px] font-medium hover:border-[var(--st-walnut)] transition-colors">
-            <Filter className="w-3.5 h-3.5 mr-1.5" /> Filters
+          <button className="flex items-center px-3 py-1.5 text-gray-600 bg-gray-50 border border-gray-200 rounded text-sm hover:bg-gray-100 transition-colors">
+            <Filter className="w-4 h-4 mr-1.5" /> Filters
           </button>
         </div>
       </div>
@@ -59,17 +59,17 @@ export default function CallsView({ leads }: { leads: any[] }) {
       {/* Main Split View */}
       <div className="flex flex-col md:flex-row flex-1 overflow-hidden h-full">
         {/* Left Panel: Calls List */}
-        <div className={`${showMobileDetail ? "hidden md:flex" : "flex"} w-full md:w-[380px] border-r-[1.5px] border-[var(--st-line)] flex-col bg-[var(--st-field)] shrink-0 h-full overflow-y-auto`}>
+        <div className={`${showMobileDetail ? "hidden md:flex" : "flex"} w-full md:w-[380px] border-r border-gray-200 flex-col bg-white shrink-0 h-full overflow-y-auto`}>
         {leads.map((lead, i) => {
           const isSelected = selectedLeadId === lead.id;
           return (
             <div 
               key={lead.id} 
               onClick={() => { setSelectedLeadId(lead.id); setShowMobileDetail(true); }}
-              className={`p-4 border-b border-[var(--st-line)] cursor-pointer transition-colors ${isSelected ? 'bg-[var(--st-stone)] border-l-[3px] border-l-[var(--st-walnut)]' : 'hover:bg-[var(--st-paper)]'}`}
+              className={`p-4 border-b border-gray-100 cursor-pointer ${isSelected ? 'bg-purple-50 border-l-4 border-l-[#4f46e5]' : 'hover:bg-gray-50'}`}
             >
               <div className="flex justify-between items-start mb-1">
-                <div className={`text-[16px] font-bold truncate pr-2 ${isSelected ? 'text-[var(--st-walnut)]' : 'text-[var(--st-ink)]'}`}>
+                <div className={`text-[15px] font-bold truncate pr-2 ${isSelected ? 'text-[#4f46e5]' : 'text-gray-800'}`}>
                   {lead.name}
                 </div>
                 <div className="flex items-center shrink-0 space-x-2">
@@ -80,14 +80,14 @@ export default function CallsView({ leads }: { leads: any[] }) {
                         e.stopPropagation();
                         triggerSmartCall(lead.id, lead.name, lead.phone);
                       }}
-                      className="w-8 h-8 bg-[var(--st-walnut)] hover:bg-[var(--st-walnut-hover)] text-[var(--st-paper)] rounded-full flex items-center justify-center transition-colors"
+                      className="w-8 h-8 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-sm"
                       title="Smart Call"
                     >
-                      <Phone className="w-3.5 h-3.5" />
+                      <Phone className="w-4 h-4" />
                     </button>
                   )}
-                  <div className="flex items-center text-[var(--st-ink-2)] text-[12.5px] font-medium shrink-0 ml-1">
-                    <div className="w-6 h-6 rounded-full bg-[var(--st-stone)] border border-[var(--st-line)] text-[var(--st-walnut)] flex items-center justify-center text-[11.5px] font-bold mr-1">
+                  <div className="flex items-center text-gray-400 text-[11px] font-medium shrink-0 ml-1">
+                    <div className="w-6 h-6 rounded-full bg-[#E8E2F7] text-[#4f46e5] flex items-center justify-center text-[10px] font-bold mr-1">
                       {lead.assignedTo?.name ? lead.assignedTo.name.substring(0,2).toUpperCase() : 'UN'}
                     </div>
                     <ChevronRight className="w-4 h-4 hidden md:block" />
@@ -95,20 +95,20 @@ export default function CallsView({ leads }: { leads: any[] }) {
                 </div>
               </div>
               
-              <div className="text-[13.5px] text-[var(--st-ink-2)] font-medium mb-2 tabular-nums">{lead.phone}</div>
+              <div className="text-[12px] text-gray-500 font-medium mb-2">{lead.phone}</div>
               
               <div className="flex items-center space-x-2 mb-2">
-                <span className="px-2 py-0.5 rounded-chip text-[12.5px] font-semibold bg-[var(--st-paper)] border border-[var(--st-line)] text-[var(--st-ink)]">
-                  {lead.status || "Fresh"}
+                <span className={`px-2 py-0.5 rounded text-[10px] font-bold border border-gray-200 text-gray-700`}>
+                  {lead.status}
                 </span>
               </div>
               
-              <div className="flex items-center text-[12.5px] tabular-nums">
-                <PhoneCall className={`w-3 h-3 mr-1 ${lead.calls?.length > 0 ? 'text-[var(--st-success)]' : 'text-[var(--st-ink-2)]'}`} />
-                <span className={`font-semibold mr-1 ${lead.calls?.length > 0 ? 'text-[var(--st-success)]' : 'text-[var(--st-ink-2)]'}`}>
-                  {lead.calls?.length || 0} calls
+              <div className="flex items-center text-[11px]">
+                <PhoneCall className={`w-3 h-3 mr-1 ${lead.calls?.length > 0 ? 'text-green-500' : 'text-gray-400'}`} />
+                <span className={`font-bold mr-1 ${lead.calls?.length > 0 ? 'text-green-600' : 'text-gray-600'}`}>
+                  {lead.calls?.length || 0} Calls
                 </span>
-                <span className="text-[var(--st-ink-2)] ml-auto">
+                <span className="text-gray-400 ml-auto">
                   {lead.createdAt ? formatDistanceToNow(new Date(lead.createdAt), { addSuffix: true }) : ''}
                 </span>
               </div>
@@ -116,36 +116,39 @@ export default function CallsView({ leads }: { leads: any[] }) {
           );
         })}
         {leads.length === 0 && (
-          <div className="p-8 text-center text-[var(--st-ink-2)] text-[15.5px]">No leads found.</div>
+          <div className="p-8 text-center text-gray-500 text-sm">No leads found.</div>
         )}
       </div>
 
       {/* Right Panel: Detail View */}
-      <div className={`${showMobileDetail ? "flex flex-col" : "hidden md:flex"} flex-1 bg-[var(--st-paper)] overflow-y-auto p-4 md:p-8`}>
+      <div className={`${showMobileDetail ? "flex flex-col" : "hidden md:flex"} flex-1 bg-gray-50 md:border-t border-gray-200 shadow-inner overflow-y-auto p-4 md:p-8`}>
         {selectedLead ? (
-          <div className="max-w-3xl mx-auto w-full">
+          <div className="max-w-3xl mx-auto">
             
             {/* Header Card */}
-            <div className="st-card p-6 mb-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
               {/* Mobile Back Button */}
-              <button onClick={() => setShowMobileDetail(false)} className="md:hidden ub sec mb-4">
-                <ChevronRight className="w-4 h-4 mr-1 rotate-180" /> Back to leads
+              <button onClick={() => setShowMobileDetail(false)} className="md:hidden flex items-center text-[#4f46e5] font-bold text-sm mb-4 bg-purple-50 px-3 py-1.5 rounded-lg">
+                <ChevronRight className="w-4 h-4 mr-1 rotate-180" /> Back to Leads
               </button>
               <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-4 mb-6">
                 <div>
-                  <h2 className="text-[22px] font-bold text-[var(--st-ink)] mb-1.5 tracking-[-0.01em]">{selectedLead.name}</h2>
-                  <div className="text-[13.5px] font-semibold text-[var(--st-paper)] bg-[var(--st-walnut)] inline-flex px-2.5 py-0.5 rounded-chip">
-                    {selectedLead.status || "Fresh"}
+                  <h2 className="text-2xl font-bold text-gray-800 mb-1">{selectedLead.name}</h2>
+                  <div className="text-sm font-medium text-[#4f46e5] bg-purple-50 inline-flex px-3 py-1 rounded-full">
+                    {selectedLead.status}
                   </div>
                 </div>
-                <div className="flex items-center gap-4 w-full sm:w-auto">
+                <div className="flex gap-2 w-full sm:w-auto">
                   {selectedLead.phone && (
                     <>
                       <Link
                         href={`/whatsapp?leadId=${selectedLead.id}`}
-                        className="ub sec"
+                        className="flex-1 sm:flex-none justify-center items-center flex px-3 py-2 bg-green-500 text-white text-sm font-bold rounded-lg shadow-sm hover:bg-green-600 transition-colors"
                         title="Chat on WhatsApp"
                       >
+                        <svg className="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
                         WhatsApp
                       </Link>
                       <button
@@ -155,9 +158,9 @@ export default function CallsView({ leads }: { leads: any[] }) {
                             triggerSmartCall(selectedLead.id, selectedLead.name, selectedLead.phone);
                           }
                         }}
-                        className="ub"
+                        className="flex-1 sm:flex-none justify-center items-center flex px-4 py-2 bg-[#10b981] text-white text-sm font-bold rounded-lg shadow-sm hover:bg-emerald-600 transition-colors"
                       >
-                        Call now
+                        <Phone className="w-4 h-4 mr-2" /> Call Now
                       </button>
                     </>
                   )}
@@ -248,7 +251,7 @@ function CallLogItem({ call }: { call: any }) {
         </span>
         <div className="flex items-center space-x-2">
           {call.recordingUrl && (
-            <span className="text-[12.5px] font-bold px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded flex items-center">
+            <span className="text-[11px] font-bold px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded flex items-center">
               🎙️ Recording
             </span>
           )}
@@ -276,14 +279,14 @@ function CallLogItem({ call }: { call: any }) {
           <textarea 
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
-            className="w-full border border-gray-300 rounded p-2 text-sm focus:outline-none focus:border-[#3D2616] min-h-[80px]"
+            className="w-full border border-gray-300 rounded p-2 text-sm focus:outline-none focus:border-[#4f46e5] min-h-[80px]"
             placeholder="Write a note about this call..."
           />
           <div className="flex space-x-2 mt-2">
             <button 
               onClick={handleSave} 
               disabled={saving}
-              className="bg-[#3D2616] text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-purple-800 disabled:opacity-50"
+              className="bg-[#4f46e5] text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-purple-800 disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save Note"}
             </button>
@@ -302,7 +305,7 @@ function CallLogItem({ call }: { call: any }) {
               setNoteText(call.notes || "");
               setIsEditing(true);
             }}
-            className="text-xs font-semibold text-[#3D2616] hover:underline"
+            className="text-xs font-semibold text-[#4f46e5] hover:underline"
           >
             {call.notes ? "Edit Note" : "+ Add Note"}
           </button>

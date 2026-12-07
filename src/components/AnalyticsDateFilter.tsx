@@ -70,17 +70,17 @@ export default function AnalyticsDateFilter({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center px-3.5 h-10 border-[1.5px] border-[var(--st-line-strong)] rounded-smctl bg-[var(--st-field)] text-[14.5px] font-semibold text-[var(--st-ink)] hover:border-[var(--st-walnut)] hover:text-[var(--st-walnut)] transition-colors cursor-pointer"
+        className="flex items-center px-3.5 py-2 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-800 hover:bg-gray-50 shadow-2xs transition-colors cursor-pointer"
         title={rangeLabel}
       >
-        <Calendar className="w-4 h-4 mr-2 text-[var(--st-walnut)]" strokeWidth={1.6} />
+        <Calendar className="w-4 h-4 mr-2 text-[#4f46e5]" />
         <span>{currentLabel}</span>
-        <ChevronDown className="w-4 h-4 ml-2 text-[var(--st-ink-2)]" />
+        <ChevronDown className="w-4 h-4 ml-2 text-gray-400" />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-64 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] rounded-card shadow-dialog z-50 overflow-hidden">
-          <div className="py-1 divide-y divide-[var(--st-line)]">
+        <div className="absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+          <div className="py-1 divide-y divide-gray-100">
             <div className="py-1">
               {PERIOD_OPTIONS.filter((o) => o.value !== "custom").map((opt) => {
                 const active = currentPeriod === opt.value;
@@ -89,45 +89,45 @@ export default function AnalyticsDateFilter({
                     key={opt.value}
                     type="button"
                     onClick={() => selectPeriod(opt.value)}
-                    className={`w-full px-4 py-2 text-left text-[14.5px] flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full px-4 py-2 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
                       active
-                        ? "bg-[var(--st-stone)] text-[var(--st-walnut)] font-bold"
-                        : "text-[var(--st-ink)] hover:bg-[var(--st-paper)]"
+                        ? "bg-indigo-50 text-[#4f46e5] font-semibold"
+                        : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     <span>{opt.label}</span>
-                    {active && <Check className="w-4 h-4 text-[var(--st-walnut)]" />}
+                    {active && <Check className="w-4 h-4 text-[#4f46e5]" />}
                   </button>
                 );
               })}
             </div>
 
-            <form onSubmit={applyCustom} className="p-3.5 bg-[var(--st-paper)] space-y-2.5">
-              <div className="text-[12.5px] font-semibold text-[var(--st-ink-2)]">
-                Custom date range
+            <form onSubmit={applyCustom} className="p-3 bg-gray-50/70 space-y-2">
+              <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">
+                Custom Date Range
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <input
                   type="date"
                   value={start}
                   onChange={(e) => setStart(e.target.value)}
-                  className="w-full h-10 px-2.5 text-[14.5px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:border-[#4f46e5]"
                   required
                 />
                 <input
                   type="date"
                   value={end}
                   onChange={(e) => setEnd(e.target.value)}
-                  className="w-full h-10 px-2.5 text-[14.5px] bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-smctl focus:outline-none focus:border-[var(--st-walnut)]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:border-[#4f46e5]"
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={!start || !end}
-                className="ub text-[14.5px] min-h-[36px] w-full justify-center"
+                className="w-full py-1.5 px-3 text-xs font-bold text-white bg-[#4f46e5] hover:bg-purple-800 rounded-md disabled:opacity-50 cursor-pointer"
               >
-                Apply range
+                Apply Range
               </button>
             </form>
           </div>

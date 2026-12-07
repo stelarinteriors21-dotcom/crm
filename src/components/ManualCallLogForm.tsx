@@ -59,7 +59,7 @@ export default function ManualCallLogForm({ leadId }: { leadId: string }) {
     <form onSubmit={handleSave} className="flex flex-col space-y-3 mt-4 bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-gray-800 flex items-center">
-          <Phone className="w-4 h-4 mr-2 text-[#3D2616]" /> Log Manual Call
+          <Phone className="w-4 h-4 mr-2 text-[#4f46e5]" /> Log Manual Call
         </h3>
         
         {/* Status Toggle */}
@@ -67,7 +67,7 @@ export default function ManualCallLogForm({ leadId }: { leadId: string }) {
           <button
             type="button"
             onClick={() => setStatus("CONNECTED")}
-            className={`px-3 py-1 text-xs font-bold rounded-md flex items-center transition-colors ${status === "CONNECTED" ? "bg-white text-[#3D2616] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+            className={`px-3 py-1 text-xs font-bold rounded-md flex items-center transition-colors ${status === "CONNECTED" ? "bg-white text-[#4f46e5] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
           >
             <PhoneCall className="w-3 h-3 mr-1" /> Connected
           </button>
@@ -87,7 +87,7 @@ export default function ManualCallLogForm({ leadId }: { leadId: string }) {
             type="number" 
             step="1" 
             placeholder="Duration (sec)" 
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm sm:w-1/4 text-gray-900 bg-white focus:outline-none focus:border-[#3D2616]" 
+            className="px-3 py-2 border border-gray-200 rounded-lg text-sm sm:w-1/4 text-gray-900 bg-white focus:outline-none focus:border-[#4f46e5]" 
             value={duration} 
             onChange={e => setDuration(e.target.value)} 
             required 
@@ -96,7 +96,7 @@ export default function ManualCallLogForm({ leadId }: { leadId: string }) {
         <input 
           type="text" 
           placeholder={status === "MISSED" ? "Reason (e.g. Number busy, switched off...)" : "Notes (optional)"} 
-          className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:border-[#3D2616]" 
+          className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:border-[#4f46e5]" 
           value={notes} 
           onChange={e => setNotes(e.target.value)} 
         />
@@ -112,7 +112,7 @@ export default function ManualCallLogForm({ leadId }: { leadId: string }) {
         <button 
           type="submit" 
           disabled={loading} 
-          className={`px-4 py-2 text-white rounded-lg text-sm font-bold disabled:opacity-50 flex items-center justify-center whitespace-nowrap transition-colors ${status === "MISSED" ? "bg-red-500 hover:bg-red-600" : "bg-[#3D2616] hover:bg-purple-700"}`}
+          className={`px-4 py-2 text-white rounded-lg text-sm font-bold disabled:opacity-50 flex items-center justify-center whitespace-nowrap transition-colors ${status === "MISSED" ? "bg-red-500 hover:bg-red-600" : "bg-[#4f46e5] hover:bg-purple-700"}`}
         >
           {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : "Save Log"}
         </button>

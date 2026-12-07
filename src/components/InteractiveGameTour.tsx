@@ -152,7 +152,7 @@ export default function InteractiveGameTour({
         >
           {/* Animated Gamer Arrow pointing straight at element */}
           <div className="absolute -top-12 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce">
-            <span className="bg-amber-400 text-slate-950 font-black text-[11.5px] px-2 py-0.5 rounded uppercase tracking-wider shadow-md">
+            <span className="bg-amber-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded uppercase tracking-wider shadow-md">
               CLICK HERE
             </span>
             <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-amber-400 mt-0.5" />
@@ -173,7 +173,7 @@ export default function InteractiveGameTour({
             </div>
             <div>
               <span className="font-extrabold text-xs tracking-tight">Interactive Game Tour</span>
-              <div className="text-[11.5px] text-indigo-200">
+              <div className="text-[10px] text-indigo-200">
                 Step {currentStepIndex + 1} of {DASHBOARD_STEPS.length}
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function InteractiveGameTour({
           <div className="flex items-center justify-between">
             <h3 className="font-black text-sm text-gray-900">{step.title}</h3>
             {step.badge && (
-              <span className="text-[11.5px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                 {step.badge}
               </span>
             )}
@@ -203,7 +203,7 @@ export default function InteractiveGameTour({
           </p>
 
           {step.proTip && (
-            <div className="bg-purple-50 border border-purple-100 rounded-xl p-2.5 flex items-start gap-2 text-[12.5px] text-purple-950">
+            <div className="bg-purple-50 border border-purple-100 rounded-xl p-2.5 flex items-start gap-2 text-[11px] text-purple-950">
               <Lightbulb className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="font-bold text-purple-700">Pro-Tip: </strong>

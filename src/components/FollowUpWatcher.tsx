@@ -148,24 +148,24 @@ export default function FollowUpWatcher() {
     : (taskLeads.length > 0 ? "TASKS" : "MANUAL");
 
   return (
-    <div className={`fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? "bg-[#3D2616]/55" : "bg-[#241A13]/45 backdrop-blur-xs"}`}>
-      <div className="st-dialog w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col items-center p-5 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-200">
+    <div className={`fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 md:p-6 transition-colors duration-300 ${flashing ? (currentTab === "MANUAL" ? "bg-indigo-600/60" : "bg-emerald-600/60") : "bg-black/50 backdrop-blur-sm"}`}>
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col items-center p-4 sm:p-6 md:p-8 text-center animate-in zoom-in-95 duration-300 border border-gray-100">
         
         {/* Top Bar with Dismiss and Tab Switchers */}
-        <div className="w-full flex items-center justify-between mb-4 border-b border-[var(--st-line)] pb-2">
+        <div className="w-full flex items-center justify-between mb-3 sm:mb-4">
           {manualLeads.length > 0 && taskLeads.length > 0 ? (
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-1 sm:gap-1.5 bg-gray-100 p-1 rounded-xl">
               <button
                 type="button"
                 onClick={() => setActiveTab("MANUAL")}
-                className={`py-2 text-[14.5px] border-b-2 -mb-[9px] transition-colors flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1 sm:gap-1.5 ${
                   currentTab === "MANUAL"
-                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
-                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
+                    ? "bg-white text-indigo-700 shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
                 }`}
               >
-                <span>Manual</span>
-                <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] text-[12.5px] px-1.5 py-0.2 rounded-chip font-bold tabular-nums">
+                <span>🔔 Manual</span>
+                <span className="bg-indigo-100 text-indigo-700 text-[10px] px-1.5 py-0.2 rounded-full font-black">
                   {manualLeads.length}
                 </span>
               </button>
@@ -173,14 +173,14 @@ export default function FollowUpWatcher() {
               <button
                 type="button"
                 onClick={() => setActiveTab("TASKS")}
-                className={`py-2 text-[14.5px] border-b-2 -mb-[9px] transition-colors flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 ${
                   currentTab === "TASKS"
-                    ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
-                    : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
+                    ? "bg-white text-emerald-700 shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
                 }`}
               >
-                <span>Tasks</span>
-                <span className="bg-[var(--st-stone)] text-[var(--st-walnut)] text-[12.5px] px-1.5 py-0.2 rounded-chip font-bold tabular-nums">
+                <span>📋 Tasks</span>
+                <span className="bg-emerald-100 text-emerald-700 text-[10px] px-1.5 py-0.2 rounded-full font-black">
                   {taskLeads.length}
                 </span>
               </button>
@@ -192,11 +192,10 @@ export default function FollowUpWatcher() {
           <button 
             type="button"
             onClick={() => handleDismissAll()}
-            className="w-9 h-9 rounded-smctl text-[var(--st-ink-2)] hover:text-[var(--st-walnut)] hover:bg-[var(--st-stone)] flex items-center justify-center font-bold text-sm transition-colors shrink-0"
+            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center font-bold text-sm transition-colors shrink-0"
             title="Dismiss Alert"
-            aria-label="Dismiss Alert"
           >
-            <X className="w-4 h-4" />
+            ✕
           </button>
         </div>
 
@@ -205,12 +204,12 @@ export default function FollowUpWatcher() {
           <>
             <div className="w-14 h-14 sm:w-16 sm:h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-3 shadow-inner relative">
               <Clock className="w-7 h-7 sm:w-8 sm:h-8 text-indigo-600 animate-pulse" />
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-indigo-600 rounded-full text-white font-bold text-[11.5px] flex items-center justify-center">
+              <div className="absolute -top-1 -right-1 w-5 h-5 bg-indigo-600 rounded-full text-white font-bold text-[10px] flex items-center justify-center">
                 {manualLeads.length}
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-full text-[11.5px] sm:text-[12.5px] font-black uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-2">
               <User className="w-3.5 h-3.5" />
               <span>Personal Scheduled Follow-up</span>
             </div>
@@ -227,10 +226,10 @@ export default function FollowUpWatcher() {
               <div className="w-full mb-3 flex flex-col items-center">
                 <div className="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-3 sm:p-4 w-full text-center mb-2.5">
                   <div className="text-2xl sm:text-3xl font-black text-indigo-700">{manualLeads.length}</div>
-                  <div className="text-[12.5px] sm:text-xs font-bold text-gray-700 mt-0.5 uppercase tracking-wide">
+                  <div className="text-[11px] sm:text-xs font-bold text-gray-700 mt-0.5 uppercase tracking-wide">
                     Leads Due for Follow-up
                   </div>
-                  <p className="text-gray-500 text-[12.5px] sm:text-xs mt-0.5 font-medium">
+                  <p className="text-gray-500 text-[11px] sm:text-xs mt-0.5 font-medium">
                     You have {manualLeads.length} manually scheduled follow-ups due.
                   </p>
                 </div>
@@ -258,16 +257,16 @@ export default function FollowUpWatcher() {
                     <div className="flex justify-between items-start gap-2 mb-2">
                       <div className="min-w-0 flex-1">
                         <div className="font-black text-gray-900 text-xs sm:text-sm hover:text-indigo-600 truncate">{lead.name}</div>
-                        <div className="text-[12.5px] sm:text-xs text-gray-500 font-mono font-bold mt-0.5 truncate">{lead.phone || "--"}</div>
+                        <div className="text-[11px] sm:text-xs text-gray-500 font-mono font-bold mt-0.5 truncate">{lead.phone || "--"}</div>
                       </div>
-                      <span className="text-[11.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 border border-indigo-200/60 shrink-0">
+                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 border border-indigo-200/60 shrink-0">
                         {lead.status}
                       </span>
                     </div>
 
                     {lead.note && (
                       <div className="bg-white/90 border border-indigo-100 rounded-lg p-2 text-xs text-gray-700 font-medium mb-2.5">
-                        <span className="text-[11.5px] font-bold text-indigo-600 block uppercase tracking-wider mb-0.5">
+                        <span className="text-[10px] font-bold text-indigo-600 block uppercase tracking-wider mb-0.5">
                           Note:
                         </span>
                         {lead.note}
@@ -275,7 +274,7 @@ export default function FollowUpWatcher() {
                     )}
 
                     <div className="flex items-center justify-between gap-2 pt-1 border-t border-indigo-100/60">
-                      <div className="text-[11.5px] sm:text-[12.5px] text-gray-400 font-semibold flex items-center gap-1 truncate">
+                      <div className="text-[10px] sm:text-[11px] text-gray-400 font-semibold flex items-center gap-1 truncate">
                         <Clock className="w-3 h-3 text-gray-400 shrink-0" />
                         <span className="truncate">{lead.followUpDate ? `Due: ${new Date(lead.followUpDate).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true })}` : 'Due Now'}</span>
                       </div>
@@ -313,7 +312,7 @@ export default function FollowUpWatcher() {
                             handleDismissManualLead(lead.id);
                             window.location.href = `/leads/${lead.id}`;
                           }}
-                          className="flex items-center text-[12.5px] sm:text-xs font-bold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
+                          className="flex items-center text-[11px] sm:text-xs font-bold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
                           title="Open Profile"
                         >
                           Open <ExternalLink className="w-3 h-3 ml-1" />
@@ -332,12 +331,12 @@ export default function FollowUpWatcher() {
           <>
             <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-3 shadow-inner relative">
               <ListTodo className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-600 animate-pulse" />
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 rounded-full text-white font-bold text-[11.5px] flex items-center justify-center">
+              <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 rounded-full text-white font-bold text-[10px] flex items-center justify-center">
                 {taskLeads.length}
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-[11.5px] sm:text-[12.5px] font-black uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-2">
               <ListTodo className="w-3.5 h-3.5" />
               <span>Follow-up Tasks</span>
             </div>
@@ -350,10 +349,10 @@ export default function FollowUpWatcher() {
             <div className="w-full mb-3 flex flex-col items-center">
               <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 sm:p-4 w-full text-center mb-2.5">
                 <div className="text-2xl sm:text-3xl font-black text-emerald-700">{taskLeads.length}</div>
-                <div className="text-[12.5px] sm:text-xs font-bold text-gray-700 mt-0.5 uppercase tracking-wide">
+                <div className="text-[11px] sm:text-xs font-bold text-gray-700 mt-0.5 uppercase tracking-wide">
                   Pending Follow-up Tasks
                 </div>
-                <p className="text-gray-500 text-[12.5px] sm:text-xs mt-0.5 font-medium">
+                <p className="text-gray-500 text-[11px] sm:text-xs mt-0.5 font-medium">
                   You have {taskLeads.length} follow-up task{taskLeads.length === 1 ? "" : "s"} due right now.
                 </p>
               </div>
@@ -380,7 +379,7 @@ export default function FollowUpWatcher() {
                   <div key={lead.id} className="bg-gray-50 border border-gray-200 rounded-xl p-2.5 sm:p-3 flex justify-between items-center text-left gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="font-bold text-gray-800 text-xs sm:text-sm truncate">{lead.name}</div>
-                      <div className="text-[12.5px] sm:text-xs text-gray-500 font-medium font-mono truncate">{lead.phone || "--"}</div>
+                      <div className="text-[11px] sm:text-xs text-gray-500 font-medium font-mono truncate">{lead.phone || "--"}</div>
                     </div>
                     <div className="flex items-center space-x-1.5 shrink-0">
                       {lead.phone && (
@@ -415,7 +414,7 @@ export default function FollowUpWatcher() {
                           handleDismissTaskLead(lead.id);
                           window.location.href = `/leads/${lead.id}`;
                         }}
-                        className="flex items-center text-[12.5px] sm:text-xs font-bold text-[#3D2616] bg-purple-50 hover:bg-purple-100 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
+                        className="flex items-center text-[11px] sm:text-xs font-bold text-[#4f46e5] bg-purple-50 hover:bg-purple-100 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-colors"
                         title="Open Lead Profile"
                       >
                         Open <ExternalLink className="w-3 h-3 ml-1" />

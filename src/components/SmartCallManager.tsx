@@ -304,7 +304,7 @@ export default function SmartCallManager({ currentUserId }: { currentUserId?: st
                 <div className="text-xs font-bold text-gray-200 truncate max-w-[170px]">
                   Calling: {activeCall.leadName}
                 </div>
-                <div className="text-[12.5px] text-emerald-400 font-mono font-semibold">
+                <div className="text-[11px] text-emerald-400 font-mono font-semibold">
                   ⏱️ {Math.floor(elapsedSeconds / 60)}:{(elapsedSeconds % 60).toString().padStart(2, "0")} (Rings: ~{currentEstimatedRings})
                 </div>
               </div>

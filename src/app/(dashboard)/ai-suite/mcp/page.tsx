@@ -2,7 +2,7 @@ import { Cpu, Copy, Plus, Trash2, Edit2, Link as LinkIcon, Info } from "lucide-r
 
 export default function MCPPage() {
   return (
-    <div className="h-full bg-[#F8F7F4] flex flex-col p-8 overflow-y-auto">
+    <div className="h-full bg-[#f8fafc] flex flex-col p-8 overflow-y-auto">
       <div className="w-full max-w-4xl mx-auto">
         
         {/* Header */}
@@ -12,9 +12,9 @@ export default function MCPPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-gray-900 flex items-center">
-              Model Context Protocol <span className="ml-2 text-[11.5px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">BETA</span>
+              Model Context Protocol <span className="ml-2 text-[10px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">BETA</span>
             </h1>
-            <p className="text-[14.5px] text-gray-500 mt-1 max-w-xl leading-relaxed">
+            <p className="text-[13px] text-gray-500 mt-1 max-w-xl leading-relaxed">
               Connect Claude, ChatGPT, or Gemini directly to your workspace. Query leads, run summaries, and build AI workflows in plain language.
             </p>
           </div>
@@ -58,9 +58,9 @@ export default function MCPPage() {
             <table className="min-w-full">
               <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
-                  <th className="px-4 py-3 text-left text-[12.5px] font-bold text-gray-400 tracking-wider">NAME</th>
-                  <th className="px-4 py-3 text-left text-[12.5px] font-bold text-gray-400 tracking-wider">CREATED BY</th>
-                  <th className="px-4 py-3 text-left text-[12.5px] font-bold text-gray-400 tracking-wider">CREATED ON</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-bold text-gray-400 tracking-wider">NAME</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-bold text-gray-400 tracking-wider">CREATED BY</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-bold text-gray-400 tracking-wider">CREATED ON</th>
                   <th className="px-4 py-3"></th>
                 </tr>
               </thead>
@@ -89,7 +89,7 @@ export default function MCPPage() {
             <h2 className="text-sm font-bold text-gray-800 flex items-center">
               <span className="mr-2 text-purple-600">📄</span>
               Workspace context 
-              <span className="ml-2 flex items-center text-[11.5px] font-medium text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+              <span className="ml-2 flex items-center text-[10px] font-medium text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
                 <Info className="w-3 h-3 mr-1" /> Auto-injected
               </span>
             </h2>

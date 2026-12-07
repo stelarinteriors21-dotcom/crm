@@ -46,50 +46,52 @@ export default function SiteVisitsDashboardClient({
   }, [activeTab, scheduledLeads, completedLeads, allLeads, searchQuery]);
 
   return (
-    <div className="w-full max-w-full min-h-full bg-[var(--st-paper)] flex flex-col md:-m-6 overflow-hidden">
+    <div className="w-full max-w-full min-h-full bg-gray-50 flex flex-col md:-m-6 overflow-hidden">
       {/* Header */}
-      <header className="bg-[var(--st-field)] border-b-[1.5px] border-[var(--st-line)] px-4 sm:px-6 pt-3.5 pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-0 z-10">
-        <div className="flex items-center pb-3">
-          <div className="w-10 h-10 rounded-lgctl bg-[var(--st-stone)] flex items-center justify-center mr-3 border border-[var(--st-line)]">
-            <MapPin className="w-5 h-5 text-[var(--st-walnut)]" strokeWidth={1.6} />
+      <header className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-0 z-10 shadow-xs">
+        <div className="flex items-center">
+          <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center mr-3 border border-indigo-100">
+            <MapPin className="w-5 h-5 text-[#4f46e5]" />
           </div>
           <div>
-            <h1 className="text-[18px] sm:text-[20px] font-bold text-[var(--st-ink)] leading-tight tracking-[-0.01em]">
-              Site visits schedule
+            <h1 className="text-base sm:text-lg font-bold text-gray-900 leading-tight">
+              Site Visits Schedule
             </h1>
-            <p className="text-[13.5px] text-[var(--st-ink-2)]">
-              Interactive calendar schedule with on-site remarks &amp; client notes
+            <p className="text-xs text-gray-500">
+              Interactive calendar schedule with on-site remarks & client notes
             </p>
           </div>
         </div>
 
-        {/* View Mode Toggle · Hairline Tabs (Sheet J-01) */}
+        {/* View Mode Toggle: Calendar vs Cards (Only provided for Admin account) */}
         {isAdmin && (
-          <div className="flex items-center gap-5 self-start sm:self-end">
-            <button
-              type="button"
-              onClick={() => setViewMode("CALENDAR")}
-              className={`flex items-center gap-1.5 px-1 pb-3 text-[14.5px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
-                viewMode === "CALENDAR"
-                  ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
-                  : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
-              }`}
-            >
-              <CalendarDays className="w-4 h-4" />
-              Calendar view
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("LIST")}
-              className={`flex items-center gap-1.5 px-1 pb-3 text-[14.5px] border-b-2 -mb-[1.5px] transition-colors cursor-pointer ${
-                viewMode === "LIST"
-                  ? "border-[var(--st-walnut)] text-[var(--st-walnut)] font-bold"
-                  : "border-transparent text-[var(--st-ink-2)] hover:text-[var(--st-ink)] font-medium"
-              }`}
-            >
-              <LayoutList className="w-4 h-4" />
-              Executive cards
-            </button>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200">
+              <button
+                type="button"
+                onClick={() => setViewMode("CALENDAR")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === "CALENDAR"
+                    ? "bg-white text-[#4f46e5] shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                <CalendarDays className="w-3.5 h-3.5" />
+                Calendar View
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("LIST")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === "LIST"
+                    ? "bg-white text-gray-900 shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                <LayoutList className="w-3.5 h-3.5" />
+                Executive Cards
+              </button>
+            </div>
           </div>
         )}
       </header>

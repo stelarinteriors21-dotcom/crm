@@ -252,7 +252,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
 
               {showExportMenu && (
                 <div className="absolute right-0 top-full mt-1.5 w-60 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-1 text-xs animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-2.5 py-1.5 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 py-1.5 text-[10px] font-black text-gray-400 uppercase tracking-wider">
                     Detailed Excel Reports (.xlsx)
                   </div>
                   <button
@@ -261,7 +261,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                     className="w-full text-left px-2.5 py-1.5 hover:bg-indigo-50 hover:text-indigo-700 rounded-md font-bold text-gray-700 flex items-center justify-between cursor-pointer"
                   >
                     <span>📊 Weekly Detailed (Excel)</span>
-                    <span className="text-[11.5px] text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
+                    <span className="text-[10px] text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
                   </button>
                   <button
                     type="button"
@@ -269,7 +269,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                     className="w-full text-left px-2.5 py-1.5 hover:bg-purple-50 hover:text-purple-700 rounded-md font-bold text-gray-700 flex items-center justify-between cursor-pointer"
                   >
                     <span>📊 Monthly Detailed (Excel)</span>
-                    <span className="text-[11.5px] text-purple-600 bg-purple-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
+                    <span className="text-[10px] text-purple-600 bg-purple-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
                   </button>
                   <button
                     type="button"
@@ -277,36 +277,36 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                     className="w-full text-left px-2.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 rounded-md font-bold text-gray-700 flex items-center justify-between cursor-pointer"
                   >
                     <span>📊 Today&apos;s Detailed (Excel)</span>
-                    <span className="text-[11.5px] text-blue-600 bg-blue-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
+                    <span className="text-[10px] text-blue-600 bg-blue-50 px-1 py-0.5 rounded font-bold">.xlsx</span>
                   </button>
 
                   <div className="border-t border-gray-100 my-1" />
-                  <div className="px-2.5 py-1 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">
+                  <div className="px-2.5 py-1 text-[10px] font-black text-gray-400 uppercase tracking-wider">
                     CSV Format (.csv)
                   </div>
                   <button
                     type="button"
                     onClick={() => handleDetailedDownload("weekly", "csv")}
-                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[12.5px] cursor-pointer"
+                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[11px] cursor-pointer"
                   >
                     <span>📄 Weekly Detailed CSV</span>
-                    <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
+                    <span className="text-[10px] text-gray-400 font-mono">.csv</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDetailedDownload("monthly", "csv")}
-                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[12.5px] cursor-pointer"
+                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[11px] cursor-pointer"
                   >
                     <span>📄 Monthly Detailed CSV</span>
-                    <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
+                    <span className="text-[10px] text-gray-400 font-mono">.csv</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => { downloadCSV(); setShowExportMenu(false); }}
-                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[12.5px] border-t border-gray-100 mt-1 cursor-pointer"
+                    className="w-full text-left px-2.5 py-1.5 hover:bg-gray-100 rounded-md text-gray-700 flex items-center justify-between text-[11px] border-t border-gray-100 mt-1 cursor-pointer"
                   >
                     <span>📋 Export Current View</span>
-                    <span className="text-[11.5px] text-gray-400 font-mono">.csv</span>
+                    <span className="text-[10px] text-gray-400 font-mono">.csv</span>
                   </button>
                 </div>
               )}
@@ -337,7 +337,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
             >
               <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-indigo-600" />
               Pending Tasks
-              <span className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[11.5px] ${
+              <span className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] ${
                 activeTab === "tasks" ? "bg-indigo-100 text-indigo-700" : "bg-gray-300 text-gray-700"
               }`}>
                 {totalPendingTasks}
@@ -355,7 +355,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
             >
               <Phone className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
               Whom They Called
-              <span className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[11.5px] ${
+              <span className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] ${
                 activeTab === "calls" ? "bg-emerald-100 text-emerald-700" : "bg-gray-300 text-gray-700"
               }`}>
                 {totalCallsInFilter}
@@ -366,7 +366,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
           {/* Date Range Filter (Visible on Calls tab, or gives context) */}
           {activeTab === "calls" && (
             <div className="flex items-center space-x-1 bg-white border border-gray-200 p-0.5 rounded-lg text-xs font-semibold">
-              <span className="text-[12.5px] text-gray-400 font-bold px-2 flex items-center">
+              <span className="text-[11px] text-gray-400 font-bold px-2 flex items-center">
                 <Calendar className="w-3 h-3 mr-1 text-gray-400" /> Date:
               </span>
               {(["today", "yesterday", "week", "month", "all"] as DateFilter[]).map(filter => (
@@ -418,7 +418,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                         <div className="font-bold text-gray-900 text-sm text-center leading-tight">
                           {userReport.user.name}
                         </div>
-                        <span className="text-[11.5px] font-bold uppercase tracking-wider px-2 py-0.5 mt-1 rounded bg-gray-200 text-gray-700">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 mt-1 rounded bg-gray-200 text-gray-700">
                           {userReport.user.role}
                         </span>
                       </div>
@@ -431,7 +431,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                           <div className="text-xl font-black text-indigo-600">
                             {userReport.pendingCount}
                           </div>
-                          <div className="text-[11.5px] text-gray-500 font-bold uppercase tracking-tight">
+                          <div className="text-[10px] text-gray-500 font-bold uppercase tracking-tight">
                             Pending Tasks
                           </div>
                         </div>
@@ -442,7 +442,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                           <div className="text-xl font-black text-emerald-600">
                             {filteredCalls.length}
                           </div>
-                          <div className="text-[11.5px] text-gray-500 font-bold uppercase tracking-tight">
+                          <div className="text-[10px] text-gray-500 font-bold uppercase tracking-tight">
                             Calls ({dateFilter})
                           </div>
                         </div>
@@ -493,13 +493,13 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                                         <ExternalLink className="w-2.5 h-2.5 ml-1 text-gray-400 shrink-0" />
                                       </Link>
                                       {task.phone && (
-                                        <div className="text-[11.5px] text-gray-400 font-medium">
+                                        <div className="text-[10px] text-gray-400 font-medium">
                                           {task.phone}
                                         </div>
                                       )}
                                     </div>
                                   </div>
-                                  <span className="text-[11.5px] font-bold px-2 py-0.5 bg-white border border-gray-200 rounded text-gray-700 shrink-0">
+                                  <span className="text-[10px] font-bold px-2 py-0.5 bg-white border border-gray-200 rounded text-gray-700 shrink-0">
                                     {task.status}
                                   </span>
                                 </div>
@@ -518,7 +518,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                               Calls Made ({filteredCalls.length})
                             </span>
                             {filteredCalls.length > 0 && (
-                              <span className="text-[12.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
                                 {connectedCallsCount} Connected / {filteredCalls.length - connectedCallsCount} Missed
                               </span>
                             )}
@@ -558,20 +558,20 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                                               {call.leadName}
                                               <ExternalLink className="w-2.5 h-2.5 ml-1 text-gray-400 shrink-0" />
                                             </Link>
-                                            <span className="text-[11.5px] font-bold px-1.5 py-0.2 bg-white border border-gray-200 rounded text-gray-600 shrink-0">
+                                            <span className="text-[10px] font-bold px-1.5 py-0.2 bg-white border border-gray-200 rounded text-gray-600 shrink-0">
                                               {call.leadStatus}
                                             </span>
                                           </div>
 
-                                          <div className="text-[12.5px] text-gray-500 flex items-center gap-2 mt-0.5">
+                                          <div className="text-[11px] text-gray-500 flex items-center gap-2 mt-0.5">
                                             <a 
                                               href={`tel:${call.leadPhone}`} 
-                                              className="text-indigo-600 hover:underline font-mono text-[11.5px] font-semibold"
+                                              className="text-indigo-600 hover:underline font-mono text-[10px] font-semibold"
                                             >
                                               {call.leadPhone}
                                             </a>
                                             <span>•</span>
-                                            <span className="flex items-center text-[11.5px] text-gray-400">
+                                            <span className="flex items-center text-[10px] text-gray-400">
                                               <Clock className="w-2.5 h-2.5 mr-0.5" />
                                               {formatCallTime(call.createdAt)}
                                             </span>
@@ -581,7 +581,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
 
                                       {/* Duration badge */}
                                       <div className="shrink-0 text-right">
-                                        <span className={`text-[11.5px] font-black px-2 py-0.5 rounded-full inline-block ${
+                                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full inline-block ${
                                           isConnected
                                             ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                                             : "bg-gray-100 text-gray-600 border border-gray-200"
@@ -595,7 +595,7 @@ export default function DailyReportModal({ onClose }: { onClose: () => void }) {
                                     {(call.recordingUrl || (call.notes && !call.notes.includes("Auto-synced call"))) && (
                                       <div className="pt-1.5 mt-0.5 border-t border-gray-200/50 flex flex-wrap items-center justify-between gap-2">
                                         {call.notes && (
-                                          <p className="text-[11.5px] text-gray-500 italic truncate max-w-sm">
+                                          <p className="text-[10px] text-gray-500 italic truncate max-w-sm">
                                             {call.notes}
                                           </p>
                                         )}

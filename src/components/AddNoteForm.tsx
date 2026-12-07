@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { StickyNote, Loader2 } from "lucide-react";
 import { addNote } from "@/app/actions/noteActions";
 
 export default function AddNoteForm({ leadId }: { leadId: string }) {
@@ -18,28 +18,22 @@ export default function AddNoteForm({ leadId }: { leadId: string }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 p-4 bg-[var(--st-stone)] border-b border-[var(--st-line)]">
+    <form onSubmit={handleSubmit} className="space-y-3 p-4 bg-yellow-50 border-b border-yellow-100">
       <textarea
         placeholder="Add a general note about this lead..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        className="w-full text-[15.5px] text-[var(--st-ink)] placeholder-[var(--st-ink-2)]/65 border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl px-3.5 py-2.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 resize-none bg-[var(--st-field)] transition-colors"
+        className="w-full text-[13px] border border-yellow-200 rounded-lg px-3 py-2 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 resize-none bg-white"
         rows={3}
       />
       <div className="flex justify-end">
         <button
           type="submit"
           disabled={loading || !content.trim()}
-          className="ub text-[15.5px] min-h-[38px]"
+          className="flex items-center text-[12px] bg-yellow-500 hover:bg-yellow-600 text-white font-bold px-4 py-2 rounded-lg transition-colors shadow-sm disabled:opacity-50"
         >
-          {loading ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Saving note...
-            </span>
-          ) : (
-            "Add note"
-          )}
+          {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <StickyNote className="w-3.5 h-3.5 mr-1.5" />}
+          Add Note
         </button>
       </div>
     </form>

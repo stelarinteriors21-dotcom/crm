@@ -48,7 +48,7 @@ export default function EditPasswordModal({ userId, userName }: EditPasswordModa
           setSuccess(false);
           setPassword("");
         }}
-        className="text-[12.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded hover:bg-amber-100 transition-colors flex items-center"
+        className="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded hover:bg-amber-100 transition-colors flex items-center"
         title="Edit Password"
       >
         <KeyRound className="w-3 h-3 mr-1" /> Password

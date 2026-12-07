@@ -53,77 +53,77 @@ export default function AddEmployeeButton() {
       {/* Trigger Button */}
       <button
         onClick={() => { setOpen(true); setError(""); setSuccess(false); }}
-        className="ub text-[15.5px]"
+        className="flex items-center px-4 py-1.5 bg-[#4f46e5] text-white rounded-lg text-sm font-bold hover:bg-purple-800 transition-colors shadow-sm"
       >
-        + Add employee
+        <Plus className="w-4 h-4 mr-1.5" /> Add Employee
       </button>
 
       {/* Modal Backdrop */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#241A13]/45 backdrop-blur-xs">
-          <div className="st-dialog w-full max-w-md mx-4 overflow-hidden overflow-y-auto max-h-[90vh] animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden overflow-y-auto max-h-[90vh] animate-in fade-in slide-in-from-bottom-4 duration-200">
             
             {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-[var(--st-line)] flex items-center justify-between bg-[var(--st-field)]">
+            <div className="px-4 md:px-6 py-5 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[#4f46e5]/5 to-transparent">
               <div>
-                <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Add new employee</h2>
-                <p className="text-[13.5px] text-[var(--st-ink-2)] mt-0.5">Create a login for a new team member</p>
+                <h2 className="text-[16px] font-black text-gray-900">Add New Employee</h2>
+                <p className="text-[12px] text-gray-400 mt-0.5">Create a login for a new team member</p>
               </div>
-              <button onClick={() => setOpen(false)} className="p-1.5 hover:bg-[var(--st-stone)] rounded-smctl transition-colors" aria-label="Close">
-                <X className="w-5 h-5 text-[var(--st-ink-2)]" />
+              <button onClick={() => setOpen(false)} className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
+                <X className="w-5 h-5 text-gray-400" />
               </button>
             </div>
 
             {/* Form */}
-            <form ref={formRef} onSubmit={handleSubmit} className="px-5 py-5 space-y-4">
+            <form ref={formRef} onSubmit={handleSubmit} className="px-4 md:px-6 py-5 space-y-4">
               
               {/* Name */}
               <div>
-                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Full name <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[12px] font-bold text-gray-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     name="name"
                     type="text"
                     required
                     placeholder="e.g. Shilpa Rajan"
-                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5]/20 transition"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Email address <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[12px] font-bold text-gray-700 mb-1.5">Email Address <span className="text-red-500">*</span></label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
+                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     name="email"
                     type="email"
                     required
-                    placeholder="e.g. shilpa@stelar.in"
-                    className="w-full h-12 pl-10 pr-4 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    placeholder="e.g. shilpa@stelarinteriors.com"
+                    className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5]/20 transition"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Password <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[12px] font-bold text-gray-700 mb-1.5">Password <span className="text-red-500">*</span></label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)]" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     name="password"
                     type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
                     placeholder="Min. 6 characters"
-                    className="w-full h-12 pl-10 pr-10 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[15.5px] text-[var(--st-ink)] focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors"
+                    className="w-full pl-9 pr-10 py-2.5 border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5]/20 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--st-ink-2)] hover:text-[var(--st-walnut)]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -132,37 +132,37 @@ export default function AddEmployeeButton() {
 
               {/* Role Dropdown */}
               <div>
-                <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1.5">Role <span className="text-[var(--st-danger)]">*</span></label>
+                <label className="block text-[12px] font-bold text-gray-700 mb-1.5">Role <span className="text-red-500">*</span></label>
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setRoleOpen(!roleOpen)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] rounded-mdctl text-[14.5px] hover:border-[var(--st-walnut)] transition-colors focus:outline-none focus:border-[var(--st-walnut)]"
+                    className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg text-[13px] hover:border-[#4f46e5] transition focus:outline-none focus:border-[#4f46e5]"
                   >
                     <div className="flex items-center">
-                      <Shield className="w-4 h-4 text-[var(--st-walnut)] mr-2.5" />
+                      <Shield className="w-4 h-4 text-[#4f46e5] mr-2.5" />
                       <div className="text-left">
-                        <div className="font-semibold text-[var(--st-ink)]">{selectedRoleObj.label}</div>
-                        <div className="text-[12.5px] text-[var(--st-ink-2)]">{selectedRoleObj.desc}</div>
+                        <div className="font-semibold text-gray-800">{selectedRoleObj.label}</div>
+                        <div className="text-[10px] text-gray-400">{selectedRoleObj.desc}</div>
                       </div>
                     </div>
-                    <ChevronDown className={`w-4 h-4 text-[var(--st-ink-2)] transition-transform ${roleOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${roleOpen ? "rotate-180" : ""}`} />
                   </button>
                   {roleOpen && (
-                    <div className="mt-1 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line)] rounded-card overflow-hidden">
+                    <div className="mt-1 bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
                       {ROLES.map(r => (
                         <button
                           key={r.value}
                           type="button"
                           onClick={() => { setSelectedRole(r.value); setRoleOpen(false); }}
-                          className={`w-full flex items-start px-4 py-3 hover:bg-[var(--st-stone)] text-left transition-colors ${selectedRole === r.value ? "bg-[var(--st-stone)]" : ""}`}
+                          className={`w-full flex items-start px-4 py-3 hover:bg-purple-50 text-left transition-colors ${selectedRole === r.value ? "bg-purple-50" : ""}`}
                         >
-                          <div className={`w-4 h-4 rounded-full border-2 mt-0.5 mr-3 flex-shrink-0 flex items-center justify-center ${selectedRole === r.value ? "border-[var(--st-walnut)] bg-[var(--st-walnut)]" : "border-[var(--st-line-strong)]"}`}>
-                            {selectedRole === r.value && <div className="w-1.5 h-1.5 bg-[var(--st-paper)] rounded-full" />}
+                          <div className={`w-4 h-4 rounded-full border-2 mt-0.5 mr-3 flex-shrink-0 flex items-center justify-center ${selectedRole === r.value ? "border-[#4f46e5] bg-[#4f46e5]" : "border-gray-300"}`}>
+                            {selectedRole === r.value && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
                           </div>
                           <div>
-                            <div className="text-[14.5px] font-bold text-[var(--st-ink)]">{r.label}</div>
-                            <div className="text-[12.5px] text-[var(--st-ink-2)]">{r.desc}</div>
+                            <div className="text-[13px] font-bold text-gray-800">{r.label}</div>
+                            <div className="text-[11px] text-gray-400">{r.desc}</div>
                           </div>
                         </button>
                       ))}
@@ -173,33 +173,33 @@ export default function AddEmployeeButton() {
 
               {/* Error */}
               {error && (
-                <div className="bg-[var(--st-danger-bg)] border border-[#B3261E]/25 text-[var(--st-ink)] text-[13.5px] font-medium px-4 py-2.5 rounded-smctl flex items-center">
-                  <X className="w-4 h-4 mr-2 flex-shrink-0 text-[var(--st-danger)]" /> {error}
+                <div className="bg-red-50 border border-red-200 text-red-700 text-[12px] font-medium px-4 py-2.5 rounded-lg flex items-center">
+                  <X className="w-4 h-4 mr-2 flex-shrink-0" /> {error}
                 </div>
               )}
 
               {/* Success */}
               {success && (
-                <div className="bg-[var(--st-success-bg)] border border-[#1F7A45]/25 text-[var(--st-ink)] text-[13.5px] font-semibold px-4 py-2.5 rounded-smctl">
-                  Employee added successfully.
+                <div className="bg-green-50 border border-green-200 text-green-700 text-[12px] font-medium px-4 py-2.5 rounded-lg">
+                  ✓ Employee added successfully!
                 </div>
               )}
 
               {/* Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-[var(--st-line)]">
-                <button
-                  type="submit"
-                  disabled={loading || success}
-                  className="ub"
-                >
-                  {loading ? "Creating..." : success ? "Created" : "Create employee"}
-                </button>
+              <div className="flex space-x-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="ub sec"
+                  className="flex-1 py-2.5 border border-gray-200 text-gray-600 text-[13px] font-bold rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading || success}
+                  className="flex-1 py-2.5 bg-[#4f46e5] text-white text-[13px] font-bold rounded-lg hover:bg-purple-800 disabled:opacity-60 transition-colors"
+                >
+                  {loading ? "Creating..." : success ? "✓ Created!" : "Create Employee"}
                 </button>
               </div>
 

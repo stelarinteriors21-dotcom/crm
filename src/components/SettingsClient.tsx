@@ -1,8 +1,7 @@
 "use client";
-
 import { useState } from "react";
 import { updateEscalationEmails, updateCustomFieldLabels, updateCustomTags, updateRequireGps, toggleGlobalSoundMuted, MetaFormsSettingsPayload } from "@/app/actions/settingsActions";
-import { Loader2, Mail, FileText, Plus, Trash2, Tag, Volume2, VolumeX, MapPin } from "lucide-react";
+import { Loader2, Save, Mail, FileText, Plus, Trash2, Tag, Volume2, VolumeX } from "lucide-react";
 import { AlertNotificationManager } from "@/lib/alertNotifier";
 import MetaFormsSettingsSection from "./MetaFormsSettingsSection";
 
@@ -43,7 +42,7 @@ export default function SettingsClient({
   const [newVal, setNewVal] = useState("");
 
   const [newTagName, setNewTagName] = useState("");
-  const [newTagColor, setNewTagColor] = useState("#3D2616");
+  const [newTagColor, setNewTagColor] = useState("#4f46e5");
 
   const handleSaveEmails = async () => {
     setLoadingEmails(true);
@@ -62,6 +61,7 @@ export default function SettingsClient({
     setSavedLabels(true);
     setTimeout(() => setSavedLabels(false), 3000);
   };
+
 
   const handleToggleSound = async () => {
     setSavingSound(true);
@@ -132,298 +132,242 @@ export default function SettingsClient({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {initialMetaForms && <MetaFormsSettingsSection initialData={initialMetaForms} />}
 
       {/* Global Audio Override */}
-      <div className="st-card p-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <div className={`w-10 h-10 rounded-lgctl flex items-center justify-center shrink-0 border ${
-              soundMuted
-                ? "bg-[var(--st-danger-bg)] text-[var(--st-danger)] border-[#B3261E]/20"
-                : "bg-[var(--st-stone)] text-[var(--st-walnut)] border-[var(--st-line)]"
-            }`}>
-              {soundMuted ? <VolumeX className="w-5 h-5" strokeWidth={1.6} /> : <Volume2 className="w-5 h-5" strokeWidth={1.6} />}
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-[17px] font-bold text-[var(--st-ink)] flex items-center flex-wrap gap-2">
-                Global CRM sound override
-                {soundMuted && (
-                  <span className="text-[12.5px] font-semibold px-2 py-0.5 rounded-chip bg-[var(--st-danger-bg)] text-[var(--st-danger)]">
-                    Muted all users
-                  </span>
-                )}
-              </h2>
-              <p className="text-[15.5px] text-[var(--st-ink-2)] mt-0.5">
-                {soundMuted
-                  ? "All alert chimes, ringers, and notification sounds are muted for every user across the CRM."
-                  : "CRM alert sounds, incoming lead chimes, and reminders are active for all users."}
-              </p>
-            </div>
+      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div className="flex items-center">
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 shrink-0 ${soundMuted ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600'}`}>
+            {soundMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+          </div>
+          <div className="flex-1 pr-4">
+            <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+              Global CRM Sound Override
+              {soundMuted && (
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 uppercase tracking-wide">
+                  Muted All Users
+                </span>
+              )}
+            </h2>
+            <p className="text-sm text-gray-500 mt-0.5">
+              {soundMuted
+                ? "All alert chimes, ringers, and notification sounds are MUTED for every user across the CRM."
+                : "CRM alert sounds, incoming lead chimes, and reminders are active for all users."}
+            </p>
           </div>
           <button 
             type="button"
             onClick={handleToggleSound}
             disabled={savingSound}
-            aria-pressed={soundMuted}
-            className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors cursor-pointer shrink-0 border ${
-              soundMuted
-                ? "bg-[var(--st-danger)] border-[var(--st-danger)]"
-                : "bg-[var(--st-stone)] border-[var(--st-line-strong)]"
-            }`}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer shrink-0 ${soundMuted ? 'bg-rose-600' : 'bg-gray-200'}`}
             title={soundMuted ? "Click to unmute CRM sounds for all users" : "Click to mute CRM sounds globally for all users"}
           >
-            <span className={`inline-block h-5 w-5 transform rounded-full transition-transform ${
-              soundMuted ? "translate-x-6 bg-white" : "translate-x-1 bg-[var(--st-walnut)]"
-            }`} />
+            <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${soundMuted ? 'translate-x-6' : 'translate-x-1'}`} />
           </button>
         </div>
       </div>
       
       {/* GPS Settings */}
-      <div className="st-card p-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-lgctl bg-[var(--st-stone)] border border-[var(--st-line)] flex items-center justify-center text-[var(--st-walnut)] shrink-0">
-              <MapPin className="w-5 h-5" strokeWidth={1.6} />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Require GPS for site visits</h2>
-              <p className="text-[15.5px] text-[var(--st-ink-2)] mt-0.5">
-                Site visitors must have their GPS location recorded when verifying OTPs.
-              </p>
-            </div>
+      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div className="flex items-center mb-4">
+          <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div className="flex-1">
+            <h2 className="text-lg font-bold text-gray-900">Require GPS for Site Visits</h2>
+            <p className="text-sm text-gray-500">Site visitors must have their GPS location recorded when verifying OTPs.</p>
           </div>
           <button 
-            type="button"
             onClick={handleToggleGps}
             disabled={savingGps}
-            aria-pressed={requireGps}
-            className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors cursor-pointer shrink-0 border ${
-              requireGps
-                ? "bg-[var(--st-walnut)] border-[var(--st-walnut)]"
-                : "bg-[var(--st-stone)] border-[var(--st-line-strong)]"
-            }`}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${requireGps ? 'bg-indigo-600' : 'bg-gray-200'}`}
           >
-            <span className={`inline-block h-5 w-5 transform rounded-full transition-transform ${
-              requireGps ? "translate-x-6 bg-[var(--st-paper)]" : "translate-x-1 bg-[var(--st-ink-2)]"
-            }`} />
+            <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${requireGps ? 'translate-x-6' : 'translate-x-1'}`} />
           </button>
         </div>
       </div>
 
+
       {/* Escalation Emails Section */}
-      <div className="st-card p-6">
-        <div className="flex items-start space-x-3.5 mb-5">
-          <div className="w-10 h-10 bg-[var(--st-stone)] border border-[var(--st-line)] rounded-lgctl flex items-center justify-center text-[var(--st-walnut)] shrink-0">
-            <Mail className="w-5 h-5" strokeWidth={1.6} />
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-center space-x-3 mb-4">
+          <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center text-red-600">
+            <Mail className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Escalation email alerts</h2>
-            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-0.5">Emails to notify when a lead is ignored for 20 minutes.</p>
+            <h2 className="text-lg font-bold text-gray-900">Escalation Email Alerts</h2>
+            <p className="text-sm text-gray-500">Emails to notify when a lead is ignored for 20 minutes.</p>
           </div>
         </div>
 
-        <div>
-          <label className="block text-[14.5px] font-semibold text-[var(--st-ink)] mb-1">
-            Recipient email addresses
+        <div className="mt-6">
+          <label className="block text-sm font-semibold text-gray-700 mb-2">
+            Recipient Email Addresses
           </label>
-          <p className="text-[13.5px] text-[var(--st-ink-2)] mb-2.5">Separate multiple emails with commas.</p>
+          <p className="text-xs text-gray-400 mb-3">Separate multiple emails with commas.</p>
           <input 
             type="text" 
             value={emails}
             onChange={(e) => setEmails(e.target.value)}
-            placeholder="admin@stelar.in, manager@stelar.in"
-            className="w-full h-12 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10 transition-colors mb-4"
+            placeholder="admin1@example.com, admin2@example.com"
+            className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-[#4f46e5] focus:border-[#4f46e5] block p-3 mb-4"
           />
 
-          <div className="pt-3 border-t border-[var(--st-line)] flex items-center gap-4">
-            <button
-              type="button"
-              onClick={handleSaveEmails}
-              disabled={loadingEmails}
-              aria-busy={loadingEmails}
-              className="ub"
-            >
-              {loadingEmails ? (
-                <span className="inline-flex items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Saving...
-                </span>
-              ) : savedEmails ? "Settings saved" : "Save escalation emails"}
-            </button>
-            {savedEmails && (
-              <span className="text-[14.5px] font-semibold text-[var(--st-success)]">Updated successfully.</span>
-            )}
-          </div>
+          <button
+            onClick={handleSaveEmails}
+            disabled={loadingEmails}
+            className="flex items-center bg-[#4f46e5] hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50"
+          >
+            {loadingEmails ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+            {savedEmails ? "Saved!" : "Save Settings"}
+          </button>
         </div>
       </div>
 
       {/* Tags Settings Section */}
-      <div className="st-card p-6">
-        <div className="flex items-start space-x-3.5 mb-5">
-          <div className="w-10 h-10 bg-[var(--st-stone)] border border-[var(--st-line)] rounded-lgctl flex items-center justify-center text-[var(--st-walnut)] shrink-0">
-            <Tag className="w-5 h-5" strokeWidth={1.6} />
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-center space-x-3 mb-4">
+          <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+            <Tag className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Custom tags mapping</h2>
-            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-0.5">Create color-coded tags that team members can apply to leads.</p>
+            <h2 className="text-lg font-bold text-gray-900">Custom Tags Mapping</h2>
+            <p className="text-sm text-gray-500">Create color-coded tags that team members can apply to leads.</p>
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="mt-6 space-y-4">
           {tags.map((tag, idx) => (
             <div key={idx} className="flex items-center gap-3">
               <input 
                 type="text" 
                 value={tag.name}
                 disabled
-                className="flex-1 max-w-xs h-11 bg-[var(--st-stone)] border-[1.5px] border-[var(--st-line)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 cursor-not-allowed font-medium"
+                className="w-1/3 bg-gray-100 border border-gray-200 text-gray-700 text-sm rounded-lg block p-2.5 cursor-not-allowed font-medium"
               />
               <input 
                 type="color" 
                 value={tag.color}
                 disabled
-                className="w-11 h-11 rounded-mdctl cursor-not-allowed border border-[var(--st-line)] p-0.5 bg-[var(--st-field)]"
+                className="w-12 h-10 rounded cursor-not-allowed border-0 p-0"
               />
               <button 
-                type="button"
                 onClick={() => removeTag(idx)}
-                className="w-11 h-11 flex items-center justify-center text-[var(--st-ink-2)] hover:text-[var(--st-danger)] hover:bg-[var(--st-danger-bg)] rounded-mdctl transition-colors"
-                aria-label={`Remove ${tag.name}`}
+                className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-5 h-5" />
               </button>
             </div>
           ))}
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex items-center gap-3 pt-2">
             <input 
               type="text" 
               value={newTagName}
               onChange={e => setNewTagName(e.target.value)}
-              placeholder="Tag name (e.g. VIP client)"
-              className="flex-1 min-w-[200px] max-w-xs h-11 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10"
+              placeholder="Tag Name (e.g. VIP Client)"
+              className="w-1/3 bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-[#4f46e5] focus:border-[#4f46e5] block p-2.5"
             />
             <input 
               type="color" 
               value={newTagColor}
               onChange={e => setNewTagColor(e.target.value)}
-              className="w-11 h-11 rounded-mdctl cursor-pointer border-[1.5px] border-[var(--st-line-strong)] p-0.5 bg-[var(--st-field)]"
+              className="w-12 h-10 rounded cursor-pointer border border-gray-200 p-0"
             />
             <button 
-              type="button"
               onClick={addTag}
               disabled={!newTagName.trim()}
-              className="ub sec text-[15.5px]"
+              className="flex items-center text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-4 rounded-lg transition-colors disabled:opacity-50"
             >
-              <Plus className="w-4 h-4 mr-1" /> Add tag
+              <Plus className="w-4 h-4 mr-1" /> Add Tag
             </button>
           </div>
 
-          <div className="pt-4 mt-4 border-t border-[var(--st-line)] flex items-center gap-4">
+          <div className="pt-4 mt-4 border-t border-gray-100">
             <button
-              type="button"
               onClick={handleSaveTags}
               disabled={loadingTags}
-              aria-busy={loadingTags}
-              className="ub"
+              className="flex items-center bg-[#4f46e5] hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50"
             >
-              {loadingTags ? (
-                <span className="inline-flex items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Saving...
-                </span>
-              ) : savedTags ? "Tags saved" : "Save tags"}
+              {loadingTags ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+              {savedTags ? "Saved!" : "Save Tags"}
             </button>
-            {savedTags && (
-              <span className="text-[14.5px] font-semibold text-[var(--st-success)]">Updated successfully.</span>
-            )}
           </div>
         </div>
       </div>
 
       {/* Dynamic Fields Section */}
-      <div className="st-card p-6">
-        <div className="flex items-start space-x-3.5 mb-5">
-          <div className="w-10 h-10 bg-[var(--st-stone)] border border-[var(--st-line)] rounded-lgctl flex items-center justify-center text-[var(--st-walnut)] shrink-0">
-            <FileText className="w-5 h-5" strokeWidth={1.6} />
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-center space-x-3 mb-4">
+          <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-[#4f46e5]">
+            <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-[17px] font-bold text-[var(--st-ink)]">Dynamic columns mapping</h2>
-            <p className="text-[15.5px] text-[var(--st-ink-2)] mt-0.5">Rename raw field keys from Meta into clean table headers.</p>
+            <h2 className="text-lg font-bold text-gray-900">Dynamic Columns Mapping</h2>
+            <p className="text-sm text-gray-500">Rename the ugly raw keys from Meta into clean Table Headers.</p>
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="mt-6 space-y-4">
           {Object.entries(labels).map(([key, val]) => (
             <div key={key} className="flex items-center gap-3">
               <input 
                 type="text" 
                 value={key}
                 disabled
-                className="w-1/3 h-11 bg-[var(--st-stone)] border-[1.5px] border-[var(--st-line)] text-[var(--st-ink-2)] text-[14.5px] rounded-mdctl px-3.5 cursor-not-allowed font-mono"
+                className="w-1/3 bg-gray-100 border border-gray-200 text-gray-500 text-sm rounded-lg block p-2.5 cursor-not-allowed"
               />
-              <span className="text-[var(--st-ink-2)]">→</span>
+              <span className="text-gray-400">→</span>
               <input 
                 type="text" 
                 value={val}
                 onChange={e => setLabels(prev => ({ ...prev, [key]: e.target.value }))}
-                className="flex-1 h-11 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10"
+                className="w-1/3 bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-[#4f46e5] focus:border-[#4f46e5] block p-2.5"
               />
               <button 
-                type="button"
                 onClick={() => removeLabel(key)}
-                className="w-11 h-11 flex items-center justify-center text-[var(--st-ink-2)] hover:text-[var(--st-danger)] hover:bg-[var(--st-danger-bg)] rounded-mdctl transition-colors"
-                aria-label={`Remove ${key}`}
+                className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-5 h-5" />
               </button>
             </div>
           ))}
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex items-center gap-3 pt-2">
             <input 
               type="text" 
               value={newKey}
               onChange={e => setNewKey(e.target.value)}
               placeholder="Raw key (e.g. ad_id)"
-              className="w-full sm:w-1/3 h-11 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10"
+              className="w-1/3 bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-[#4f46e5] focus:border-[#4f46e5] block p-2.5"
             />
-            <span className="hidden sm:inline text-[var(--st-ink-2)]">→</span>
+            <span className="text-gray-400">→</span>
             <input 
               type="text" 
               value={newVal}
               onChange={e => setNewVal(e.target.value)}
               placeholder="Display name (e.g. Ad ID)"
-              className="flex-1 h-11 bg-[var(--st-field)] border-[1.5px] border-[var(--st-line-strong)] text-[var(--st-ink)] text-[15.5px] rounded-mdctl px-3.5 focus:outline-none focus:border-[var(--st-walnut)] focus:ring-4 focus:ring-[#3D2616]/10"
+              className="w-1/3 bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-[#4f46e5] focus:border-[#4f46e5] block p-2.5"
             />
             <button 
-              type="button"
               onClick={addLabel}
               disabled={!newKey.trim()}
-              className="ub sec text-[15.5px]"
+              className="flex items-center text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-4 rounded-lg transition-colors disabled:opacity-50"
             >
-              <Plus className="w-4 h-4 mr-1" /> Add column
+              <Plus className="w-4 h-4 mr-1" /> Add
             </button>
           </div>
 
-          <div className="pt-4 mt-4 border-t border-[var(--st-line)] flex items-center gap-4">
+          <div className="pt-4 mt-4 border-t border-gray-100">
             <button
-              type="button"
               onClick={handleSaveLabels}
               disabled={loadingLabels}
-              aria-busy={loadingLabels}
-              className="ub"
+              className="flex items-center bg-[#4f46e5] hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50"
             >
-              {loadingLabels ? (
-                <span className="inline-flex items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Saving...
-                </span>
-              ) : savedLabels ? "Mapping saved" : "Save mapping"}
+              {loadingLabels ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+              {savedLabels ? "Saved!" : "Save Mapping"}
             </button>
-            {savedLabels && (
-              <span className="text-[14.5px] font-semibold text-[var(--st-success)]">Updated successfully.</span>
-            )}
           </div>
         </div>
       </div>

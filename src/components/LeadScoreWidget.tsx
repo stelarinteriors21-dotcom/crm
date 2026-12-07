@@ -81,7 +81,7 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
   const scorePercent = Math.min(total / 100, 1);
   const arcFill = scorePercent * CIRCUMFERENCE;
 
-  const arcColor = total >= 75 ? "#2563eb" : total >= 50 ? "#3D2616" : total >= 25 ? "#f59e0b" : "#ef4444";
+  const arcColor = total >= 75 ? "#2563eb" : total >= 50 ? "#7c3aed" : total >= 25 ? "#f59e0b" : "#ef4444";
   const gradeColorClass = total >= 75 ? "text-blue-600" : total >= 50 ? "text-purple-600" : total >= 25 ? "text-amber-500" : "text-red-500";
 
   return (
@@ -93,8 +93,8 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center">
-          <Target className="w-4 h-4 text-[#3D2616] mr-2" />
-          <span className="text-[14.5px] sm:text-[15.5px] font-bold text-gray-800">Lead Score</span>
+          <Target className="w-4 h-4 text-[#4f46e5] mr-2" />
+          <span className="text-[13px] sm:text-[14px] font-bold text-gray-800">Lead Score</span>
         </div>
         <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
       </div>
@@ -107,7 +107,7 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
             <span className="text-xs font-bold text-gray-400">/ 100</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className={`text-[12.5px] font-extrabold px-2 py-0.5 rounded-md border ${
+            <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${
               total >= 75 ? "text-blue-700 bg-blue-50 border-blue-200" :
               total >= 50 ? "text-purple-700 bg-purple-50 border-purple-200" :
               total >= 25 ? "text-amber-700 bg-amber-50 border-amber-200" :
@@ -115,7 +115,7 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
             }`}>
               {grade}
             </span>
-            <span className="text-[11.5px] text-gray-400 font-medium flex items-center gap-0.5">
+            <span className="text-[10px] text-gray-400 font-medium flex items-center gap-0.5">
               <span className="text-emerald-500">↑</span> Real-time
             </span>
           </div>
@@ -139,10 +139,10 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
                 <div key={stage} className="p-3.5 space-y-2.5">
                   {/* Stage Header */}
                   <div className="flex items-center justify-between">
-                    <span className="text-[11.5px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">
+                    <span className="text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">
                       {stageDisplayName}
                     </span>
-                    <span className="text-[12.5px] text-gray-400 font-bold">
+                    <span className="text-[11px] text-gray-400 font-bold">
                       {stageFactors.reduce((s, f) => s + f.score, 0).toFixed(2)} / {stageFactors.reduce((s, f) => s + f.max, 0).toFixed(2)}
                     </span>
                   </div>
@@ -157,12 +157,12 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
                     return (
                       <div key={factor.key} className="bg-gray-50/70 p-2.5 border border-gray-200/80 rounded-lg">
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wide">
+                          <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wide">
                             {factor.label}
                           </label>
-                          <div className="text-[12.5px] font-black text-gray-800">
+                          <div className="text-[11px] font-black text-gray-800">
                             {factor.score.toFixed(2)}
-                            <span className="text-[11.5px] font-normal text-gray-400"> / {factor.max.toFixed(2)}</span>
+                            <span className="text-[10px] font-normal text-gray-400"> / {factor.max.toFixed(2)}</span>
                           </div>
                         </div>
 
@@ -175,10 +175,10 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
                                 key={level}
                                 type="button"
                                 onClick={() => handleChange(factor.key, level)}
-                                className={`px-2 py-0.5 rounded text-[12.5px] font-semibold border transition-all cursor-pointer ${
+                                className={`px-2 py-0.5 rounded text-[11px] font-semibold border transition-all cursor-pointer ${
                                   isSelected
-                                    ? "bg-[#3D2616] text-white border-[#3D2616] shadow-2xs"
-                                    : "bg-white text-gray-600 border-gray-200 hover:border-[#3D2616] hover:text-[#3D2616]"
+                                    ? "bg-[#4f46e5] text-white border-[#4f46e5] shadow-2xs"
+                                    : "bg-white text-gray-600 border-gray-200 hover:border-[#4f46e5] hover:text-[#4f46e5]"
                                 }`}
                               >
                                 {level}
@@ -190,7 +190,7 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
                         {/* Factor progress bar */}
                         <div className="h-1 w-full bg-gray-200/70 rounded-full overflow-hidden mt-2">
                           <div
-                            className={`h-full rounded-full transition-all duration-300 ${STAGE_COLORS[factor.stage] || "bg-[#3D2616]"}`}
+                            className={`h-full rounded-full transition-all duration-300 ${STAGE_COLORS[factor.stage] || "bg-[#4f46e5]"}`}
                             style={{ width: `${(factor.score / factor.max) * 100}%` }}
                           />
                         </div>
@@ -204,8 +204,8 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
 
           {/* Total Row */}
           <div className="px-4 py-2.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
-            <div className="text-[12.5px] font-black text-gray-700">TOTAL SCORE</div>
-            <div className={`text-[13.5px] sm:text-[14.5px] font-black px-2 py-0.5 rounded-md border ${scoreColor}`}>
+            <div className="text-[11px] font-black text-gray-700">TOTAL SCORE</div>
+            <div className={`text-[12px] sm:text-[13px] font-black px-2 py-0.5 rounded-md border ${scoreColor}`}>
               {total.toFixed(1)} / 100 — {grade}
             </div>
           </div>
@@ -215,10 +215,10 @@ export default function LeadScoreWidget({ leadId, initialScores, onSave }: Props
             <button
               onClick={handleSave}
               disabled={saving}
-              className={`w-full flex items-center justify-center py-2 rounded-lg text-[13.5px] sm:text-[14.5px] font-bold transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-center py-2 rounded-lg text-[12px] sm:text-[13px] font-bold transition-all cursor-pointer ${
                 saved
                   ? "bg-green-600 text-white"
-                  : "bg-[#3D2616] text-white hover:bg-purple-800"
+                  : "bg-[#4f46e5] text-white hover:bg-purple-800"
               } disabled:opacity-60`}
             >
               {saved ? (

@@ -58,7 +58,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: { [key
           <span>
             <strong>Admin Audit View:</strong> Including leads from hidden Meta Lead Forms. Callers do not see hidden forms.
           </span>
-          <a href="/leads" className="font-bold text-[#3D2616] hover:underline shrink-0">
+          <a href="/leads" className="font-bold text-[#4f46e5] hover:underline shrink-0">
             Show Visible Only
           </a>
         </div>
@@ -67,10 +67,10 @@ export default async function LeadsPage({ searchParams }: { searchParams: { [key
       {/* Stage Tabs (ROOT only) */}
       {user?.role === "ROOT" && (
         <div className="px-3 sm:px-4 md:px-6 pt-3 flex space-x-3 border-b border-gray-200 overflow-x-auto no-scrollbar w-full max-w-full">
-          <a href="?stage=" className={`pb-2 text-sm font-medium whitespace-nowrap ${!stage ? 'border-b-2 border-[#3D2616] text-[#3D2616]' : 'text-gray-500 hover:text-gray-700'}`}>All Leads</a>
-          <a href="?stage=converting" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'converting' ? 'border-b-2 border-[#3D2616] text-[#3D2616]' : 'text-gray-500 hover:text-gray-700'}`}>Converting</a>
-          <a href="?stage=converted" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'converted' ? 'border-b-2 border-[#3D2616] text-[#3D2616]' : 'text-gray-500 hover:text-gray-700'}`}>Converted</a>
-          <a href="?stage=junk" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'junk' ? 'border-b-2 border-[#3D2616] text-[#3D2616]' : 'text-gray-500 hover:text-gray-700'}`}>Junk</a>
+          <a href="?stage=" className={`pb-2 text-sm font-medium whitespace-nowrap ${!stage ? 'border-b-2 border-[#4f46e5] text-[#4f46e5]' : 'text-gray-500 hover:text-gray-700'}`}>All Leads</a>
+          <a href="?stage=converting" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'converting' ? 'border-b-2 border-[#4f46e5] text-[#4f46e5]' : 'text-gray-500 hover:text-gray-700'}`}>Converting</a>
+          <a href="?stage=converted" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'converted' ? 'border-b-2 border-[#4f46e5] text-[#4f46e5]' : 'text-gray-500 hover:text-gray-700'}`}>Converted</a>
+          <a href="?stage=junk" className={`pb-2 text-sm font-medium whitespace-nowrap ${stage === 'junk' ? 'border-b-2 border-[#4f46e5] text-[#4f46e5]' : 'text-gray-500 hover:text-gray-700'}`}>Junk</a>
         </div>
       )}
 

@@ -115,7 +115,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <ShieldCheck className="w-4 h-4 mr-1.5 text-emerald-600" />
             0% Ban Risk (Meta Official)
           </div>
-          <p className="text-gray-500 leading-relaxed text-[12.5px]">
+          <p className="text-gray-500 leading-relaxed text-[11px]">
             Uses the official WhatsApp Web engine. No unofficial bots or emulators that could get your phone number flagged.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <Smartphone className="w-4 h-4 mr-1.5 text-indigo-600" />
             Linked Companion Device
           </div>
-          <p className="text-gray-500 leading-relaxed text-[12.5px]">
+          <p className="text-gray-500 leading-relaxed text-[11px]">
             Scan the QR code once from your phone’s <strong>Linked Devices</strong> menu. You stay logged in automatically.
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <Calendar className="w-4 h-4 mr-1.5 text-amber-600" />
             Instant Schedule & Quote Dispatch
           </div>
-          <p className="text-gray-500 leading-relaxed text-[12.5px]">
+          <p className="text-gray-500 leading-relaxed text-[11px]">
             Select any lead below to automatically pre-fill the customer’s phone number and message into WhatsApp Web.
           </p>
         </div>
@@ -148,7 +148,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <h2 className="text-sm font-bold text-gray-900">Forward Message or Site Visit Details</h2>
             <p className="text-xs text-gray-400">Pre-fill the client’s number and click send to open in your companion window.</p>
           </div>
-          <span className="text-[12.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
             Ready to Dispatch
           </span>
         </div>
@@ -157,13 +157,13 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
         {recentLeads.length > 0 && (
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-gray-700 flex items-center">
-              <Users className="w-3.5 h-3.5 mr-1 text-[#3D2616]" />
+              <Users className="w-3.5 h-3.5 mr-1 text-[#4f46e5]" />
               Select Recent Lead (Optional Shortcut)
             </label>
             <select
               value={selectedLeadId}
               onChange={(e) => handleLeadSelect(e.target.value)}
-              className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50/50 outline-none focus:border-[#3D2616] focus:bg-white"
+              className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50/50 outline-none focus:border-[#4f46e5] focus:bg-white"
             >
               <option value="">-- Choose a lead to auto-fill phone --</option>
               {recentLeads.map((l) => (
@@ -183,7 +183,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. 8590609880 or 918590609880"
-            className="w-full text-xs font-mono font-medium border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#3D2616]"
+            className="w-full text-xs font-mono font-medium border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#4f46e5]"
           />
         </div>
 
@@ -194,21 +194,21 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <button
               type="button"
               onClick={() => setMessage("Hello, your site visit has been scheduled with Stelar Interiors. Our executive will visit your property at the scheduled time. Thank you!")}
-              className="text-[12.5px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/60 px-3 py-1.5 rounded-lg transition-colors"
+              className="text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/60 px-3 py-1.5 rounded-lg transition-colors"
             >
               📍 Site Visit Scheduled Template
             </button>
             <button
               type="button"
               onClick={() => setMessage("Hi, following up on our call today regarding your interior design inquiry with Stelar Interiors. Please let us know if you have any questions or when you would like to schedule a site visit!")}
-              className="text-[12.5px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200/60 px-3 py-1.5 rounded-lg transition-colors"
+              className="text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200/60 px-3 py-1.5 rounded-lg transition-colors"
             >
               📞 Post-Call Follow-up
             </button>
             <button
               type="button"
               onClick={() => setMessage("Hello, thank you for contacting Stelar Interiors. Our team has prepared your customized estimate. Please let us know if you'd like to review it together.")}
-              className="text-[12.5px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/60 px-3 py-1.5 rounded-lg transition-colors"
+              className="text-[11px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/60 px-3 py-1.5 rounded-lg transition-colors"
             >
               📐 Quotation Ready
             </button>
@@ -222,7 +222,7 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             <button
               type="button"
               onClick={handleCopyMessage}
-              className="text-[12.5px] font-medium text-gray-500 hover:text-gray-800 flex items-center"
+              className="text-[11px] font-medium text-gray-500 hover:text-gray-800 flex items-center"
             >
               {copied ? <Check className="w-3 h-3 mr-1 text-emerald-600" /> : <Copy className="w-3 h-3 mr-1" />}
               {copied ? "Copied!" : "Copy text"}
@@ -233,13 +233,13 @@ export default function WhatsAppCompanionClient({ recentLeads = [] }: { recentLe
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Type message or OTP to forward to customer..."
-            className="w-full text-xs font-medium border border-gray-200 rounded-xl p-3 outline-none focus:border-[#3D2616] resize-y min-h-[110px] leading-relaxed"
+            className="w-full text-xs font-medium border border-gray-200 rounded-xl p-3 outline-none focus:border-[#4f46e5] resize-y min-h-[110px] leading-relaxed"
           />
         </div>
 
         {/* Send Action */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-100">
-          <div className="text-[12.5px] text-gray-400 flex items-center">
+          <div className="text-[11px] text-gray-400 flex items-center">
             <Info className="w-3.5 h-3.5 mr-1 text-gray-400 shrink-0" />
             Opens WhatsApp Web directly into this customer’s chat.
           </div>

@@ -86,31 +86,30 @@ export default function NotificationBell({ tasks = [] }: { tasks: any[] }) {
     <div className="relative" ref={menuRef}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-10 h-10 flex items-center justify-center text-[var(--st-paper)]/85 hover:text-[var(--st-paper)] hover:bg-[#52341F] rounded-smctl transition-colors relative ${hasTodaySiteVisit ? 'animate-pulse text-[var(--st-saffron)]' : ''}`} 
+        className={`p-2 text-gray-500 hover:text-[#4f46e5] hover:bg-purple-50 rounded-full transition-colors relative ${hasTodaySiteVisit ? 'animate-bounce text-[#4f46e5]' : ''}`} 
         title="Follow-up & Site Visit Notifications"
-        aria-label="Follow-up and site visit notifications"
       >
-        <Bell className="w-5 h-5" strokeWidth={1.6} />
+        <Bell className="w-5 h-5" />
         {taskList.length > 0 && (
-          <span className="absolute top-2 right-2 w-2 h-2 bg-[var(--st-saffron)] rounded-full ring-2 ring-[var(--st-walnut)]"></span>
+          <span className="absolute top-1 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
         )}
       </button>
 
       {isOpen && (
-        <div className="origin-top-right absolute -right-16 sm:right-0 mt-2 w-[320px] sm:w-96 rounded-card shadow-dialog bg-[var(--st-field)] text-[var(--st-ink)] border-[1.5px] border-[var(--st-line)] z-[70] flex flex-col overflow-hidden">
-          <div className="p-3.5 border-b border-[var(--st-line)] bg-[var(--st-paper)] flex justify-between items-center">
-            <h3 className="text-[15.5px] font-bold text-[var(--st-ink)] flex items-center">
-              <Calendar className="w-4 h-4 mr-2 text-[var(--st-walnut)]" />
-              Follow-ups &amp; site visits
+        <div className="origin-top-right absolute -right-16 sm:right-0 mt-2 w-[320px] sm:w-96 rounded-xl shadow-xl bg-white ring-1 ring-black ring-opacity-5 z-[70] flex flex-col overflow-hidden">
+          <div className="p-3 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+            <h3 className="text-sm font-bold text-gray-800 flex items-center">
+              <Calendar className="w-4 h-4 mr-2 text-[#4f46e5]" />
+              Follow-ups & Site Visits
             </h3>
-            <span className="bg-[var(--st-walnut)] text-[var(--st-paper)] text-[12.5px] font-bold px-2 py-0.5 rounded-chip tabular-nums">
+            <span className="bg-[#4f46e5] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
               {taskList.length}
             </span>
           </div>
           
           <div className="max-h-[350px] overflow-y-auto p-2 space-y-1">
             {taskList.length === 0 ? (
-              <div className="p-6 text-center text-[var(--st-ink-2)] text-[14.5px] font-medium">
+              <div className="p-6 text-center text-gray-400 text-xs font-medium">
                 No active follow-ups or site visit notifications.
               </div>
             ) : (
@@ -123,28 +122,28 @@ export default function NotificationBell({ tasks = [] }: { tasks: any[] }) {
                     key={task.id} 
                     href={`/leads/${task.leadId}`}
                     onClick={() => setIsOpen(false)}
-                    className="block p-3 rounded-lgctl hover:bg-[var(--st-stone)] transition-colors border border-transparent hover:border-[var(--st-line)] relative group text-left"
+                    className="block p-3 rounded-lg hover:bg-purple-50 transition-colors border border-transparent hover:border-purple-100 relative group text-left"
                   >
                     <div className="flex justify-between items-start mb-1">
-                      <span className="font-bold text-[var(--st-ink)] text-[15.5px] truncate pr-2">{task.lead?.name || "Lead"}</span>
-                      <span className="text-[12.5px] font-semibold text-[var(--st-walnut)] whitespace-nowrap bg-[var(--st-stone)] border border-[var(--st-line)] px-2 py-0.5 rounded-chip tabular-nums">
+                      <span className="font-bold text-gray-800 text-sm truncate pr-2">{task.lead?.name || "Lead"}</span>
+                      <span className="text-[10px] font-bold text-[#4f46e5] whitespace-nowrap bg-purple-100 px-1.5 py-0.5 rounded">
                         {new Date(task.dueDate).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
-                    <p className="text-[13.5px] text-[var(--st-ink-2)] line-clamp-2">{task.title}</p>
+                    <p className="text-xs text-gray-600 line-clamp-2">{task.title}</p>
                     
-                    <div className="mt-2 flex items-center justify-between pt-2 border-t border-[var(--st-line)]">
-                      <span className="text-[12.5px] font-medium text-[var(--st-ink-2)]">
-                        {isSiteVisit ? "Field visit" : "Call task"}
+                    <div className="mt-2 flex items-center justify-between pt-1 border-t border-gray-100/60">
+                      <span className="text-[10px] font-semibold text-gray-400">
+                        {isSiteVisit ? "📍 Field Visit" : "📞 Call Task"}
                       </span>
                       <button
                         onClick={(e) => handleCompleteTask(e, task)}
                         disabled={loadingTasks.includes(task.id)}
-                        className="inline-flex items-center text-[13.5px] font-bold bg-[var(--st-success-bg)] text-[var(--st-success)] hover:bg-[#d7eadf] px-2.5 py-1 rounded-chip transition-colors cursor-pointer"
+                        className="inline-flex items-center text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-2 py-1 rounded-md border border-emerald-200 transition-colors cursor-pointer"
                         title="Mark Task Complete & Clear Notification"
                       >
-                        <Check className="w-3.5 h-3.5 mr-1 text-[var(--st-success)]" />
-                        {loadingTasks.includes(task.id) ? "Clearing..." : (isSiteVisit ? "Complete visit" : "Mark done")}
+                        <Check className="w-3 h-3 mr-1 text-emerald-600" />
+                        {loadingTasks.includes(task.id) ? "Clearing..." : (isSiteVisit ? "Complete Visit" : "Mark Done")}
                       </button>
                     </div>
                   </Link>

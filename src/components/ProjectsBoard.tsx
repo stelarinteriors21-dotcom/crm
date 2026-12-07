@@ -61,7 +61,7 @@ export default function ProjectsBoard({ initialProjects }: { initialProjects: an
                       <Link href={`/leads/${project.id}`} className="font-bold text-indigo-600 hover:underline text-sm truncate pr-2">
                         {project.name}
                       </Link>
-                      <div className="text-[11.5px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded uppercase">WON</div>
+                      <div className="text-[10px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded uppercase">WON</div>
                     </div>
                     
                     <div className="text-xs text-gray-500 space-y-1 mb-3">
@@ -74,7 +74,7 @@ export default function ProjectsBoard({ initialProjects }: { initialProjects: an
                         value={stage} 
                         onChange={(e) => moveProject(project.id, e.target.value)}
                         disabled={loading}
-                        className="text-[11.5px] font-bold bg-gray-100 border-none outline-none py-1 px-2 rounded cursor-pointer text-gray-700"
+                        className="text-[10px] font-bold bg-gray-100 border-none outline-none py-1 px-2 rounded cursor-pointer text-gray-700"
                       >
                         {STAGES.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>

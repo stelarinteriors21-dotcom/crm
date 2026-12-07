@@ -86,11 +86,11 @@ export default function AutonomousAiWhatsAppWidget({
           <div>
             <div className="flex items-center space-x-1.5">
               <h3 className="text-xs font-bold text-gray-900 tracking-tight">AI Autonomous WhatsApp Generator</h3>
-              <span className="px-1.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase bg-indigo-100 text-indigo-700 rounded-md border border-indigo-200">
+              <span className="px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase bg-indigo-100 text-indigo-700 rounded-md border border-indigo-200">
                 MCP Protocol
               </span>
             </div>
-            <p className="text-[12.5px] text-gray-500">
+            <p className="text-[11px] text-gray-500">
               Reads all call notes, recording summaries, & status to craft tailored client messages.
             </p>
           </div>
@@ -108,7 +108,7 @@ export default function AutonomousAiWhatsAppWidget({
         <button
           type="button"
           onClick={() => handleToneChange("consultative")}
-          className={`px-2.5 py-1 text-[12.5px] font-semibold rounded-lg transition-all ${
+          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all ${
             tone === "consultative"
               ? "bg-indigo-600 text-white shadow-sm"
               : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
@@ -119,7 +119,7 @@ export default function AutonomousAiWhatsAppWidget({
         <button
           type="button"
           onClick={() => handleToneChange("site_visit")}
-          className={`px-2.5 py-1 text-[12.5px] font-semibold rounded-lg transition-all ${
+          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all ${
             tone === "site_visit"
               ? "bg-indigo-600 text-white shadow-sm"
               : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
@@ -130,7 +130,7 @@ export default function AutonomousAiWhatsAppWidget({
         <button
           type="button"
           onClick={() => handleToneChange("catalog")}
-          className={`px-2.5 py-1 text-[12.5px] font-semibold rounded-lg transition-all ${
+          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all ${
             tone === "catalog"
               ? "bg-indigo-600 text-white shadow-sm"
               : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
@@ -141,7 +141,7 @@ export default function AutonomousAiWhatsAppWidget({
         <button
           type="button"
           onClick={() => handleToneChange("urgent")}
-          className={`px-2.5 py-1 text-[12.5px] font-semibold rounded-lg transition-all ${
+          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all ${
             tone === "urgent"
               ? "bg-indigo-600 text-white shadow-sm"
               : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
@@ -164,7 +164,7 @@ export default function AutonomousAiWhatsAppWidget({
 
       {/* Action Footer */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-indigo-100">
-        <div className="text-[12.5px] text-gray-500 flex items-center">
+        <div className="text-[11px] text-gray-500 flex items-center">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-ping" />
           Clicking auto-opens WhatsApp & logs the dispatch for Admin reporting.
         </div>
