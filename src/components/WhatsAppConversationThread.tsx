@@ -488,10 +488,14 @@ export default function WhatsAppConversationThread({
         <div className="px-4 py-2.5 bg-amber-50 border-t border-amber-200 space-y-2">
           <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-950">
             <Lock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-            <span>
-              24-Hour Chat Window Locked — Custom text is locked until <strong>{leadName}</strong> sends a message. Send an approved Meta template:
-            </span>
+            <span>24-Hour Messaging Window Locked (Meta WhatsApp Rule)</span>
           </div>
+          <p className="text-[11px] text-amber-900/90 leading-relaxed">
+            <strong>How to start normal chat:</strong>{" "}
+            <span className="font-semibold">(1)</span> Click an approved Meta template below to initiate contact &rarr;{" "}
+            <span className="font-semibold">(2)</span> Wait for <strong>{leadName}</strong> to reply on WhatsApp &rarr;{" "}
+            <span className="font-semibold">(3)</span> Custom messaging unlocks automatically for 24 hours once an incoming reply arrives.
+          </p>
           {templateConfig.syncedTemplates.length > 0 ? (
             <div className="flex items-center gap-1.5 flex-wrap">
               {templateConfig.syncedTemplates.map((tpl) => (

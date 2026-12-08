@@ -1296,25 +1296,31 @@ export default function WhatsAppHubClient({
             {/* Message Composer Footer */}
             <div className="p-2 sm:p-3 bg-white border-t border-gray-200 relative space-y-2">
               {!windowStatus.isOpen && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px]">
-                  <div className="flex items-center gap-2 font-semibold">
-                    <Lock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <span>
-                      <strong>24-Hour Window Locked:</strong> Free-text chat &amp; attachments are locked until{" "}
-                      <strong>{activeConversation.name}</strong> sends an incoming message. Send an approved Meta template to start/re-open the chat.
-                    </span>
+                <div className="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px] space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-bold text-amber-900">
+                      <Lock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span>24-Hour Messaging Window Locked (Meta WhatsApp Rule)</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAttachmentMenuOpen(false);
+                        setTemplatesMenuOpen(true);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold shrink-0 cursor-pointer self-start sm:self-auto shadow-2xs"
+                    >
+                      <MessageSquareCode className="w-3.5 h-3.5" />
+                      Choose Approved Template
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAttachmentMenuOpen(false);
-                      setTemplatesMenuOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold shrink-0 cursor-pointer self-start sm:self-auto"
-                  >
-                    <MessageSquareCode className="w-3.5 h-3.5" />
-                    Choose Template
-                  </button>
+                  <p className="text-amber-900/90 leading-relaxed">
+                    Custom messages, PDFs, and photos can only be sent within 24 hours of a client&apos;s reply.{" "}
+                    <strong>How to start normal chat:</strong>{" "}
+                    <span className="font-semibold">(1)</span> Send an approved Meta template via <strong>Choose Approved Template</strong> &rarr;{" "}
+                    <span className="font-semibold">(2)</span> Wait for <strong>{activeConversation.name}</strong> to reply on WhatsApp &rarr;{" "}
+                    <span className="font-semibold">(3)</span> Normal chat &amp; attachments unlock automatically for 24 hours.
+                  </p>
                 </div>
               )}
               
@@ -1419,7 +1425,7 @@ export default function WhatsAppHubClient({
                     </div>
                   ) : (
                     <p className="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2">
-                      No Meta templates synced yet.{isAdmin ? " Click Manage Rules above to sync your approved Meta templates." : ""}
+                      No Meta templates synced yet.{isAdmin ? " Click Manage in Studio above to sync your approved Meta templates." : ""}
                     </p>
                   )}
 

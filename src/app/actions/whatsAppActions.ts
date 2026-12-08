@@ -349,7 +349,7 @@ export async function sendWhatsAppMessageAction(params: {
         success: false,
         windowLocked: true,
         error:
-          "24-hour chat window is locked. Only approved Meta Templates can be sent until an incoming message is received from this client.",
+          "24-Hour Chat Window Locked (Meta Rule): Custom messages & attachments cannot be sent right now. How to start normal chat: (1) Send an approved Meta template, (2) Wait for the client to reply on WhatsApp, (3) Normal 24-hour chat unlocks automatically as soon as their reply arrives.",
       };
     }
 
