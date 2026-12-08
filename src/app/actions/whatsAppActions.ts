@@ -564,7 +564,10 @@ export async function syncMetaWhatsAppTemplatesAction(
   success: boolean;
   templates?: MetaSyncedTemplate[];
   approvedCount?: number;
+  pendingCount?: number;
   totalCount?: number;
+  resolvedWabaId?: string;
+  needsWabaId?: boolean;
   error?: string;
 }> {
   try {
@@ -580,18 +583,76 @@ export async function syncMetaWhatsAppTemplatesAction(
 
     const currentLabels = ((org?.customFieldLabels as any) || {}) as Record<string, any>;
     const waConfig = currentLabels.whatsAppApiConfig || DEFAULT_CONFIG;
-    const wabaId = (overrideWabaId ?? waConfig.wabaId ?? "").trim();
+    let wabaId = (overrideWabaId ?? waConfig.wabaId ?? "").trim();
     const accessToken = (overrideAccessToken ?? waConfig.accessToken ?? "").trim();
+    const phoneNumberId = String(waConfig.phoneNumberId || "").trim();
 
-    if (!wabaId || !accessToken) {
+    if (!accessToken) {
       return {
         success: false,
-        error: "WhatsApp Business Account ID (WABA ID) and Permanent Access Token are required in Connect API.",
+        error: "Permanent Access Token is required in WhatsApp Hub -> Connect API.",
+      };
+    }
+
+    let discoveredWabaId = "";
+    if (!wabaId) {
+      // Attempt 1: debug_token granular_scopes often lists the authorized WABA ID directly
+      try {
+        const dbgRes = await fetch(
+          `https://graph.facebook.com/v19.0/debug_token?input_token=${encodeURIComponent(accessToken)}&access_token=${encodeURIComponent(accessToken)}`,
+          { cache: "no-store" }
+        );
+        const dbgData = await dbgRes.json();
+        const scopes: any[] = Array.isArray(dbgData?.data?.granular_scopes)
+          ? dbgData.data.granular_scopes
+          : [];
+        const waScope = scopes.find(
+          (s) =>
+            (s?.scope === "whatsapp_business_management" || s?.scope === "whatsapp_business_messaging") &&
+            Array.isArray(s?.target_ids) &&
+            s.target_ids.length > 0
+        );
+        if (waScope?.target_ids?.[0]) {
+          discoveredWabaId = String(waScope.target_ids[0]).trim();
+        }
+      } catch {}
+
+      // Attempt 2: query businesses owned WABAs if debug_token didn't include target_ids
+      if (!discoveredWabaId) {
+        try {
+          const bizRes = await fetch(
+            `https://graph.facebook.com/v19.0/me/businesses?fields=id,owned_whatsapp_business_accounts{id}&limit=10`,
+            { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" }
+          );
+          const bizData = await bizRes.json();
+          const businesses: any[] = Array.isArray(bizData?.data) ? bizData.data : [];
+          for (const b of businesses) {
+            const wabas: any[] = Array.isArray(b?.owned_whatsapp_business_accounts?.data)
+              ? b.owned_whatsapp_business_accounts.data
+              : [];
+            if (wabas[0]?.id) {
+              discoveredWabaId = String(wabas[0].id).trim();
+              break;
+            }
+          }
+        } catch {}
+      }
+
+      if (discoveredWabaId) {
+        wabaId = discoveredWabaId;
+      }
+    }
+
+    if (!wabaId) {
+      return {
+        success: false,
+        needsWabaId: true,
+        error: `Meta WABA ID (WhatsApp Business Account ID) is missing for Phone ID ${phoneNumberId || "(connected)"}. Paste your WABA ID below and click Sync.`,
       };
     }
 
     const res = await fetch(
-      `https://graph.facebook.com/v19.0/${encodeURIComponent(wabaId)}/message_templates?limit=150`,
+      `https://graph.facebook.com/v19.0/${encodeURIComponent(wabaId)}/message_templates?limit=200`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -604,17 +665,18 @@ export async function syncMetaWhatsAppTemplatesAction(
     if (!res.ok || data?.error) {
       return {
         success: false,
+        needsWabaId: !waConfig.wabaId,
         error: data?.error?.message || "Meta Graph API failed to fetch message templates.",
       };
     }
 
     const rawList: any[] = Array.isArray(data?.data) ? data.data : [];
     const mapped: MetaSyncedTemplate[] = rawList
-      .filter((t) => String(t.status || "").toUpperCase() === "APPROVED")
       .map((t) => {
         const components: any[] = Array.isArray(t.components) ? t.components : [];
         const bodyComp = components.find((c) => String(c.type || "").toUpperCase() === "BODY");
         const headerComp = components.find((c) => String(c.type || "").toUpperCase() === "HEADER");
+        const footerComp = components.find((c) => String(c.type || "").toUpperCase() === "FOOTER");
         const bodyText = String(bodyComp?.text || "");
         const headerFormat = String(headerComp?.format || (headerComp ? "TEXT" : "NONE")).toUpperCase();
         const headerType: MetaSyncedTemplate["headerType"] =
@@ -627,15 +689,21 @@ export async function syncMetaWhatsAppTemplatesAction(
           name: String(t.name || "").trim(),
           language: String(t.language || "en").trim(),
           category: t.category ? String(t.category) : undefined,
-          status: t.status ? String(t.status) : "APPROVED",
+          status: t.status ? String(t.status).toUpperCase() : "APPROVED",
           bodyText,
           headerType,
           headerText: headerType === "TEXT" && headerComp?.text ? String(headerComp.text) : undefined,
+          footerText: footerComp?.text ? String(footerComp.text) : undefined,
           variableTokens: extractTemplateVariables(bodyText),
           isCustomLocal: false,
         };
       })
-      .filter((t) => Boolean(t.name));
+      .filter((t) => Boolean(t.name))
+      .sort((a, b) => {
+        if (a.status === "APPROVED" && b.status !== "APPROVED") return -1;
+        if (a.status !== "APPROVED" && b.status === "APPROVED") return 1;
+        return a.name.localeCompare(b.name);
+      });
 
     const prevConfig = extractWhatsAppTemplateConfig(currentLabels);
     const metaKeySet = new Set(mapped.map((m) => `${m.name.toLowerCase()}__${m.language.toLowerCase()}`));
@@ -649,11 +717,18 @@ export async function syncMetaWhatsAppTemplatesAction(
       lastSyncedAt: new Date().toISOString(),
     };
 
+    // Persist discovered or manually entered WABA ID into whatsAppApiConfig too
+    const nextWaConfig =
+      wabaId && wabaId !== waConfig.wabaId
+        ? { ...waConfig, wabaId }
+        : waConfig;
+
     await prisma.organization.update({
       where: { id: user.organizationId },
       data: {
         customFieldLabels: {
           ...currentLabels,
+          whatsAppApiConfig: nextWaConfig,
           [WHATSAPP_TEMPLATE_CONFIG_KEY]: updatedTemplateConfig as any,
         },
       },
@@ -663,11 +738,16 @@ export async function syncMetaWhatsAppTemplatesAction(
     revalidatePath("/whatsapp-templates");
     revalidatePath("/settings");
 
+    const approvedCount = mapped.filter((m) => m.status === "APPROVED").length;
+    const pendingCount = mapped.filter((m) => m.status === "PENDING").length;
+
     return {
       success: true,
       templates: updatedTemplateConfig.syncedTemplates,
-      approvedCount: mapped.length,
+      approvedCount,
+      pendingCount,
       totalCount: rawList.length,
+      resolvedWabaId: wabaId,
     };
   } catch (err: any) {
     console.error("Failed to sync Meta templates:", err);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   MessageSquareCode,
@@ -135,6 +135,9 @@ export default function WhatsAppTemplatesStudioClient({
   const [savingLibrary, setSavingLibrary] = useState(false);
   const [submittingMeta, setSubmittingMeta] = useState(false);
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [wabaIdInput, setWabaIdInput] = useState<string>(apiConfig?.wabaId || "");
+  const [showWabaPrompt, setShowWabaPrompt] = useState<boolean>(false);
+  const autoSyncedOnMountRef = useRef(false);
 
   // Test Send state
   const [testLeadId, setTestLeadId] = useState<string>(recentLeads[0]?.id || "");
@@ -195,13 +198,17 @@ export default function WhatsAppTemplatesStudioClient({
     [rules]
   );
 
-  // Sync from Meta WABA
-  const handleSyncFromMeta = async () => {
+  // Sync from Meta WABA (auto-discovers WABA ID when omitted if token permits)
+  const handleSyncFromMeta = async (explicitWabaId?: string) => {
     setSyncing(true);
     setBanner(null);
     try {
-      const res = await syncMetaWhatsAppTemplatesAction();
+      const targetWaba = explicitWabaId !== undefined ? explicitWabaId.trim() : wabaIdInput.trim();
+      const res = await syncMetaWhatsAppTemplatesAction(targetWaba || undefined);
       if (!res.success || !res.templates) {
+        if (res.needsWabaId) {
+          setShowWabaPrompt(true);
+        }
         setBanner({
           type: "error",
           text: res.error || "Could not fetch Meta templates.",
@@ -209,9 +216,19 @@ export default function WhatsAppTemplatesStudioClient({
       } else {
         setTemplates(res.templates);
         setLastSyncedAt(new Date().toISOString());
+        if (res.resolvedWabaId) {
+          setWabaIdInput(res.resolvedWabaId);
+        }
+        setShowWabaPrompt(false);
+        const totalMeta = res.totalCount ?? res.templates.length;
+        const approved = res.approvedCount ?? 0;
+        const pending = res.pendingCount ?? 0;
         setBanner({
           type: "success",
-          text: `Synced ${res.approvedCount ?? res.templates.length} approved Meta template(s) into the CRM library.`,
+          text:
+            totalMeta === 0
+              ? "Connected to Meta WABA, but 0 templates were found in this WABA account. Verify WABA ID or create a template below."
+              : `Synced ${totalMeta} Meta template(s) (${approved} Approved${pending > 0 ? `, ${pending} Pending Review` : ""}).`,
         });
       }
     } catch (err: any) {
@@ -220,6 +237,20 @@ export default function WhatsAppTemplatesStudioClient({
       setSyncing(false);
     }
   };
+
+  // Auto-sync once on mount if API is connected and templates have never been synced
+  useEffect(() => {
+    if (
+      !autoSyncedOnMountRef.current &&
+      apiConfig?.isConnected &&
+      templates.length === 0 &&
+      !lastSyncedAt
+    ) {
+      autoSyncedOnMountRef.current = true;
+      void handleSyncFromMeta();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Upsert or get primary rule for a status
   const getRulesForStatus = (statusKey: string): StatusTemplateRule[] => {
@@ -722,7 +753,7 @@ export default function WhatsAppTemplatesStudioClient({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={handleSyncFromMeta}
+              onClick={() => handleSyncFromMeta()}
               disabled={syncing}
               className="inline-flex items-center px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4f46e5] border border-indigo-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
             >
@@ -761,7 +792,8 @@ export default function WhatsAppTemplatesStudioClient({
             {apiConfig.isConnected ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Meta Cloud API Connected (Phone ID: {apiConfig.phoneNumberId})
+                Meta Cloud API Connected (Phone ID: {apiConfig.phoneNumberId}
+                {wabaIdInput ? ` · WABA: ${wabaIdInput}` : ""})
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-semibold">
@@ -771,6 +803,15 @@ export default function WhatsAppTemplatesStudioClient({
                   WhatsApp Hub &rarr; Connect API
                 </Link>
               </span>
+            )}
+            {apiConfig.isConnected && (
+              <button
+                type="button"
+                onClick={() => setShowWabaPrompt((p) => !p)}
+                className="text-[11px] font-bold text-[#4f46e5] hover:underline cursor-pointer"
+              >
+                {wabaIdInput ? "Change WABA ID" : "Set WABA ID"}
+              </button>
             )}
             {lastSyncedAt && (
               <span className="text-[11px] text-gray-400">
@@ -836,6 +877,40 @@ export default function WhatsAppTemplatesStudioClient({
           </Link>
         </div>
       </div>
+
+      {/* Inline WABA ID Prompt if missing or requested */}
+      {showWabaPrompt && (
+        <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-bold text-amber-950">
+              Enter your Meta WhatsApp Business Account ID (WABA ID)
+            </div>
+            <p className="text-[11px] text-amber-800">
+              Meta keeps templates under your <strong>WABA ID</strong> (different from Phone Number ID). Find it in{" "}
+              <strong>Meta Business Settings &rarr; Accounts &rarr; WhatsApp Accounts</strong> or{" "}
+              <strong>WhatsApp Manager &rarr; Overview</strong>.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <input
+              type="text"
+              value={wabaIdInput}
+              onChange={(e) => setWabaIdInput(e.target.value)}
+              placeholder="e.g. 102948572910485"
+              className="px-3 py-2 text-xs bg-white border border-amber-300 rounded-xl focus:outline-none focus:border-[#4f46e5] w-48 font-mono"
+            />
+            <button
+              type="button"
+              disabled={syncing || !wabaIdInput.trim()}
+              onClick={() => handleSyncFromMeta(wabaIdInput)}
+              className="inline-flex items-center px-3.5 py-2 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
+            >
+              {syncing ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
+              Save WABA & Sync
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Feedback Banner */}
       {banner && (
@@ -1029,7 +1104,9 @@ export default function WhatsAppTemplatesStudioClient({
                                   value={`${t.name}__${t.language}`}
                                 >
                                   {t.name} ({t.language || "en"}
-                                  {t.isCustomLocal ? " · CRM Manual" : " · Meta"})
+                                  {t.isCustomLocal
+                                    ? " · CRM Manual"
+                                    : ` · Meta · ${t.status || "APPROVED"}`})
                                 </option>
                               ))}
                               <option value="__CUSTOM__">
@@ -1606,6 +1683,10 @@ export default function WhatsAppTemplatesStudioClient({
                             <span
                               className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                 tmpl.isCustomLocal
+                                  ? "bg-amber-50 text-amber-700 border border-amber-200"
+                                  : tmpl.status === "REJECTED"
+                                  ? "bg-red-50 text-red-700 border border-red-200"
+                                  : tmpl.status && tmpl.status !== "APPROVED"
                                   ? "bg-amber-50 text-amber-700 border border-amber-200"
                                   : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               }`}
