@@ -455,21 +455,6 @@ export default function WhatsAppTemplatesStudioClient({
     setStatusSearch("");
   };
 
-  const handleAddExtraRuleForStatus = (statusKey: string) => {
-    const created: StatusTemplateRule = {
-      id: `rule_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      statusKey,
-      enabled: true,
-      templateName: "",
-      languageCode: "en",
-      bodyText: "",
-      headerType: "NONE",
-      variableMappings: [],
-    };
-    setRules((prev) => [...prev, created]);
-    setExpandedRuleIds((prev) => ({ ...prev, [created.id]: true }));
-  };
-
   const handleSaveAllRules = async () => {
     const invalid = rules.find((r) => r.enabled && !r.templateName.trim());
     if (invalid) {
@@ -1136,16 +1121,6 @@ export default function WhatsAppTemplatesStudioClient({
                                 )}
                               </button>
                             )}
-
-                            <button
-                              type="button"
-                              onClick={() => handleAddExtraRuleForStatus(statusKey)}
-                              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-600 text-[11px] font-bold cursor-pointer"
-                              title="Assign an additional template to this status"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                              Multi
-                            </button>
                           </div>
                         </div>
 
