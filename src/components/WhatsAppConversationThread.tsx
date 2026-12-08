@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { MessageCircle, Send, CheckCheck, Clock, User, ArrowDownLeft, ArrowUpRight, ShieldCheck, Sparkles, Smartphone, RefreshCw, FileText, Image as ImageIcon, Mic, Play, Trash2, ExternalLink } from "lucide-react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { MessageCircle, Send, CheckCheck, Clock, User, ArrowDownLeft, ArrowUpRight, ShieldCheck, Sparkles, Smartphone, RefreshCw, FileText, Image as ImageIcon, Mic, Play, Trash2, ExternalLink, Lock, Unlock, MessageSquareCode, Zap, Loader2 } from "lucide-react";
 import { formatDeterministicDateTime } from "@/lib/dateUtils";
-import { clearLeadWhatsAppChatAction, sendWhatsAppMessageAction, getWhatsAppApiConfig, WhatsAppApiConfig } from "@/app/actions/whatsAppActions";
+import { clearLeadWhatsAppChatAction, sendWhatsAppMessageAction, getWhatsAppApiConfig, WhatsAppApiConfig, getWhatsAppTemplateConfigAction, sendManualWhatsAppTemplateAction } from "@/app/actions/whatsAppActions";
+import type { WhatsAppTemplateAutomationConfig, MetaSyncedTemplate, TemplateVariableMapping } from "@/lib/whatsappTemplates";
+import { computeWhatsApp24hWindow } from "@/lib/whatsappWindow";
 
 interface WhatsAppMessage {
   id: string;
@@ -35,6 +37,12 @@ export default function WhatsAppConversationThread({
   const [clearing, setClearing] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [apiConfig, setApiConfig] = useState<WhatsAppApiConfig | null>(null);
+  const [templateConfig, setTemplateConfig] = useState<WhatsAppTemplateAutomationConfig>({
+    rules: [],
+    syncedTemplates: [],
+  });
+  const [sendingTemplateName, setSendingTemplateName] = useState<string | null>(null);
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isUserScrolledUpRef = useRef(false);
@@ -42,7 +50,17 @@ export default function WhatsAppConversationThread({
 
   useEffect(() => {
     getWhatsAppApiConfig().then((cfg) => setApiConfig(cfg)).catch(() => {});
+    getWhatsAppTemplateConfigAction().then((cfg) => {
+      if (cfg) setTemplateConfig(cfg);
+    }).catch(() => {});
+    const t = setInterval(() => setNowTick(Date.now()), 30000);
+    return () => clearInterval(t);
   }, []);
+
+  const windowStatus = useMemo(
+    () => computeWhatsApp24hWindow(chatMessages, null, nowTick),
+    [chatMessages, nowTick]
+  );
 
   // Auto-resize textarea to fit full message and remove vertical scrollbar
   useEffect(() => {
@@ -150,7 +168,7 @@ export default function WhatsAppConversationThread({
   };
 
   const handleSendDraft = async (textToSend: string, forceWebOpen: boolean = false) => {
-    if (!textToSend.trim() || !formattedPhone) return;
+    if (!textToSend.trim() || !formattedPhone || !windowStatus.isOpen) return;
 
     isUserScrolledUpRef.current = false;
     setSending(true);
@@ -194,6 +212,49 @@ export default function WhatsAppConversationThread({
     }
   };
 
+  const handleSendTemplateChip = async (tpl: MetaSyncedTemplate) => {
+    if (!leadId || !phone || sendingTemplateName) return;
+    setSendingTemplateName(tpl.name);
+    try {
+      const matchingRule = templateConfig.rules.find(
+        (r) => r.templateName === tpl.name && r.languageCode === tpl.language
+      );
+      const mappings: TemplateVariableMapping[] =
+        matchingRule?.variableMappings && matchingRule.variableMappings.length > 0
+          ? matchingRule.variableMappings
+          : (tpl.variableTokens || []).map((token) => {
+              const lower = token.toLowerCase();
+              if (lower.includes("otp")) return { token, source: "site_visit_otp" };
+              if (lower.includes("date")) return { token, source: "site_visit_date" };
+              if (lower.includes("time")) return { token, source: "site_visit_time" };
+              if (lower.includes("city")) return { token, source: "lead_city" };
+              if (lower.includes("phone")) return { token, source: "lead_phone" };
+              if (lower.includes("company")) return { token, source: "company_name" };
+              return { token, source: "lead_name" };
+            });
+
+      const res = await sendManualWhatsAppTemplateAction({
+        leadId,
+        templateName: tpl.name,
+        languageCode: tpl.language || "en",
+        bodyText: tpl.bodyText,
+        headerType: matchingRule?.headerType || tpl.headerType || "NONE",
+        headerMediaUrl: matchingRule?.headerMediaUrl,
+        variableMappings: mappings,
+      });
+
+      if (res.success && res.log) {
+        setChatMessages((prev) => [...prev, res.log]);
+      } else {
+        alert(res.error || "Failed to send WhatsApp template.");
+      }
+    } catch (err: any) {
+      alert(err.message || "Failed to send WhatsApp template.");
+    } finally {
+      setSendingTemplateName(null);
+    }
+  };
+
   const handleUseOtpTemplate = () => {
     if (siteVisitOtp) {
       setDraft(`Hello ${leadName},\n\nYour 6-digit site visit verification OTP for Stelar Interiors is: *${siteVisitOtp}*.\n\nPlease share this with our executive upon arrival.`);
@@ -225,6 +286,22 @@ export default function WhatsAppConversationThread({
         </div>
 
         <div className="flex items-center space-x-2">
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 cursor-default ${
+              windowStatus.isOpen
+                ? "bg-emerald-600/80 text-white border-emerald-300/50"
+                : "bg-amber-500/20 text-amber-100 border-amber-300/40"
+            }`}
+            title={
+              windowStatus.isOpen
+                ? `24h free-chat window open (${windowStatus.remainingLabel})`
+                : "Locked — waiting for client incoming message. Only Meta Templates allowed."
+            }
+          >
+            {windowStatus.isOpen ? <Unlock className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
+            {windowStatus.isOpen ? `24h Open · ${windowStatus.remainingLabel}` : "Templates Only (24h Locked)"}
+          </span>
+
           {apiConfig?.isConnected ? (
             <span 
               className="text-[10px] font-semibold bg-emerald-700 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-400/40 flex items-center gap-1 cursor-default"
@@ -406,42 +483,86 @@ export default function WhatsAppConversationThread({
         )}
       </div>
 
-      {/* Quick Template Chips */}
-      <div className="px-4 py-2 bg-gray-50 border-t border-gray-100 flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Quick Templates:</span>
-        <button
-          type="button"
-          onClick={() => setDraft(`Hello ${leadName},\n\nYour site visit has been scheduled with Stelar Interiors. Our executive will visit your property at the scheduled time.\n\nPlease feel free to let us know if you need to reschedule. Thank you!`)}
-          className="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition-colors"
-        >
-          📍 Site Visit Scheduled
-        </button>
-        <button
-          type="button"
-          onClick={() => setDraft(`Hello ${leadName},\n\nFollowing up regarding your inquiry with Stelar Interiors. When would be a good time to speak?`)}
-          className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
-        >
-          👋 Introduction
-        </button>
-        <button
-          type="button"
-          onClick={() => setDraft(`Hello ${leadName},\n\nYour preliminary quotation and project estimate are ready for review. Please let us know if you have any questions!`)}
-          className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors"
-        >
-          📄 Quotation Ready
-        </button>
-      </div>
+      {/* 24h Window Lockdown Notice or Quick Template Chips */}
+      {!windowStatus.isOpen ? (
+        <div className="px-4 py-2.5 bg-amber-50 border-t border-amber-200 space-y-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-950">
+            <Lock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <span>
+              24-Hour Chat Window Locked — Custom text is locked until <strong>{leadName}</strong> sends a message. Send an approved Meta template:
+            </span>
+          </div>
+          {templateConfig.syncedTemplates.length > 0 ? (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {templateConfig.syncedTemplates.map((tpl) => (
+                <button
+                  key={`${tpl.name}_${tpl.language}`}
+                  type="button"
+                  disabled={Boolean(sendingTemplateName) || !phone}
+                  onClick={() => handleSendTemplateChip(tpl)}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {sendingTemplateName === tpl.name ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Zap className="w-3 h-3" />
+                  )}
+                  <span>{tpl.name}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="text-[11px] text-amber-800">
+              No Meta templates synced yet. Ask Admin to sync templates in <strong>WA Templates</strong>.
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="px-4 py-2 bg-gray-50 border-t border-gray-100 flex items-center gap-2 flex-wrap">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Quick Templates:</span>
+          <button
+            type="button"
+            onClick={() => setDraft(`Hello ${leadName},\n\nYour site visit has been scheduled with Stelar Interiors. Our executive will visit your property at the scheduled time.\n\nPlease feel free to let us know if you need to reschedule. Thank you!`)}
+            className="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition-colors cursor-pointer"
+          >
+            📍 Site Visit Scheduled
+          </button>
+          <button
+            type="button"
+            onClick={() => setDraft(`Hello ${leadName},\n\nFollowing up regarding your inquiry with Stelar Interiors. When would be a good time to speak?`)}
+            className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+          >
+            👋 Introduction
+          </button>
+          <button
+            type="button"
+            onClick={() => setDraft(`Hello ${leadName},\n\nYour preliminary quotation and project estimate are ready for review. Please let us know if you have any questions!`)}
+            className="text-[11px] font-medium bg-white text-gray-700 border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+          >
+            📄 Quotation Ready
+          </button>
+        </div>
+      )}
 
       {/* Reply Input Bar */}
       <div className="p-3 bg-white border-t border-gray-200 flex items-end gap-2.5">
         <textarea
           ref={textareaRef}
           rows={3}
+          disabled={!windowStatus.isOpen}
           style={{ minHeight: "90px" }}
-          value={draft}
+          value={windowStatus.isOpen ? draft : ""}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder={`Type a WhatsApp message to ${leadName}... (Press Enter to send, Shift+Enter for new line)`}
-          className="flex-1 text-[13px] bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-[#25D366]/20 focus:border-[#25D366] resize-y overflow-hidden leading-relaxed text-gray-800 transition-[height] duration-75"
+          placeholder={
+            windowStatus.isOpen
+              ? `Type a WhatsApp message to ${leadName}... (Press Enter to send, Shift+Enter for new line)`
+              : `Custom message locked until ${leadName} replies on WhatsApp — use a Meta Template above`
+          }
+          className={`flex-1 text-[13px] border rounded-xl px-3.5 py-2.5 outline-none resize-y overflow-hidden leading-relaxed transition-[height] duration-75 ${
+            windowStatus.isOpen
+              ? "bg-gray-50 border-gray-300 focus:ring-2 focus:ring-[#25D366]/20 focus:border-[#25D366] text-gray-800"
+              : "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+          }`}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
@@ -453,14 +574,20 @@ export default function WhatsAppConversationThread({
           <button
             type="button"
             onClick={() => handleSendDraft(draft, false)}
-            disabled={sending || !draft.trim() || !phone}
-            className="bg-[#25D366] hover:bg-emerald-600 active:scale-95 text-white font-bold h-11 w-11 rounded-xl transition-all disabled:opacity-40 shadow-sm flex items-center justify-center cursor-pointer"
-            title={apiConfig?.isConnected ? "Send directly via WhatsApp Cloud API" : "Send on WhatsApp (opens Web/App)"}
+            disabled={!windowStatus.isOpen || sending || !draft.trim() || !phone}
+            className="bg-[#25D366] hover:bg-emerald-600 active:scale-95 text-white font-bold h-11 w-11 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm flex items-center justify-center cursor-pointer"
+            title={
+              !windowStatus.isOpen
+                ? "Locked outside 24h window — send an approved Meta Template above"
+                : apiConfig?.isConnected
+                ? "Send directly via WhatsApp Cloud API"
+                : "Send on WhatsApp (opens Web/App)"
+            }
           >
-            <Send className="w-5 h-5" />
+            {windowStatus.isOpen ? <Send className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
           </button>
           
-          {apiConfig?.isConnected && (
+          {apiConfig?.isConnected && windowStatus.isOpen && (
             <button
               type="button"
               onClick={() => handleSendDraft(draft, true)}

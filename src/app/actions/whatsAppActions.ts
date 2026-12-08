@@ -14,6 +14,7 @@ import {
   extractTemplateVariables,
   extractWhatsAppTemplateConfig,
 } from "@/lib/whatsappTemplates";
+import { WHATSAPP_24H_WINDOW_MS } from "@/lib/whatsappWindow";
 
 export interface WhatsAppApiConfig {
   provider: "META_CLOUD_API" | "COMPANION_WEB" | "UNCONFIGURED";
@@ -195,6 +196,19 @@ export async function getWhatsAppConversationsAction(): Promise<any[]> {
       orderBy: { createdAt: "desc" }
     });
 
+    // Fetch latest inbound timestamp per lead in a single query so >50 logs never lose 24h status
+    const leadIds = leads.map((l) => l.id);
+    const inboundGroups = leadIds.length
+      ? await prisma.whatsAppLog.groupBy({
+          by: ["leadId"],
+          where: { leadId: { in: leadIds }, direction: "INBOUND" },
+          _max: { createdAt: true },
+        })
+      : [];
+    const lastInboundMap = new Map<string, Date | null>(
+      inboundGroups.map((g) => [g.leadId, g._max.createdAt || null])
+    );
+
     const mapped = leads.map((l) => {
       const logs = l.whatsAppLogs || [];
       const lastLog = logs[0] || null;
@@ -216,6 +230,7 @@ export async function getWhatsAppConversationsAction(): Promise<any[]> {
         lastMessage: lastLog ? lastLog.message : "No messages yet",
         lastMessageTime: lastLog ? lastLog.createdAt : l.createdAt,
         lastMessageDirection: lastLog ? lastLog.direction : null,
+        lastInboundAt: lastInboundMap.get(l.id)?.toISOString() || null,
         unreadCount,
         messageCount: logs.length,
         messages: logs.slice().reverse()
@@ -313,11 +328,30 @@ export async function sendWhatsAppMessageAction(params: {
   mediaId?: string;
   mediaType?: "document" | "image" | "audio";
   filename?: string;
-}): Promise<{ success: boolean; log?: any; metaDelivered?: boolean; error?: string }> {
+}): Promise<{ success: boolean; log?: any; metaDelivered?: boolean; windowLocked?: boolean; error?: string }> {
   try {
     const { leadId, phone, message, mediaUrl, mediaId, mediaType, filename } = params;
     const cleanPhone = phone.replace(/[^0-9]/g, "");
     const formattedPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+
+    // Enforce Meta 24-hour customer service window for free-form text & attachments
+    const latestInbound = await prisma.whatsAppLog.findFirst({
+      where: { leadId, direction: "INBOUND" },
+      orderBy: { createdAt: "desc" },
+      select: { createdAt: true },
+    });
+    const hasOpen24hWindow =
+      latestInbound &&
+      Date.now() - new Date(latestInbound.createdAt).getTime() < WHATSAPP_24H_WINDOW_MS;
+
+    if (!hasOpen24hWindow) {
+      return {
+        success: false,
+        windowLocked: true,
+        error:
+          "24-hour chat window is locked. Only approved Meta Templates can be sent until an incoming message is received from this client.",
+      };
+    }
 
     let finalMessage = message.trim();
     const effectiveUrl = mediaUrl || (mediaId ? `/api/whatsapp/media/${mediaId}` : "");

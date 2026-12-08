@@ -34,8 +34,11 @@ import {
   Volume2,
   MessageSquareCode,
   Zap,
-  Loader2
+  Loader2,
+  Lock,
+  Unlock
 } from "lucide-react";
+import { computeWhatsApp24hWindow } from "@/lib/whatsappWindow";
 import WhatsAppSoundEngine from "@/lib/whatsAppSound";
 import {
   WhatsAppApiConfig,
@@ -77,6 +80,7 @@ interface ConversationItem {
   lastMessage: string;
   lastMessageTime: Date | string;
   lastMessageDirection?: string | null;
+  lastInboundAt?: string | null;
   unreadCount: number;
   messageCount: number;
   messages: WhatsAppMessage[];
@@ -185,6 +189,13 @@ export default function WhatsAppHubClient({
   // Photo Lightbox modal
   const [previewPhotoUrl, setPreviewPhotoUrl] = useState<string | null>(null);
 
+  // Live 30s ticker so 24-hour chat window status updates automatically
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNowTick(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, []);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -203,6 +214,21 @@ export default function WhatsAppHubClient({
   const activeConversation = useMemo(() => {
     return conversations.find((c) => c.leadId === selectedLeadId) || conversations[0] || null;
   }, [conversations, selectedLeadId]);
+
+  // Meta 24-hour customer care window status for the active conversation
+  const windowStatus = useMemo(() => {
+    return computeWhatsApp24hWindow(
+      activeConversation?.messages,
+      activeConversation?.lastInboundAt,
+      nowTick
+    );
+  }, [activeConversation, nowTick]);
+
+  useEffect(() => {
+    if (!windowStatus.isOpen) {
+      setAttachmentMenuOpen(false);
+    }
+  }, [windowStatus.isOpen]);
 
   // Filter conversations
   const filteredConversations = useMemo(() => {
@@ -320,6 +346,10 @@ export default function WhatsAppHubClient({
   const handleSendMessage = async (textToSend?: string) => {
     const text = (textToSend || draft).trim();
     if (!text || !activeConversation) return;
+    if (!windowStatus.isOpen) {
+      setTemplatesMenuOpen(true);
+      return;
+    }
 
     setSending(true);
     const tempId = "temp-" + Date.now();
@@ -404,7 +434,7 @@ export default function WhatsAppHubClient({
   // Handle document file upload & send
   const handleDocumentUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !activeConversation) return;
+    if (!file || !activeConversation || !windowStatus.isOpen) return;
 
     setSending(true);
     setAttachmentMenuOpen(false);
@@ -478,7 +508,7 @@ export default function WhatsAppHubClient({
   // Handle photo upload with auto-compressor
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !activeConversation) return;
+    if (!file || !activeConversation || !windowStatus.isOpen) return;
 
     setCompressing(true);
     setAttachmentMenuOpen(false);
@@ -1011,6 +1041,31 @@ export default function WhatsAppHubClient({
 
               {/* Chat Header Actions */}
               <div className="flex items-center space-x-2 shrink-0">
+                <span
+                  className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+                    windowStatus.isOpen
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-amber-50 text-amber-800 border-amber-200"
+                  }`}
+                  title={
+                    windowStatus.isOpen
+                      ? `24h free-chat window is open (${windowStatus.remainingLabel})`
+                      : "24h free-chat window is locked — send an approved Meta template to message this client"
+                  }
+                >
+                  {windowStatus.isOpen ? (
+                    <>
+                      <Unlock className="w-3 h-3" />
+                      <span>24h Chat Open · {windowStatus.remainingLabel}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-3 h-3" />
+                      <span>Template Only (24h Locked)</span>
+                    </>
+                  )}
+                </span>
+
                 {activeConversation.phone && (
                   <a
                     href={`tel:${activeConversation.phone}`}
@@ -1239,7 +1294,29 @@ export default function WhatsAppHubClient({
             </div>
 
             {/* Message Composer Footer */}
-            <div className="p-2 sm:p-3 bg-white border-t border-gray-200 relative">
+            <div className="p-2 sm:p-3 bg-white border-t border-gray-200 relative space-y-2">
+              {!windowStatus.isOpen && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px]">
+                  <div className="flex items-center gap-2 font-semibold">
+                    <Lock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>
+                      <strong>24-Hour Window Locked:</strong> Free-text chat &amp; attachments are locked until{" "}
+                      <strong>{activeConversation.name}</strong> sends an incoming message. Send an approved Meta template to start/re-open the chat.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAttachmentMenuOpen(false);
+                      setTemplatesMenuOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold shrink-0 cursor-pointer self-start sm:self-auto"
+                  >
+                    <MessageSquareCode className="w-3.5 h-3.5" />
+                    Choose Template
+                  </button>
+                </div>
+              )}
               
               {/* Attachment Dropdown Menu */}
               {attachmentMenuOpen && (
@@ -1346,41 +1423,43 @@ export default function WhatsAppHubClient({
                     </p>
                   )}
 
-                  <div className="border-t border-gray-100 pt-2">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
-                      Quick Text Replies (24h Window)
+                  {windowStatus.isOpen && (
+                    <div className="border-t border-gray-100 pt-2">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                        Quick Text Replies (24h Window)
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => applyTemplate("welcome")}
+                          className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                        >
+                          Welcome Intro
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => applyTemplate("otp")}
+                          className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                        >
+                          Site Visit OTP
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => applyTemplate("quote")}
+                          className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                        >
+                          Quotation Ready
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => applyTemplate("followup")}
+                          className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                        >
+                          Follow-up Check
+                        </button>
+                      </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => applyTemplate("welcome")}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
-                      >
-                        Welcome Intro
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => applyTemplate("otp")}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
-                      >
-                        Site Visit OTP
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => applyTemplate("quote")}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
-                      >
-                        Quotation Ready
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => applyTemplate("followup")}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
-                      >
-                        Follow-up Check
-                      </button>
-                    </div>
-                  </div>
+                  )}
                 </div>
               )}
 
@@ -1395,16 +1474,20 @@ export default function WhatsAppHubClient({
                 {/* Paperclip Button */}
                 <button
                   type="button"
+                  disabled={!windowStatus.isOpen}
                   onClick={() => {
+                    if (!windowStatus.isOpen) return;
                     setTemplatesMenuOpen(false);
                     setAttachmentMenuOpen(!attachmentMenuOpen);
                   }}
-                  className={`p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
-                    attachmentMenuOpen
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                      : "border-gray-200 text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                  className={`p-2 sm:p-2.5 rounded-xl border transition-colors shrink-0 ${
+                    !windowStatus.isOpen
+                      ? "border-gray-200 bg-gray-100 text-gray-300 cursor-not-allowed"
+                      : attachmentMenuOpen
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300 cursor-pointer"
+                      : "border-gray-200 text-gray-500 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
                   }`}
-                  title="Attach document or photo"
+                  title={windowStatus.isOpen ? "Attach document or photo" : "Locked until customer replies (24h window closed)"}
                 >
                   <Paperclip className="w-4 h-4" />
                 </button>
@@ -1416,14 +1499,17 @@ export default function WhatsAppHubClient({
                     setAttachmentMenuOpen(false);
                     setTemplatesMenuOpen(!templatesMenuOpen);
                   }}
-                  className={`p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
-                    templatesMenuOpen
+                  className={`p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-bold ${
+                    !windowStatus.isOpen
+                      ? "bg-[#4f46e5] hover:bg-indigo-700 text-white border-[#4f46e5] shadow-xs px-3"
+                      : templatesMenuOpen
                       ? "bg-indigo-50 text-indigo-700 border-indigo-300"
                       : "border-gray-200 text-gray-500 hover:text-indigo-700 hover:bg-indigo-50/50"
                   }`}
-                  title="Send Meta approved template or quick reply"
+                  title="Send Meta approved template"
                 >
                   <MessageSquareCode className="w-4 h-4" />
+                  {!windowStatus.isOpen && <span className="hidden sm:inline">Templates</span>}
                 </button>
 
                 {/* Auto-responsive Draft Textarea */}
@@ -1431,7 +1517,8 @@ export default function WhatsAppHubClient({
                   <textarea
                     ref={textareaRef}
                     rows={1}
-                    value={draft}
+                    disabled={!windowStatus.isOpen}
+                    value={windowStatus.isOpen ? draft : ""}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.shiftKey) {
@@ -1439,8 +1526,16 @@ export default function WhatsAppHubClient({
                         handleSendMessage();
                       }
                     }}
-                    placeholder={`Message ${activeConversation.name}...`}
-                    className="w-full min-w-0 min-h-[38px] max-h-36 py-2 px-3 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all resize-none overflow-y-auto leading-relaxed"
+                    placeholder={
+                      windowStatus.isOpen
+                        ? `Message ${activeConversation.name}...`
+                        : "Custom text locked (24h window closed) — click Templates to message client"
+                    }
+                    className={`w-full min-w-0 min-h-[38px] max-h-36 py-2 px-3 text-xs border rounded-xl transition-all resize-none overflow-y-auto leading-relaxed ${
+                      windowStatus.isOpen
+                        ? "bg-gray-50 border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-gray-900"
+                        : "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+                    }`}
                   />
                   {compressing && (
                     <span className="absolute right-3 top-2 text-[10px] text-indigo-600 font-semibold flex items-center bg-white/90 px-1 rounded">
@@ -1452,11 +1547,11 @@ export default function WhatsAppHubClient({
                 {/* Send Button */}
                 <button
                   type="submit"
-                  disabled={sending || (!draft.trim() && !compressing)}
-                  className="p-2 sm:p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all disabled:opacity-40 active:scale-95 shadow-xs cursor-pointer shrink-0 flex items-center justify-center"
-                  title="Send message"
+                  disabled={!windowStatus.isOpen || sending || (!draft.trim() && !compressing)}
+                  className="p-2 sm:p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 shadow-xs cursor-pointer shrink-0 flex items-center justify-center"
+                  title={windowStatus.isOpen ? "Send message" : "Custom text locked outside 24h window"}
                 >
-                  <Send className="w-4 h-4" />
+                  {windowStatus.isOpen ? <Send className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                 </button>
               </form>
             </div>
