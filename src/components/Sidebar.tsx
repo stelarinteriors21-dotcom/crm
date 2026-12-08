@@ -7,7 +7,7 @@ import {
   Users, LayoutDashboard, PhoneCall, MapPin, 
   Briefcase, BarChart3, Settings, 
   Search, ChevronLeft, ChevronRight, 
-  PanelLeftClose, PanelLeftOpen, Sparkles, UploadCloud, MessageCircle
+  PanelLeftClose, PanelLeftOpen, Sparkles, UploadCloud, MessageCircle, MessageSquareCode
 } from "lucide-react";
 
 interface SidebarProps {
@@ -52,6 +52,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: "Config",
     items: [
+      { label: "WA Templates", href: "/whatsapp-templates", icon: MessageSquareCode, adminOnly: true },
       { label: "Settings", href: "/settings", icon: Settings, adminOnly: true },
     ],
   },
@@ -195,7 +196,7 @@ export default function Sidebar({ isAdmin = false, userRole = "", orgName = "Ste
                   const Icon = item.icon;
                   const isActive = item.href === "/dashboard" 
                     ? pathname === "/dashboard" 
-                    : pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                    : pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
 
                   const isWhatsAppItem = item.href === "/whatsapp";
 

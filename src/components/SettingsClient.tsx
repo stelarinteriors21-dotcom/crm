@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
 import { updateEscalationEmails, updateCustomFieldLabels, updateCustomTags, updateRequireGps, toggleGlobalSoundMuted, MetaFormsSettingsPayload } from "@/app/actions/settingsActions";
-import { Loader2, Save, Mail, FileText, Plus, Trash2, Tag, Volume2, VolumeX } from "lucide-react";
+import Link from "next/link";
+import { Loader2, Save, Mail, FileText, Plus, Trash2, Tag, Volume2, VolumeX, MessageSquareCode, ExternalLink } from "lucide-react";
 import { AlertNotificationManager } from "@/lib/alertNotifier";
 import MetaFormsSettingsSection from "./MetaFormsSettingsSection";
+import { WhatsAppTemplateAutomationConfig, DEFAULT_TEMPLATE_CONFIG } from "@/lib/whatsappTemplates";
 
 export default function SettingsClient({ 
   initialEmails, 
@@ -12,6 +14,7 @@ export default function SettingsClient({
   initialRequireGps,
   initialSoundMuted = false,
   initialMetaForms,
+  initialWhatsAppTemplates,
 }: { 
   initialEmails: string; 
   initialLabels: Record<string, string>; 
@@ -19,6 +22,7 @@ export default function SettingsClient({
   initialRequireGps?: boolean;
   initialSoundMuted?: boolean;
   initialMetaForms?: MetaFormsSettingsPayload;
+  initialWhatsAppTemplates?: WhatsAppTemplateAutomationConfig;
 }) {
   const [emails, setEmails] = useState(initialEmails);
   const [labels, setLabels] = useState(initialLabels);
@@ -370,6 +374,34 @@ export default function SettingsClient({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Admin WhatsApp Templates Module Shortcut */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start space-x-3">
+          <div className="w-10 h-10 bg-indigo-50 border border-indigo-200 rounded-lg flex items-center justify-center text-[#4f46e5] shrink-0">
+            <MessageSquareCode className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-bold text-gray-900">WhatsApp Template Automation Studio</h2>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                {(initialWhatsAppTemplates || DEFAULT_TEMPLATE_CONFIG).rules.filter((r) => r.enabled).length} Active
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 mt-0.5">
+              Assign templates per lead status, toggle auto-push ON/OFF, and manually edit template bodies, media headers, and variables inside the Admin module.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/whatsapp-templates"
+          className="inline-flex items-center justify-center bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold py-2.5 px-5 rounded-lg text-sm transition-colors shrink-0"
+        >
+          <span>Open WA Templates</span>
+          <ExternalLink className="w-4 h-4 ml-2" />
+        </Link>
       </div>
     </div>
   );

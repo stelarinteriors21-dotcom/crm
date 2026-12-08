@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/app/actions/authActions";
 import { revalidatePath } from "next/cache";
 import { getHiddenFormExclusionWhere } from "@/lib/metaFormFilter";
+import { triggerWhatsAppTemplateForLeadStatus } from "@/lib/whatsappTemplates";
 
 export interface SiteVisitAlertItem {
   id: string;
@@ -210,6 +211,13 @@ export async function completeSiteVisitFromAlert(leadId: string, notes: string =
     }
   });
 
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: lead.organizationId,
+    status: "Site visit done",
+    previousStatus: lead.status,
+  });
+
   revalidatePath("/leads");
   revalidatePath(`/leads/${leadId}`);
   revalidatePath("/dashboard");
@@ -298,6 +306,14 @@ export async function rescheduleSiteVisitFromAlert(
       leadId,
       userId: user.id
     }
+  });
+
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: lead.organizationId,
+    status: "Site visit Rescheduled",
+    previousStatus: lead.status,
+    isRescheduledOverride: true,
   });
 
   revalidatePath("/leads");

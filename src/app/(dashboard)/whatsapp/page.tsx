@@ -1,5 +1,5 @@
 import { getCurrentUser } from "@/app/actions/authActions";
-import { getWhatsAppConversationsAction, getWhatsAppApiConfig } from "@/app/actions/whatsAppActions";
+import { getWhatsAppConversationsAction, getWhatsAppApiConfig, getWhatsAppTemplateConfigAction } from "@/app/actions/whatsAppActions";
 import WhatsAppHubClient from "@/components/WhatsAppHubClient";
 
 interface WhatsAppPageProps {
@@ -9,9 +9,10 @@ interface WhatsAppPageProps {
 }
 
 export default async function WhatsAppPage({ searchParams }: WhatsAppPageProps) {
-  const [conversations, config, user] = await Promise.all([
+  const [conversations, config, templateConfig, user] = await Promise.all([
     getWhatsAppConversationsAction(),
     getWhatsAppApiConfig(),
+    getWhatsAppTemplateConfigAction(),
     getCurrentUser()
   ]);
 
@@ -21,6 +22,7 @@ export default async function WhatsAppPage({ searchParams }: WhatsAppPageProps) 
     <WhatsAppHubClient 
       initialConversations={conversations} 
       initialConfig={config} 
+      initialTemplateConfig={templateConfig}
       initialLeadId={searchParams?.leadId}
       isAdmin={isAdmin}
     />

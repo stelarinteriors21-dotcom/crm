@@ -8,6 +8,7 @@ import { handleConnectedCallAutomations } from '@/app/actions/callActions';
 import { isAwsConfigured, uploadBufferToS3 } from '@/lib/s3Storage';
 import { MOBILE_CORS_HEADERS, resolveCallLeadAndStoragePath } from '@/lib/callLogHelpers';
 import { getEffectivePipelineStage } from '@/lib/constants';
+import { triggerWhatsAppTemplateForLeadStatus } from '@/lib/whatsappTemplates';
 
 export async function POST(request: Request) {
   const corsHeaders = MOBILE_CORS_HEADERS;
@@ -293,6 +294,15 @@ export async function POST(request: Request) {
               },
               ...(lead.escalationLevel === 2 ? { escalationLevel: 0 } : {})
             }
+          });
+
+          await triggerWhatsAppTemplateForLeadStatus({
+            leadId,
+            organizationId: lead.organizationId,
+            status: stageChanged ? nextStage : undefined,
+            previousStatus: lead.status,
+            callStatus: 'RNR',
+            previousCallStatus: lead.callStatus,
           });
         }
       }

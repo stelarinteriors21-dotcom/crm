@@ -5,6 +5,7 @@ import { getCurrentUser } from "./authActions";
 import { revalidatePath } from "next/cache";
 import { isAwsConfigured, getS3PresignedUploadUrl } from "@/lib/s3Storage";
 import { getEffectivePipelineStage } from "@/lib/constants";
+import { triggerWhatsAppTemplateForLeadStatus } from "@/lib/whatsappTemplates";
 
 export async function updateCallNote(callId: string, notes: string) {
   const user = await getCurrentUser();
@@ -28,7 +29,7 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
   try {
     const lead = await prisma.lead.findUnique({
       where: { id: leadId },
-      select: { id: true, status: true, callStatus: true, customFields: true, escalationLevel: true }
+      select: { id: true, organizationId: true, status: true, callStatus: true, customFields: true, escalationLevel: true }
     });
     if (!lead) return;
 
@@ -91,6 +92,15 @@ export async function handleConnectedCallAutomations(leadId: string, duration: n
         ]
       },
       data: { isCompleted: true }
+    });
+
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: lead.organizationId,
+      status: stageChanged ? nextStage : undefined,
+      previousStatus: lead.status,
+      callStatus: "Contacted",
+      previousCallStatus: oldCallStatus,
     });
 
     try {

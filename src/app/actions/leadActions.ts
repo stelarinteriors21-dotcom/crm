@@ -8,6 +8,7 @@ import { getWorkflowViolationLeadIds } from "./alertActions";
 import { EMAILS_ENABLED } from "@/lib/emailConfig";
 import { computeLeadMilestones, getEffectivePipelineStage } from "@/lib/constants";
 import { getHiddenLeadIdsForOrg, getHiddenFormExclusionWhere } from "@/lib/metaFormFilter";
+import { triggerWhatsAppTemplateForLeadStatus } from "@/lib/whatsappTemplates";
 
 export async function getLeads(query?: string, searchField?: string, status?: string | string[], source?: string, assigned?: string, active?: boolean, startDate?: string, endDate?: string, tag?: string, city?: string | string[], stage?: string, autoFollowUp?: boolean | string, violations?: boolean | string, pastStatus?: string | string[], includeHiddenForms?: boolean, callStatus?: string | string[]) {
   const user = await getCurrentUser();
@@ -335,6 +336,14 @@ export async function createLead(data: any) {
     if (assignedToId && assignedToId !== user.id) {
       await notifyUser(assignedToId, 'New Lead Assigned! 🚨', 'You have a new lead to call.', true);
     }
+
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId: lead.id,
+      organizationId: user.organizationId,
+      status: initialStatus,
+      previousStatus: null,
+    });
+
     revalidatePath("/leads");
     revalidatePath("/dashboard");
     return { success: true, lead };
@@ -423,6 +432,13 @@ export async function updateLeadStatus(leadId: string, status: string | null) {
     revalidatePath(`/leads/${leadId}`);
     
     await logActivity("STATUS_UPDATED", `Updated status to ${status || 'None'} for ${updatedLead.name}`);
+
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: updatedLead.organizationId,
+      status: updatedLead.status,
+      previousStatus,
+    });
     
     return updatedLead;
   } catch (error) {
@@ -1046,7 +1062,7 @@ export async function completeSiteVisit(taskId: string, leadId: string, noteCont
     data: { isCompleted: true }
   });
 
-  const currentLead = await prisma.lead.findUnique({ where: { id: leadId }, select: { customFields: true } });
+  const currentLead = await prisma.lead.findUnique({ where: { id: leadId }, select: { status: true, organizationId: true, customFields: true } });
   const cf = (currentLead?.customFields as any) || {};
   delete cf.followUpDate;
   delete cf.isManualFollowUp;
@@ -1059,6 +1075,13 @@ export async function completeSiteVisit(taskId: string, leadId: string, noteCont
       scoreSiteVisit: 'Done',
       customFields: cf
     }
+  });
+
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: currentLead?.organizationId,
+    status: "Site visit done",
+    previousStatus: currentLead?.status,
   });
   
   revalidatePath('/leads');
@@ -1133,6 +1156,15 @@ export async function updateLeadDetails(leadId: string, data: {
     where: { id: leadId },
     data: updatedData
   });
+
+  if (data.status !== undefined) {
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: updated.organizationId,
+      status: updated.status,
+      previousStatus: currentLead.status,
+    });
+  }
 
   revalidatePath(`/leads/${leadId}`);
   revalidatePath("/leads");
@@ -1297,6 +1329,15 @@ export async function updateSiteVisitDetails(leadId: string, siteVisitData: any)
 
     revalidatePath("/leads");
     revalidatePath(`/leads/${leadId}`);
+
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: lead.organizationId,
+      status: newStatus,
+      previousStatus: lead.status,
+      isRescheduledOverride: siteVisitData.type === "Rescheduled",
+    });
+
     return updatedLead;
   } catch (error) {
     console.error("Failed to update site visit:", error);
@@ -1407,6 +1448,15 @@ export async function createQuickFollowUp(leadId: string, minutes: number) {
     }
   });
 
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: lead.organizationId,
+    status: stageChanged ? nextStage : undefined,
+    previousStatus: lead.status,
+    callStatus: "Follow Up",
+    previousCallStatus: lead.callStatus,
+  });
+
   revalidatePath("/leads");
   revalidatePath(`/leads/${leadId}`);
   revalidatePath("/dashboard");
@@ -1515,6 +1565,15 @@ export async function scheduleCustomFollowUp(leadId: string, dateIsoString: stri
       leadId: lead.id,
       userId: user?.id || taskUserId
     }
+  });
+
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: lead.organizationId,
+    status: stageChanged ? nextStage : undefined,
+    previousStatus: lead.status,
+    callStatus: "Follow Up",
+    previousCallStatus: lead.callStatus,
   });
 
   revalidatePath("/leads");
@@ -1749,6 +1808,13 @@ export async function updateQuotationDetails(leadId: string, quotationData: any)
       }
     });
 
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: lead.organizationId,
+      status: newStatus,
+      previousStatus: lead.status,
+    });
+
     revalidatePath(`/leads/${leadId}`);
     revalidatePath(`/leads`);
     revalidatePath(`/dashboard`);
@@ -1883,6 +1949,13 @@ export async function updateConvertedDetails(leadId: string, convertedData: any)
       }
     });
 
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: lead.organizationId,
+      status: newStatus,
+      previousStatus: lead.status,
+    });
+
     revalidatePath(`/leads/${leadId}`);
     revalidatePath(`/leads`);
     revalidatePath(`/dashboard`);
@@ -1978,6 +2051,13 @@ export async function updateJunkDetails(leadId: string, junkData: any) {
         leadId: leadId,
         userId: lead.assignedToId || lead.organizationId,
       }
+    });
+
+    await triggerWhatsAppTemplateForLeadStatus({
+      leadId,
+      organizationId: lead.organizationId,
+      status: newStatus,
+      previousStatus: lead.status,
     });
 
     revalidatePath(`/leads/${leadId}`);

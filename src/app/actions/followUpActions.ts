@@ -6,6 +6,7 @@ import { logActivity } from "./activityActions";
 import { getCurrentUser } from "./authActions";
 import { checkAndProcessStaleConvertingLeads } from "./alertActions";
 import { getEffectivePipelineStage } from "@/lib/constants";
+import { triggerWhatsAppTemplateForLeadStatus } from "@/lib/whatsappTemplates";
 
 export async function scheduleFollowUpDate(leadId: string, dateIsoString: string, note?: string) {
   const lead = await prisma.lead.findUnique({ where: { id: leadId } });
@@ -42,6 +43,15 @@ export async function scheduleFollowUpDate(leadId: string, dateIsoString: string
       ...(stageChanged ? { status: nextStage } : {}),
       customFields 
     }
+  });
+
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId,
+    organizationId: lead.organizationId,
+    status: stageChanged ? nextStage : undefined,
+    previousStatus: lead.status,
+    callStatus: "Follow Up",
+    previousCallStatus: lead.callStatus,
   });
 
   await logActivity("FOLLOW_UP_SCHEDULED", `Scheduled follow-up for ${new Date(dateIsoString).toLocaleString()}`);

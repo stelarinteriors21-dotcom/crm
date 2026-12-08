@@ -3,6 +3,17 @@
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/app/actions/authActions";
 import { revalidatePath } from "next/cache";
+import {
+  DEFAULT_TEMPLATE_CONFIG,
+  MetaSyncedTemplate,
+  StatusTemplateRule,
+  TemplateVariableMapping,
+  WHATSAPP_TEMPLATE_CONFIG_KEY,
+  WhatsAppTemplateAutomationConfig,
+  dispatchMetaTemplateToLead,
+  extractTemplateVariables,
+  extractWhatsAppTemplateConfig,
+} from "@/lib/whatsappTemplates";
 
 export interface WhatsAppApiConfig {
   provider: "META_CLOUD_API" | "COMPANION_WEB" | "UNCONFIGURED";
@@ -518,5 +529,422 @@ export async function clearAllWhatsAppLogsAction(): Promise<{ success: boolean; 
   } catch (err: any) {
     console.error("Failed to clear all WhatsApp logs:", err);
     return { success: false, error: err.message || "Failed to clear all logs." };
+  }
+}
+
+/**
+ * Load status-to-template automation rules and synced Meta templates
+ */
+export async function getWhatsAppTemplateConfigAction(): Promise<WhatsAppTemplateAutomationConfig> {
+  try {
+    const user = await getCurrentUser();
+    if (!user || !user.organizationId) {
+      return DEFAULT_TEMPLATE_CONFIG;
+    }
+
+    const org = await prisma.organization.findUnique({
+      where: { id: user.organizationId },
+      select: { customFieldLabels: true },
+    });
+
+    return extractWhatsAppTemplateConfig(org?.customFieldLabels);
+  } catch (err) {
+    console.error("Failed to get WhatsApp template config:", err);
+    return DEFAULT_TEMPLATE_CONFIG;
+  }
+}
+
+/**
+ * Sync approved WhatsApp Message Templates from Meta Business Manager via WABA ID
+ */
+export async function syncMetaWhatsAppTemplatesAction(
+  overrideWabaId?: string,
+  overrideAccessToken?: string
+): Promise<{
+  success: boolean;
+  templates?: MetaSyncedTemplate[];
+  approvedCount?: number;
+  totalCount?: number;
+  error?: string;
+}> {
+  try {
+    const user = await getCurrentUser();
+    if (!user || !user.organizationId || (user.role !== "ADMIN" && user.role !== "ROOT")) {
+      return { success: false, error: "Admin permissions required." };
+    }
+
+    const org = await prisma.organization.findUnique({
+      where: { id: user.organizationId },
+      select: { customFieldLabels: true },
+    });
+
+    const currentLabels = ((org?.customFieldLabels as any) || {}) as Record<string, any>;
+    const waConfig = currentLabels.whatsAppApiConfig || DEFAULT_CONFIG;
+    const wabaId = (overrideWabaId ?? waConfig.wabaId ?? "").trim();
+    const accessToken = (overrideAccessToken ?? waConfig.accessToken ?? "").trim();
+
+    if (!wabaId || !accessToken) {
+      return {
+        success: false,
+        error: "WhatsApp Business Account ID (WABA ID) and Permanent Access Token are required in Connect API.",
+      };
+    }
+
+    const res = await fetch(
+      `https://graph.facebook.com/v19.0/${encodeURIComponent(wabaId)}/message_templates?limit=150`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok || data?.error) {
+      return {
+        success: false,
+        error: data?.error?.message || "Meta Graph API failed to fetch message templates.",
+      };
+    }
+
+    const rawList: any[] = Array.isArray(data?.data) ? data.data : [];
+    const mapped: MetaSyncedTemplate[] = rawList
+      .filter((t) => String(t.status || "").toUpperCase() === "APPROVED")
+      .map((t) => {
+        const components: any[] = Array.isArray(t.components) ? t.components : [];
+        const bodyComp = components.find((c) => String(c.type || "").toUpperCase() === "BODY");
+        const headerComp = components.find((c) => String(c.type || "").toUpperCase() === "HEADER");
+        const bodyText = String(bodyComp?.text || "");
+        const headerFormat = String(headerComp?.format || (headerComp ? "TEXT" : "NONE")).toUpperCase();
+        const headerType: MetaSyncedTemplate["headerType"] =
+          headerFormat === "IMAGE" || headerFormat === "DOCUMENT" || headerFormat === "VIDEO" || headerFormat === "TEXT"
+            ? headerFormat
+            : "NONE";
+
+        return {
+          id: t.id ? String(t.id) : undefined,
+          name: String(t.name || "").trim(),
+          language: String(t.language || "en").trim(),
+          category: t.category ? String(t.category) : undefined,
+          status: t.status ? String(t.status) : "APPROVED",
+          bodyText,
+          headerType,
+          headerText: headerType === "TEXT" && headerComp?.text ? String(headerComp.text) : undefined,
+          variableTokens: extractTemplateVariables(bodyText),
+          isCustomLocal: false,
+        };
+      })
+      .filter((t) => Boolean(t.name));
+
+    const prevConfig = extractWhatsAppTemplateConfig(currentLabels);
+    const metaKeySet = new Set(mapped.map((m) => `${m.name.toLowerCase()}__${m.language.toLowerCase()}`));
+    const preservedCustom = (prevConfig.syncedTemplates || []).filter(
+      (t) => t.isCustomLocal && !metaKeySet.has(`${t.name.toLowerCase()}__${(t.language || "en").toLowerCase()}`)
+    );
+
+    const updatedTemplateConfig: WhatsAppTemplateAutomationConfig = {
+      ...prevConfig,
+      syncedTemplates: [...mapped, ...preservedCustom],
+      lastSyncedAt: new Date().toISOString(),
+    };
+
+    await prisma.organization.update({
+      where: { id: user.organizationId },
+      data: {
+        customFieldLabels: {
+          ...currentLabels,
+          [WHATSAPP_TEMPLATE_CONFIG_KEY]: updatedTemplateConfig as any,
+        },
+      },
+    });
+
+    revalidatePath("/whatsapp");
+    revalidatePath("/whatsapp-templates");
+    revalidatePath("/settings");
+
+    return {
+      success: true,
+      templates: updatedTemplateConfig.syncedTemplates,
+      approvedCount: mapped.length,
+      totalCount: rawList.length,
+    };
+  } catch (err: any) {
+    console.error("Failed to sync Meta templates:", err);
+    return { success: false, error: err.message || "Failed to sync Meta templates." };
+  }
+}
+
+/**
+ * Save automated status-to-template mapping rules
+ */
+export async function saveWhatsAppTemplateRulesAction(
+  rules: StatusTemplateRule[]
+): Promise<{ success: boolean; config?: WhatsAppTemplateAutomationConfig; error?: string }> {
+  try {
+    const user = await getCurrentUser();
+    if (!user || !user.organizationId || (user.role !== "ADMIN" && user.role !== "ROOT")) {
+      return { success: false, error: "Admin permissions required." };
+    }
+
+    const org = await prisma.organization.findUnique({
+      where: { id: user.organizationId },
+      select: { customFieldLabels: true },
+    });
+
+    const currentLabels = ((org?.customFieldLabels as any) || {}) as Record<string, any>;
+    const prevConfig = extractWhatsAppTemplateConfig(currentLabels);
+
+    const sanitizedRules: StatusTemplateRule[] = (Array.isArray(rules) ? rules : [])
+      .map((r) => ({
+        id: String(r.id || `rule_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+        statusKey: String(r.statusKey || "").trim(),
+        enabled: Boolean(r.enabled),
+        templateName: String(r.templateName || "").trim(),
+        languageCode: String(r.languageCode || "en").trim() || "en",
+        bodyText: typeof r.bodyText === "string" ? r.bodyText : undefined,
+        headerType: r.headerType || "NONE",
+        headerMediaUrl: r.headerMediaUrl ? String(r.headerMediaUrl).trim() : undefined,
+        variableMappings: Array.isArray(r.variableMappings) ? r.variableMappings : [],
+      }))
+      .filter((r) => Boolean(r.statusKey) && Boolean(r.templateName));
+
+    const updatedTemplateConfig: WhatsAppTemplateAutomationConfig = {
+      ...prevConfig,
+      rules: sanitizedRules,
+    };
+
+    await prisma.organization.update({
+      where: { id: user.organizationId },
+      data: {
+        customFieldLabels: {
+          ...currentLabels,
+          [WHATSAPP_TEMPLATE_CONFIG_KEY]: updatedTemplateConfig as any,
+        },
+      },
+    });
+
+    revalidatePath("/whatsapp");
+    revalidatePath("/whatsapp-templates");
+    revalidatePath("/settings");
+    return { success: true, config: updatedTemplateConfig };
+  } catch (err: any) {
+    console.error("Failed to save WhatsApp template rules:", err);
+    return { success: false, error: err.message || "Failed to save rules." };
+  }
+}
+
+/**
+ * Save manually created or edited WhatsApp templates inside the CRM library (Admin only)
+ */
+export async function saveCustomWhatsAppTemplatesAction(
+  templates: MetaSyncedTemplate[]
+): Promise<{ success: boolean; config?: WhatsAppTemplateAutomationConfig; error?: string }> {
+  try {
+    const user = await getCurrentUser();
+    if (!user || !user.organizationId || (user.role !== "ADMIN" && user.role !== "ROOT")) {
+      return { success: false, error: "Admin permissions required." };
+    }
+
+    const org = await prisma.organization.findUnique({
+      where: { id: user.organizationId },
+      select: { customFieldLabels: true },
+    });
+
+    const currentLabels = ((org?.customFieldLabels as any) || {}) as Record<string, any>;
+    const prevConfig = extractWhatsAppTemplateConfig(currentLabels);
+
+    const sanitizedTemplates: MetaSyncedTemplate[] = (Array.isArray(templates) ? templates : [])
+      .map((t) => {
+        const cleanBody = String(t.bodyText || "");
+        const extracted = extractTemplateVariables(cleanBody);
+        return {
+          id: t.id ? String(t.id) : `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: String(t.name || "").trim(),
+          language: String(t.language || "en").trim() || "en",
+          category: t.category ? String(t.category).toUpperCase() : "UTILITY",
+          status: t.status ? String(t.status).toUpperCase() : "MANUAL",
+          bodyText: cleanBody,
+          headerType: (t.headerType || "NONE") as MetaSyncedTemplate["headerType"],
+          headerText: t.headerText ? String(t.headerText) : undefined,
+          footerText: t.footerText ? String(t.footerText) : undefined,
+          variableTokens:
+            Array.isArray(t.variableTokens) && t.variableTokens.length > 0 && !cleanBody
+              ? t.variableTokens
+              : extracted,
+          isCustomLocal: t.isCustomLocal !== undefined ? Boolean(t.isCustomLocal) : true,
+        };
+      })
+      .filter((t) => Boolean(t.name));
+
+    const updatedTemplateConfig: WhatsAppTemplateAutomationConfig = {
+      ...prevConfig,
+      syncedTemplates: sanitizedTemplates,
+    };
+
+    await prisma.organization.update({
+      where: { id: user.organizationId },
+      data: {
+        customFieldLabels: {
+          ...currentLabels,
+          [WHATSAPP_TEMPLATE_CONFIG_KEY]: updatedTemplateConfig as any,
+        },
+      },
+    });
+
+    revalidatePath("/whatsapp");
+    revalidatePath("/whatsapp-templates");
+    revalidatePath("/settings");
+    return { success: true, config: updatedTemplateConfig };
+  } catch (err: any) {
+    console.error("Failed to save custom WhatsApp templates:", err);
+    return { success: false, error: err.message || "Failed to save templates." };
+  }
+}
+
+/**
+ * Create & submit a new template directly to Meta WhatsApp Business API (optional in-app push to Meta)
+ */
+export async function submitWhatsAppTemplateToMetaAction(input: {
+  name: string;
+  language: string;
+  category: "UTILITY" | "MARKETING" | "AUTHENTICATION";
+  headerType?: "NONE" | "TEXT" | "IMAGE" | "DOCUMENT" | "VIDEO";
+  headerText?: string;
+  bodyText: string;
+  footerText?: string;
+}): Promise<{ success: boolean; metaId?: string; status?: string; error?: string }> {
+  try {
+    const user = await getCurrentUser();
+    if (!user || !user.organizationId || (user.role !== "ADMIN" && user.role !== "ROOT")) {
+      return { success: false, error: "Admin permissions required." };
+    }
+
+    const org = await prisma.organization.findUnique({
+      where: { id: user.organizationId },
+      select: { customFieldLabels: true },
+    });
+
+    const currentLabels = ((org?.customFieldLabels as any) || {}) as Record<string, any>;
+    const waConfig = currentLabels.whatsAppApiConfig || DEFAULT_CONFIG;
+    const wabaId = String(waConfig.wabaId || "").trim();
+    const accessToken = String(waConfig.accessToken || "").trim();
+
+    if (!wabaId || !accessToken) {
+      return {
+        success: false,
+        error: "WABA ID and Access Token are required in Connect API to submit templates to Meta.",
+      };
+    }
+
+    const cleanName = String(input.name || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_]/g, "_");
+    if (!cleanName || !input.bodyText?.trim()) {
+      return { success: false, error: "Template name and body text are required." };
+    }
+
+    const components: any[] = [];
+    if (input.headerType === "TEXT" && input.headerText?.trim()) {
+      components.push({
+        type: "HEADER",
+        format: "TEXT",
+        text: input.headerText.trim(),
+      });
+    } else if (input.headerType === "IMAGE" || input.headerType === "DOCUMENT" || input.headerType === "VIDEO") {
+      components.push({
+        type: "HEADER",
+        format: input.headerType,
+      });
+    }
+
+    const bodyTokens = extractTemplateVariables(input.bodyText);
+    const bodyComp: any = {
+      type: "BODY",
+      text: input.bodyText.trim(),
+    };
+    if (bodyTokens.length > 0) {
+      const sampleRow = bodyTokens.map((tok, i) => `Sample_${tok || i + 1}`);
+      bodyComp.example = { body_text: [sampleRow] };
+    }
+    components.push(bodyComp);
+
+    if (input.footerText?.trim()) {
+      components.push({
+        type: "FOOTER",
+        text: input.footerText.trim(),
+      });
+    }
+
+    const res = await fetch(
+      `https://graph.facebook.com/v19.0/${encodeURIComponent(wabaId)}/message_templates`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          language: (input.language || "en").trim(),
+          category: input.category || "UTILITY",
+          components,
+        }),
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok || data?.error) {
+      return {
+        success: false,
+        error: data?.error?.message || "Meta rejected template submission.",
+      };
+    }
+
+    return {
+      success: true,
+      metaId: data?.id ? String(data.id) : undefined,
+      status: data?.status ? String(data.status) : "PENDING",
+    };
+  } catch (err: any) {
+    console.error("Failed to submit template to Meta:", err);
+    return { success: false, error: err.message || "Failed to submit template to Meta." };
+  }
+}
+
+/**
+ * Send an approved Meta template message manually from WhatsApp Hub (works outside 24h window)
+ */
+export async function sendManualWhatsAppTemplateAction(params: {
+  leadId: string;
+  templateName: string;
+  languageCode: string;
+  bodyText?: string;
+  headerType?: "NONE" | "TEXT" | "IMAGE" | "DOCUMENT" | "VIDEO";
+  headerMediaUrl?: string;
+  variableMappings?: TemplateVariableMapping[];
+}): Promise<{ success: boolean; log?: any; metaDelivered?: boolean; error?: string }> {
+  try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return { success: false, error: "Unauthorized" };
+    }
+
+    const res = await dispatchMetaTemplateToLead({
+      leadId: params.leadId,
+      templateName: params.templateName,
+      languageCode: params.languageCode,
+      bodyText: params.bodyText,
+      headerType: params.headerType,
+      headerMediaUrl: params.headerMediaUrl,
+      variableMappings: params.variableMappings,
+    });
+
+    revalidatePath("/whatsapp");
+    revalidatePath(`/leads/${params.leadId}`);
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message || "Failed to send template." };
   }
 }

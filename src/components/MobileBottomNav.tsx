@@ -7,7 +7,7 @@ import {
   Users, LayoutDashboard, PhoneCall, MapPin, 
   Briefcase, BarChart3, Settings, 
   Menu, X, BarChart2, Download, Calendar, 
-  LogOut, Shield, ChevronRight, RefreshCw, MessageCircle
+  LogOut, Shield, ChevronRight, RefreshCw, MessageCircle, MessageSquareCode
 } from "lucide-react";
 import { logout } from "@/app/actions/authActions";
 import ManageLeavesModal from "./ManageLeavesModal";
@@ -95,7 +95,7 @@ export default function MobileBottomNav({
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-around h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] z-40 shadow-lg select-none">
         {bottomItems.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
+          const isActive = pathname === item.href || (item.href !== "/dashboard" && (pathname === item.href || pathname.startsWith(item.href + "/")));
           const isWhatsApp = item.href === "/whatsapp";
 
           return (
@@ -226,7 +226,7 @@ export default function MobileBottomNav({
                     href="/whatsapp"
                     onClick={() => setDrawerOpen(false)}
                     className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                      pathname.startsWith("/whatsapp") ? "bg-emerald-50 text-emerald-700 font-bold" : "text-gray-700 hover:bg-gray-50"
+                      pathname === "/whatsapp" || pathname.startsWith("/whatsapp/") ? "bg-emerald-50 text-emerald-700 font-bold" : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
@@ -367,6 +367,20 @@ export default function MobileBottomNav({
                     Configuration
                   </div>
                   <div className="space-y-0.5">
+                    <Link
+                      href="/whatsapp-templates"
+                      onClick={() => setDrawerOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                        pathname.startsWith("/whatsapp-templates") ? "bg-indigo-50 text-[#4f46e5] font-bold" : "text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      <span className="flex items-center space-x-2.5">
+                        <MessageSquareCode className="w-4 h-4 text-[#4f46e5]" />
+                        <span>WhatsApp Templates</span>
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-gray-300" />
+                    </Link>
+
                     <Link
                       href="/settings"
                       onClick={() => setDrawerOpen(false)}

@@ -1,4 +1,5 @@
 import { getOrganizationSettings, getMetaFormsSettingsData } from "@/app/actions/settingsActions";
+import { getWhatsAppTemplateConfigAction } from "@/app/actions/whatsAppActions";
 import { getCurrentUser } from "@/app/actions/authActions";
 import { redirect } from "next/navigation";
 import SettingsClient from "@/components/SettingsClient";
@@ -13,9 +14,10 @@ export default async function SettingsPage() {
     redirect("/dashboard");
   }
 
-  const [settings, metaForms] = await Promise.all([
+  const [settings, metaForms, whatsAppTemplates] = await Promise.all([
     getOrganizationSettings(),
     getMetaFormsSettingsData(),
+    getWhatsAppTemplateConfigAction(),
   ]);
 
   return (
@@ -29,6 +31,7 @@ export default async function SettingsPage() {
         initialTags={(settings?.customTags as any[]) || [{name: "Potential lead", color: "#3b82f6"}, {name: "Future potential lead", color: "#8b5cf6"}]}
         initialSoundMuted={Boolean((settings?.customFieldLabels as any)?.globalSoundMuted)}
         initialMetaForms={metaForms}
+        initialWhatsAppTemplates={whatsAppTemplates}
       />
     </div>
   );

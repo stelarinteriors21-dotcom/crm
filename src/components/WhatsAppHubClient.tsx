@@ -31,7 +31,10 @@ import {
   Clock,
   ChevronDown,
   Bell,
-  Volume2
+  Volume2,
+  MessageSquareCode,
+  Zap,
+  Loader2
 } from "lucide-react";
 import WhatsAppSoundEngine from "@/lib/whatsAppSound";
 import {
@@ -41,8 +44,16 @@ import {
   sendWhatsAppMessageAction,
   uploadWhatsAppMediaAction,
   simulateIncomingWhatsAppAction,
-  getWhatsAppConversationsAction
+  getWhatsAppConversationsAction,
+  sendManualWhatsAppTemplateAction
 } from "@/app/actions/whatsAppActions";
+import {
+  WhatsAppTemplateAutomationConfig,
+  DEFAULT_TEMPLATE_CONFIG,
+  MetaSyncedTemplate,
+  StatusTemplateRule,
+  TemplateVariableMapping
+} from "@/lib/whatsappTemplates";
 import { compressImage, formatBytes } from "@/lib/imageCompressor";
 import { formatDeterministicDateTime } from "@/lib/dateUtils";
 
@@ -120,6 +131,7 @@ function formatWhatsAppChatTimestamp(dateStr?: string | Date | null, hasMessages
 interface WhatsAppHubClientProps {
   initialConversations: ConversationItem[];
   initialConfig: WhatsAppApiConfig;
+  initialTemplateConfig?: WhatsAppTemplateAutomationConfig;
   initialLeadId?: string;
   isAdmin?: boolean;
 }
@@ -127,6 +139,7 @@ interface WhatsAppHubClientProps {
 export default function WhatsAppHubClient({
   initialConversations = [],
   initialConfig,
+  initialTemplateConfig,
   initialLeadId,
   isAdmin = false
 }: WhatsAppHubClientProps) {
@@ -150,6 +163,10 @@ export default function WhatsAppHubClient({
 
   // Settings & Test Modals
   const [showConfigModal, setShowConfigModal] = useState(false);
+  const [templateConfig] = useState<WhatsAppTemplateAutomationConfig>(
+    initialTemplateConfig || DEFAULT_TEMPLATE_CONFIG
+  );
+  const [sendingTemplateName, setSendingTemplateName] = useState<string | null>(null);
   const [config, setConfig] = useState<WhatsAppApiConfig>(initialConfig);
   const [testingConnection, setTestingConnection] = useState(false);
   const [testResult, setTestResult] = useState<{ success: boolean; message: string } | null>(null);
@@ -553,6 +570,63 @@ export default function WhatsAppHubClient({
     setTemplatesMenuOpen(false);
   };
 
+  // Manual send of a synced Meta approved template (works even outside the 24h customer window)
+  const handleSendManualTemplate = async (tpl: MetaSyncedTemplate, matchingRule?: StatusTemplateRule) => {
+    if (!activeConversation || sendingTemplateName) return;
+    setSendingTemplateName(tpl.name);
+    try {
+      const mappings: TemplateVariableMapping[] =
+        matchingRule?.variableMappings && matchingRule.variableMappings.length > 0
+          ? matchingRule.variableMappings
+          : (tpl.variableTokens || []).map((token) => {
+              const lower = token.toLowerCase();
+              if (lower.includes("otp")) return { token, source: "site_visit_otp" };
+              if (lower.includes("date")) return { token, source: "site_visit_date" };
+              if (lower.includes("time")) return { token, source: "site_visit_time" };
+              if (lower.includes("city")) return { token, source: "lead_city" };
+              if (lower.includes("phone")) return { token, source: "lead_phone" };
+              if (lower.includes("company")) return { token, source: "company_name" };
+              return { token, source: "lead_name" };
+            });
+
+      const res = await sendManualWhatsAppTemplateAction({
+        leadId: activeConversation.leadId,
+        templateName: tpl.name,
+        languageCode: tpl.language || "en",
+        bodyText: tpl.bodyText,
+        headerType: matchingRule?.headerType || tpl.headerType || "NONE",
+        headerMediaUrl: matchingRule?.headerMediaUrl,
+        variableMappings: mappings,
+      });
+
+      if (res.success && res.log) {
+        setConversations((prev) => {
+          const updated = prev.map((c) => {
+            if (c.leadId === activeConversation.leadId) {
+              return {
+                ...c,
+                lastMessage: res.log.message,
+                lastMessageAt: res.log.createdAt,
+                lastMessageDirection: "OUTBOUND",
+                messageCount: (c.messageCount || 0) + 1,
+                messages: [...c.messages, res.log],
+              };
+            }
+            return c;
+          });
+          return sortConversations(updated);
+        });
+        setTemplatesMenuOpen(false);
+      } else {
+        alert(res.error || "Failed to send WhatsApp template");
+      }
+    } catch (err: any) {
+      alert(err.message || "Failed to send WhatsApp template");
+    } finally {
+      setSendingTemplateName(null);
+    }
+  };
+
   // Test WhatsApp API Credentials
   const handleTestConnection = async () => {
     setTestingConnection(true);
@@ -716,6 +790,20 @@ export default function WhatsAppHubClient({
         {/* Action Toolbar (Admin Only) */}
         {isAdmin && (
           <div className="flex items-center space-x-2">
+            {/* Automated Status Templates Admin Module */}
+            <Link
+              href="/whatsapp-templates"
+              className="flex items-center px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+            >
+              <MessageSquareCode className="w-3.5 h-3.5 mr-1.5" />
+              <span>WA Templates Studio</span>
+              {templateConfig.rules.filter((r) => r.enabled).length > 0 && (
+                <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">
+                  {templateConfig.rules.filter((r) => r.enabled).length}
+                </span>
+              )}
+            </Link>
+
             {/* Connect API Settings Button */}
             <button
               type="button"
@@ -1196,6 +1284,106 @@ export default function WhatsAppHubClient({
                 className="hidden"
               />
 
+              {/* Templates Popover Menu (Meta Approved Templates + Quick Drafts) */}
+              {templatesMenuOpen && (
+                <div className="absolute bottom-16 left-12 sm:left-14 bg-white rounded-2xl shadow-xl border border-gray-200 p-3 space-y-2.5 w-80 max-h-96 overflow-y-auto z-30 animate-in fade-in slide-in-from-bottom-2 duration-150">
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900">
+                      <MessageSquareCode className="w-3.5 h-3.5 text-indigo-600" />
+                      <span>Meta Approved Templates</span>
+                    </div>
+                    {isAdmin && (
+                      <Link
+                        href="/whatsapp-templates"
+                        onClick={() => setTemplatesMenuOpen(false)}
+                        className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                      >
+                        Manage in Studio
+                      </Link>
+                    )}
+                  </div>
+
+                  {templateConfig.syncedTemplates.length > 0 ? (
+                    <div className="space-y-1.5">
+                      {templateConfig.syncedTemplates.map((tpl) => {
+                        const matchingRule = templateConfig.rules.find(
+                          (r) => r.templateName === tpl.name && r.languageCode === tpl.language
+                        );
+                        const isSendingThis = sendingTemplateName === tpl.name;
+                        return (
+                          <button
+                            key={`${tpl.name}_${tpl.language}`}
+                            type="button"
+                            disabled={Boolean(sendingTemplateName)}
+                            onClick={() => handleSendManualTemplate(tpl, matchingRule)}
+                            className="w-full text-left p-2 rounded-xl border border-gray-100 hover:border-indigo-200 hover:bg-indigo-50/50 transition-colors cursor-pointer disabled:opacity-60"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-gray-900 truncate">
+                                {tpl.name}
+                              </span>
+                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 shrink-0 flex items-center gap-1">
+                                {isSendingThis ? (
+                                  <Loader2 className="w-2.5 h-2.5 animate-spin" />
+                                ) : (
+                                  <Zap className="w-2.5 h-2.5" />
+                                )}
+                                {isSendingThis ? "Sending" : "Send"}
+                              </span>
+                            </div>
+                            {tpl.bodyText && (
+                              <p className="text-[11px] text-gray-500 line-clamp-2 mt-1">
+                                {tpl.bodyText}
+                              </p>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2">
+                      No Meta templates synced yet.{isAdmin ? " Click Manage Rules above to sync your approved Meta templates." : ""}
+                    </p>
+                  )}
+
+                  <div className="border-t border-gray-100 pt-2">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                      Quick Text Replies (24h Window)
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => applyTemplate("welcome")}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                      >
+                        Welcome Intro
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => applyTemplate("otp")}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                      >
+                        Site Visit OTP
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => applyTemplate("quote")}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                      >
+                        Quotation Ready
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => applyTemplate("followup")}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                      >
+                        Follow-up Check
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Responsive Composer Input Bar */}
               <form
                 onSubmit={(e) => {
@@ -1207,7 +1395,10 @@ export default function WhatsAppHubClient({
                 {/* Paperclip Button */}
                 <button
                   type="button"
-                  onClick={() => setAttachmentMenuOpen(!attachmentMenuOpen)}
+                  onClick={() => {
+                    setTemplatesMenuOpen(false);
+                    setAttachmentMenuOpen(!attachmentMenuOpen);
+                  }}
                   className={`p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
                     attachmentMenuOpen
                       ? "bg-emerald-50 text-emerald-700 border-emerald-300"
@@ -1216,6 +1407,23 @@ export default function WhatsAppHubClient({
                   title="Attach document or photo"
                 >
                   <Paperclip className="w-4 h-4" />
+                </button>
+
+                {/* Templates Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAttachmentMenuOpen(false);
+                    setTemplatesMenuOpen(!templatesMenuOpen);
+                  }}
+                  className={`p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                    templatesMenuOpen
+                      ? "bg-indigo-50 text-indigo-700 border-indigo-300"
+                      : "border-gray-200 text-gray-500 hover:text-indigo-700 hover:bg-indigo-50/50"
+                  }`}
+                  title="Send Meta approved template or quick reply"
+                >
+                  <MessageSquareCode className="w-4 h-4" />
                 </button>
 
                 {/* Auto-responsive Draft Textarea */}

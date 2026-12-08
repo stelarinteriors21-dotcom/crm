@@ -6,6 +6,8 @@ export const INTERNAL_ORG_CONFIG_KEYS = new Set([
   "globalSoundMuted",
   "soundMutedBy",
   "soundMutedAt",
+  "whatsAppApiConfig",
+  "whatsAppTemplateConfig",
 ]);
 
 export interface KnownMetaForm {

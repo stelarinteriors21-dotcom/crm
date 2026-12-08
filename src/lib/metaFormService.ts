@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import { notifyUser } from "@/app/actions/leadActions";
+import { triggerWhatsAppTemplateForLeadStatus } from "@/lib/whatsappTemplates";
 import {
   extractMetaFormConfig,
   mergeMetaFormConfigIntoLabels,
@@ -391,6 +392,13 @@ export async function ingestMetaLead(input: IngestMetaLeadInput): Promise<{
   console.log(
     `[${logPrefix}] Ingested Meta Lead (form=${formName || formId}): ${parsed.name} (${parsed.phone}) -> ${assignedToId || "unassigned"}`
   );
+
+  await triggerWhatsAppTemplateForLeadStatus({
+    leadId: createdLead.id,
+    organizationId,
+    status: "Fresh",
+    previousStatus: null,
+  });
 
   if (assignedToId) {
     try {
